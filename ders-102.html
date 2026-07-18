@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Maddə 102 — Dərs | Gəlir Vergisindən Azadolmalar və Güzəştlər</title>
+  <style>
+:root {
+  --bg: #0c1f18;
+  --bg-2: #143528;
+  --surface: #1a4333;
+  --surface-2: #21543f;
+  --text: #f2f7f4;
+  --muted: #a8c4b6;
+  --accent: #3ecf8e;
+  --accent-dim: #2a9d68;
+  --danger: #ff6b6b;
+  --warn: #f0c14b;
+  --blue: #5b9cf0;
+  --purple: #a78bfa;
+  --radius: 16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: linear-gradient(180deg, var(--bg) 0%, #081510 100%);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--safe-b) + 40px);
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(12, 31, 24, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  margin: -20px -16px 24px;
+  border-bottom: 1px solid rgba(62, 207, 142, 0.2);
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 196, 182, 0.3);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.back-btn:hover {
+  background: var(--surface-2);
+}
+
+.header-title {
+  flex: 1;
+}
+
+.header-title h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.header-title p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse 100% 70% at 50% 0%, #1e5c44 0%, transparent 60%);
+  margin: -24px -16px 32px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Table of Contents */
+.toc {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 40px;
+}
+
+.toc h2 {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toc h2::before {
+  content: '📑';
+}
+
+.toc-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.toc-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(62, 207, 142, 0.05);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.toc-list a:hover {
+  background: rgba(62, 207, 142, 0.12);
+  transform: translateX(4px);
+}
+
+.toc-num {
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  color: #042015;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 48px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
+}
+
+.section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.section-icon.green { background: linear-gradient(135deg, #3ecf8e 0%, #2a9d68 100%); }
+.section-icon.blue { background: linear-gradient(135deg, #5b9cf0 0%, #3d6eb8 100%); }
+.section-icon.yellow { background: linear-gradient(135deg, #f0c14b 0%, #d4a437 100%); }
+.section-icon.purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); }
+.section-icon.red { background: linear-gradient(135deg, #ff6b6b 0%, #dc2626 100%); }
+
+.section-header h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* Info Cards */
+.info-card {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.15);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.info-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.info-card p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.info-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tables */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  border: 1px solid rgba(62, 207, 142, 0.2);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: var(--surface);
+}
+
+th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
+}
+
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:nth-child(even) {
+  background: rgba(62, 207, 142, 0.03);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-full {
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+}
+
+.badge-partial {
+  background: rgba(240, 193, 75, 0.15);
+  color: var(--warn);
+}
+
+.badge-limit {
+  background: rgba(91, 156, 240, 0.15);
+  color: var(--blue);
+}
+
+/* Highlight boxes */
+.highlight-box {
+  padding: 20px;
+  border-radius: var(--radius);
+  margin: 20px 0;
+}
+
+.highlight-box.tip {
+  background: rgba(62, 207, 142, 0.1);
+  border-left: 4px solid var(--accent);
+}
+
+.highlight-box.warning {
+  background: rgba(240, 193, 75, 0.1);
+  border-left: 4px solid var(--warn);
+}
+
+.highlight-box.important {
+  background: rgba(255, 107, 107, 0.1);
+  border-left: 4px solid var(--danger);
+}
+
+.highlight-box h4 {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.highlight-box p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Lists */
+.styled-list {
+  list-style: none;
+  margin: 16px 0;
+}
+
+.styled-list li {
+  padding: 12px 16px;
+  padding-left: 48px;
+  position: relative;
+  background: rgba(62, 207, 142, 0.03);
+  margin-bottom: 8px;
+  border-radius: 12px;
+  border-left: 3px solid var(--accent);
+}
+
+.styled-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 16px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Amount highlight */
+.amount {
+  display: inline-block;
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.percent {
+  display: inline-block;
+  background: rgba(91, 156, 240, 0.15);
+  color: var(--blue);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* CTA */
+.cta-section {
+  background: linear-gradient(135deg, #1e5c44 0%, #143528 100%);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-top: 48px;
+}
+
+.cta-section h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.cta-section p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #042015;
+  box-shadow: 0 4px 14px rgba(62, 207, 142, 0.35);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(168, 196, 182, 0.35);
+  margin-left: 12px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .table-wrapper {
+    font-size: 0.8rem;
+  }
+  
+  th, td {
+    padding: 10px 12px;
+  }
+  
+  .cta-section {
+    padding: 24px 20px;
+  }
+  
+  .btn {
+    display: block;
+    margin: 8px 0;
+  }
+  
+  .btn-ghost {
+    margin-left: 0;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="back-btn">←</a>
+      <div class="header-title">
+        <h1>Maddə 102 — Dərs</h1>
+        <p>Gəlir vergisindən azadolmalar və güzəştlər</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <span class="hero-badge">VERGİ MƏCƏLLƏSİ</span>
+      <h1>Maddə 102</h1>
+      <p>Gəlir vergisindən azadolmalar və güzəştlər haqqında hər şeyi öyrənin</p>
+    </section>
+
+    <!-- Table of Contents -->
+    <nav class="toc">
+      <h2>Mündəricat</h2>
+      <ul class="toc-list">
+        <li><a href="#tamamen-azad"><span class="toc-num">1</span> Tamamilə azad gəlirlər</a></li>
+        <li><a href="#limitli-azad"><span class="toc-num">2</span> Məbləğ limiti ilə azad gəlirlər</a></li>
+        <li><a href="#faizle-azad"><span class="toc-num">3</span> Faizlə (qismən) azad gəlirlər</a></li>
+        <li><a href="#muddeti-azadolma"><span class="toc-num">4</span> Müddətli azadolmalar</a></li>
+        <li><a href="#ayliq-guzestler"><span class="toc-num">5</span> Aylıq güzəştlər (muzdlu iş)</a></li>
+        <li><a href="#xususi-qaydalar"><span class="toc-num">6</span> Xüsusi qaydalar və məhdudiyyətlər</a></li>
+      </ul>
+    </nav>
+
+    <!-- Section 1: Tamamilə Azad -->
+    <section id="tamamen-azad" class="section">
+      <div class="section-header">
+        <div class="section-icon green">✓</div>
+        <h2>Tamamilə Azad Gəlirlər</h2>
+      </div>
+
+      <p style="color: var(--muted); margin-bottom: 20px;">
+        Aşağıdakı gəlirlər <strong>heç bir limit olmadan</strong>, tam məbləği ilə gəlir vergisindən azaddır:
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Gəlir növü</th>
+              <th>Maddə</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alimentlər</strong></td>
+              <td>102.1.5</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Dövlət pensiyaları</strong></td>
+              <td>102.1.4</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Dövlət müavinətləri</strong> (əmək qabiliyyətinin müvəqqəti itirilməsi istisna)</td>
+              <td>102.1.4</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Dövlət təqaüdləri</strong></td>
+              <td>102.1.4</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Kənd təsərrüfatı məhsullarının istehsalından gəlir</strong></td>
+              <td>102.1.11</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Sənətkarlıq gəlirləri</strong> (misgərlik, qalayçılıq, xalq musiqi alətləri və s.)</td>
+              <td>102.1.12</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Daşınan maddi əmlakın satışı</strong> (qiymətli metallar, incəsənət, əntiq istisna)</td>
+              <td>102.1.7</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Zərərin ödənilməsi ilə kompensasiyalar</strong></td>
+              <td>102.1.10</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Sığorta ödənişləri</strong> (zərərin əvəzi)</td>
+              <td>102.1.8</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Yarışlarda əşya mükafatları</strong></td>
+              <td>102.1.15</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ailə üzvlərindən hədiyyə/miras</strong></td>
+              <td>102.1.3.2</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Torpaqların dövlət ehtiyacları üçün alınmasına görə kompensasiya</strong></td>
+              <td>102.1.18</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr>
+              <td><strong>Vergi borclarının silinməsindən gəlir</strong></td>
+              <td>102.1.25</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>💡 Vacib məqam</h4>
+        <p><strong>Əmək qabiliyyətinin müvəqqəti itirilməsinə görə müavinət</strong> azadolmaya daxil <u>deyil</u>. Bu, dövlət pensiyaları və müavinətləri ilə eyni maddədə olsa da, qanunda ayrıca istisna edilib.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Limitli Azad -->
+    <section id="limitli-azad" class="section">
+      <div class="section-header">
+        <div class="section-icon blue">📊</div>
+        <h2>Məbləğ Limiti ilə Azad Gəlirlər</h2>
+      </div>
+
+      <p style="color: var(--muted); margin-bottom: 20px;">
+        Bu gəlirlər yalnız <strong>müəyyən məbləğə qədər</strong> azaddır. Limit aşıldıqda, aşan hissə vergiyə cəlb olunur.
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Gəlir növü</th>
+              <th>Limit</th>
+              <th>Maddə</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hədiyyələr</strong> (ailə üzvündən başqa)</td>
+              <td><span class="amount">2,500 ₼</span> /il</td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr>
+              <td><strong>Təhsil üçün maddi yardım</strong></td>
+              <td><span class="amount">2,500 ₼</span> /il</td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr>
+              <td><strong>Miraslar</strong> (ailə üzvündən başqa)</td>
+              <td><span class="amount">20,000 ₼</span> /il</td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr>
+              <td><strong>Ölkə daxili müalicə üçün yardım</strong></td>
+              <td><span class="amount">10,000 ₼</span></td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr>
+              <td><strong>Xaricdə müalicə üçün yardım</strong></td>
+              <td><span class="amount">50,000 ₼</span></td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr>
+              <td><strong>Şəhid ailələrinə maddi yardım</strong></td>
+              <td><span class="amount">20,000 ₼</span></td>
+              <td>102.1.3.3</td>
+            </tr>
+            <tr>
+              <td><strong>Hərbi əlillik nəticəsində maddi yardım</strong></td>
+              <td><span class="amount">20,000 ₼</span></td>
+              <td>102.1.3.4</td>
+            </tr>
+            <tr>
+              <td><strong>Lotereya/mərc uduşları</strong> (pul)</td>
+              <td><span class="amount">500 ₼</span></td>
+              <td>102.1.26</td>
+            </tr>
+            <tr>
+              <td><strong>Beynəlxalq yarış mükafatları</strong> (pul, idman istisna)</td>
+              <td><span class="amount">4,000 ₼</span></td>
+              <td>102.1.15</td>
+            </tr>
+            <tr>
+              <td><strong>Respublika yarış mükafatları</strong> (pul, idman istisna)</td>
+              <td><span class="amount">200 ₼</span></td>
+              <td>102.1.15</td>
+            </tr>
+            <tr>
+              <td><strong>İdman yarışları mükafatları</strong> (ölkədaxili)</td>
+              <td><span class="amount">50,000 ₼</span></td>
+              <td>102.1.15</td>
+            </tr>
+            <tr>
+              <td><strong>Bank depoziti faiz gəliri</strong> (manat)</td>
+              <td><span class="amount">200 ₼</span> /ay (hər bank)</td>
+              <td>102.1.22-3</td>
+            </tr>
+            <tr>
+              <td><strong>Əsas iş yerindən gəlir güzəşti</strong></td>
+              <td><span class="amount">200 ₼</span> /ay (≤2500₼ gəlirdə)</td>
+              <td>102.1.6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box warning">
+        <h4>⚠️ Diqqət: Bank depoziti</h4>
+        <p>Bank faizi güzəşti <strong>hər bir bank üçün ayrıca</strong> tətbiq olunur. Yəni 3 bankda depozitiniz varsa, hər birindən <span class="amount">200 ₼</span>/ay azad ola bilər.</p>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>💡 18+ ay depozit</h4>
+        <p>Depozit <strong>18 ay və daha artıq</strong> müddətə yerləşdirildikdə və vaxtından tez çıxarılmadıqda, faiz gəlirinin <strong>tam hissəsi</strong> azaddır (3 il müddətinə).</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Faizlə Azad -->
+    <section id="faizle-azad" class="section">
+      <div class="section-header">
+        <div class="section-icon yellow">%</div>
+        <h2>Faizlə (Qismən) Azad Gəlirlər</h2>
+      </div>
+
+      <p style="color: var(--muted); margin-bottom: 20px;">
+        Bu gəlirlər tam yox, yalnız <strong>müəyyən faizi</strong> gəlir vergisindən azaddır.
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Gəlir növü</th>
+              <th>Azad faiz</th>
+              <th>Şərtlər</th>
+              <th>Maddə</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mikro sahibkar gəliri</strong></td>
+              <td><span class="percent">75%</span></td>
+              <td>≥3 işçi, DSSM borcu yox</td>
+              <td>102.1.30</td>
+            </tr>
+            <tr>
+              <td><strong>Xüsusi fəaliyyət sahələri</strong> (proqramçı, tərcüməçi, dizayner və s.)</td>
+              <td><span class="percent">75%</span></td>
+              <td>Gəlir ≤45,000₼/il</td>
+              <td>102.1.30-1</td>
+            </tr>
+            <tr>
+              <td><strong>İnvestisiya təşviqi sənədli sahibkar</strong></td>
+              <td><span class="percent">50%</span></td>
+              <td>7 il müddətinə</td>
+              <td>102.1.23</td>
+            </tr>
+            <tr>
+              <td><strong>3+ il mülkiyyətdə olan pay/səhm satışı</strong></td>
+              <td><span class="percent">50%</span></td>
+              <td>Minimum 3 il saxlanmalı</td>
+              <td>102.1.27</td>
+            </tr>
+            <tr>
+              <td><strong>İdxalı əvəz edən qida istehsalı</strong></td>
+              <td><span class="percent">50%</span></td>
+              <td>7 il müddətinə</td>
+              <td>102.1.37</td>
+            </tr>
+            <tr>
+              <td><strong>Film istehsalı/dublyajı</strong></td>
+              <td><span class="percent">90%</span></td>
+              <td>2025-2030 (5 il)</td>
+              <td>102.1.43</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-card">
+        <h3>102.1.30-1: Xüsusi fəaliyyət sahələri</h3>
+        <p>Aşağıdakı sahələrdə fəaliyyət göstərən fiziki şəxslərin gəlirinin <span class="percent">75%</span>-i azaddır (≤45,000₼/il):</p>
+        <ul class="styled-list">
+          <li>Proqram təminatının işlənməsi</li>
+          <li>Layihə-dizayn və dekorasiya xidmətləri</li>
+          <li>Tərcümə xidməti</li>
+          <li>Reklam xidməti</li>
+          <li>Araşdırma və tədqiqat</li>
+          <li>Elm, təhsil, mədəniyyət, idman xidmətləri</li>
+          <li>Hüquq, audit, mühasibat məsləhəti</li>
+          <li>Jurnalistika</li>
+          <li>Qiymətləndirmə fəaliyyəti</li>
+          <li>Kuryer/çatdırılma (avtoyük istisna)</li>
+          <li>Turizm bələdçiliyi</li>
+          <li>Xidmətlərin ixracı</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box important">
+        <h4>🚫 Məhdudiyyət: 102.1.30-1</h4>
+        <p>Əgər işçi bu sahələrdə işdən çıxıb 1 il ərzində eyni xidmətləri <strong>köhnə işəgötürənə</strong> fərdi sahibkar kimi göstərirsə, güzəşt tətbiq <u>edilmir</u>.</p>
+      </div>
+    </section>
+
+    <!-- Section 4: Müddətli Azadolmalar -->
+    <section id="muddeti-azadolma" class="section">
+      <div class="section-header">
+        <div class="section-icon purple">⏱️</div>
+        <h2>Müddətli Azadolmalar</h2>
+      </div>
+
+      <p style="color: var(--muted); margin-bottom: 20px;">
+        Bu azadolmalar <strong>müəyyən müddət</strong> üçün etibarlıdır:
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Gəlir növü</th>
+              <th>Müddət</th>
+              <th>Başlanğıc</th>
+              <th>Maddə</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Texnologiyalar parkı rezidenti</strong></td>
+              <td>10 il</td>
+              <td>Qeydiyyat ilindən</td>
+              <td>102.1.21</td>
+            </tr>
+            <tr>
+              <td><strong>Startap gəliri</strong></td>
+              <td>3 il</td>
+              <td>Şəhadətnamə tarixindən</td>
+              <td>102.1.31</td>
+            </tr>
+            <tr>
+              <td><strong>İnvestisiya təşviqi sənədi</strong></td>
+              <td>7 il</td>
+              <td>Sənəd tarixindən</td>
+              <td>102.1.23</td>
+            </tr>
+            <tr>
+              <td><strong>Kənd təsərrüfatı dividendləri</strong></td>
+              <td>4 il</td>
+              <td>2023-cü ildən</td>
+              <td>102.1.11-1</td>
+            </tr>
+            <tr>
+              <td><strong>Media subyektləri gəliri</strong></td>
+              <td>6 il</td>
+              <td>2023-cü ildən</td>
+              <td>102.1.39</td>
+            </tr>
+            <tr>
+              <td><strong>Birja səhm/istiqraz gəlirləri</strong></td>
+              <td>5 il</td>
+              <td>2023-cü il fevraldan</td>
+              <td>102.1.22-2</td>
+            </tr>
+            <tr>
+              <td><strong>18+ ay bank depoziti</strong></td>
+              <td>3 il</td>
+              <td>Cari</td>
+              <td>102.1.22-4</td>
+            </tr>
+            <tr>
+              <td><strong>Film istehsalı/dublyajı</strong></td>
+              <td>5 il</td>
+              <td>2025-ci ildən</td>
+              <td>102.1.43</td>
+            </tr>
+            <tr>
+              <td><strong>Teatr/muzey royalti</strong></td>
+              <td>5 il</td>
+              <td>2025-ci ildən</td>
+              <td>102.1.42</td>
+            </tr>
+            <tr>
+              <td><strong>Dövlət-özəl tərəfdaşlığı</strong></td>
+              <td>≤30 il</td>
+              <td>Müqavilə müddəti</td>
+              <td>102.1.44</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Aylıq Güzəştlər -->
+    <section id="ayliq-guzestler" class="section">
+      <div class="section-header">
+        <div class="section-icon red">👤</div>
+        <h2>Aylıq Güzəştlər (Muzdlu İş)</h2>
+      </div>
+
+      <p style="color: var(--muted); margin-bottom: 20px;">
+        Xüsusi statusu olan fiziki şəxslərin <strong>əmək haqqından tutulan vergi bazası</strong> aşağıdakı qədər azaldılır:
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Kateqoriya</th>
+              <th>Aylıq güzəşt</th>
+              <th>Maddə</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Şəhid ailə üzvləri</strong> (valideyn, dul, övlad)</td>
+              <td><span class="amount">800 ₼</span></td>
+              <td>102.1-1</td>
+            </tr>
+            <tr>
+              <td><strong>Vətən Müharibəsi Qəhrəmanları</strong></td>
+              <td><span class="amount">400 ₼</span></td>
+              <td>102.2.1</td>
+            </tr>
+            <tr>
+              <td><strong>Milli Qəhrəmanlar</strong></td>
+              <td><span class="amount">400 ₼</span></td>
+              <td>102.2.1-1</td>
+            </tr>
+            <tr>
+              <td><strong>Sovet İttifaqı Qəhrəmanları</strong></td>
+              <td><span class="amount">400 ₼</span></td>
+              <td>102.2.2</td>
+            </tr>
+            <tr>
+              <td><strong>Müharibə əlilliyi olan şəxslər</strong></td>
+              <td><span class="amount">400 ₼</span></td>
+              <td>102.2.4</td>
+            </tr>
+            <tr>
+              <td><strong>Döyüşçü dul arvadları/övladları</strong> (şəhid istisna)</td>
+              <td><span class="amount">400 ₼</span></td>
+              <td>102.2.5</td>
+            </tr>
+            <tr>
+              <td><strong>Müharibə veteranları</strong></td>
+              <td><span class="amount">400 ₼</span></td>
+              <td>102.2.7</td>
+            </tr>
+            <tr>
+              <td><strong>Çernobıl qəzası zərərçəkənləri</strong></td>
+              <td><span class="amount">400 ₼</span></td>
+              <td>102.2.8</td>
+            </tr>
+            <tr>
+              <td><strong>61-100% əlillik</strong> (müharibə xaricində)</td>
+              <td><span class="amount">200 ₼</span></td>
+              <td>102.3</td>
+            </tr>
+            <tr>
+              <td><strong>Əlil uşağa baxan valideyn</strong></td>
+              <td><span class="amount">200 ₼</span></td>
+              <td>102.3</td>
+            </tr>
+            <tr>
+              <td><strong>Döyüşçü valideynləri</strong> (şəhid istisna)</td>
+              <td><span class="amount">100 ₼</span></td>
+              <td>102.4.1</td>
+            </tr>
+            <tr>
+              <td><strong>Əfqanıstan veteranları</strong></td>
+              <td><span class="amount">100 ₼</span></td>
+              <td>102.4.3</td>
+            </tr>
+            <tr>
+              <td><strong>Məcburi köçkünlər</strong></td>
+              <td><span class="amount">100 ₼</span></td>
+              <td>102.4.5</td>
+            </tr>
+            <tr>
+              <td><strong>3+ nəfər himayədə olan</strong></td>
+              <td><span class="amount">50 ₼</span></td>
+              <td>102.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box important">
+        <h4>🚫 Vacib qayda: Yalnız biri tətbiq olunur!</h4>
+        <p>Əgər şəxs 102.1-1, 102.2, 102.3 və 102.4 maddələri üzrə bir neçə güzəştə hüququ varsa, yalnız <strong>məbləğcə ən böyük olan biri</strong> tətbiq edilir. Güzəştlər toplanmır!</p>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>💡 Yalnız əsas iş yerində</h4>
+        <p>Bu güzəştlər <strong>yalnız əsas iş yerində</strong> tətbiq olunur. Əlavə iş yerlərində güzəşt verilmir.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Standart güzəşt: 102.1.6</h3>
+        <p>Hər bir fiziki şəxsin əsas iş yerində əmək haqqından:</p>
+        <ul class="styled-list">
+          <li><strong>Aylıq gəlir ≤2,500₼:</strong> <span class="amount">200 ₼</span>/ay güzəşt</li>
+          <li><strong>İllik gəlir ≤30,000₼:</strong> <span class="amount">2,400 ₼</span>/il güzəşt</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 6: Xüsusi Qaydalar -->
+    <section id="xususi-qaydalar" class="section">
+      <div class="section-header">
+        <div class="section-icon blue">⚖️</div>
+        <h2>Xüsusi Qaydalar və Məhdudiyyətlər</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>📋 Sənəd təqdim etmə qaydası (102.8)</h3>
+        <p>Güzəşt hüququ <strong>müvafiq sənədlər təqdim edildikdən sonra</strong> tətbiq olunur. Lakin status əmək müqaviləsindən əvvəl varsa, güzəşt müqavilə tarixindən hesablanır.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>👨‍👩‍👧‍👦 Himayədə olanlar (102.5-102.6)</h3>
+        <p>Himayədə olanlara <strong>aid deyil</strong>:</p>
+        <ul class="styled-list">
+          <li>Təqaüd, pensiya və ya işsizlik ödənişi alan şəxslər (uşaqlar istisna)</li>
+          <li>Tam dövlət təminatında olan şəxslər</li>
+        </ul>
+        <p style="margin-top: 12px;">Güzəşt uşağın doğulduğu/himayəyə götürüldüyü aydan başlayır.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>💼 Mikro sahibkar şərtləri (102.1.30)</h3>
+        <p>75% güzəşt üçün:</p>
+        <ul class="styled-list">
+          <li>Orta aylıq işçi sayı ≥3 nəfər olmalı</li>
+          <li>DSSM (sosial sığorta) borcu olmamalı</li>
+          <li>Əmtəəsiz əməliyyatlara güzəşt tətbiq edilmir</li>
+        </ul>
+        <p style="margin-top: 12px;">Mikro statusdan çıxdıqda əvvəlki 3 ilin vergisinin 75%-i gələcək öhdəlikdən çıxılır.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🏠 Məcburi köçkün güzəşti (102.4.5)</h3>
+        <p>Güzəşt <strong>şamil edilmir</strong> əgər şəxs mənzil qanunvericiliyi və ya mülki əqdlərə əsasən ayrıca mənzil sahəsi əldə edərək daimi məskunlaşıbsa.</p>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <h3>Biliklərini yoxla!</h3>
+      <p>Maddə 102 haqqında öyrəndiklərini imtahanda sına</p>
+      <a href="imtahan.html" class="btn btn-primary">İmtahana keç</a>
+      <a href="index.html" class="btn btn-ghost">Əsas səhifə</a>
+    </section>
+  </div>
+
+  <footer>
+    <p>Vergi Məcəlləsi öyrənmə platforması</p>
+    <p><a href="index.html">Əsas səhifə</a></p>
+  </footer>
+</body>
+</html>
