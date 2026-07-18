@@ -1,0 +1,3474 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>VM Maddə 102 — İmtahan</title>
+  <style>
+:root {
+  --bg: #0c1f18;
+  --bg-2: #143528;
+  --surface: #1a4333;
+  --surface-2: #21543f;
+  --text: #f2f7f4;
+  --muted: #a8c4b6;
+  --accent: #3ecf8e;
+  --accent-dim: #2a9d68;
+  --danger: #ff6b6b;
+  --danger-bg: rgba(255, 107, 107, 0.15);
+  --ok: #3ecf8e;
+  --ok-bg: rgba(62, 207, 142, 0.15);
+  --warn: #f0c14b;
+  --radius: 16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --tap: 48px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, #1e5c44 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, #081510 100%);
+  color: var(--text);
+  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.45;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-t);
+  padding-bottom: var(--safe-b);
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 16px 24px;
+  min-height: 100dvh;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.hero {
+  padding: 28px 8px 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.panel {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.js-error {
+  display: none;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 107, 107, 0.18);
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  color: #ffd0d0;
+  font-size: 0.9rem;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.select {
+  appearance: none;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 40px 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a8c4b6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+      right 14px center / 12px no-repeat,
+    var(--bg-2);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.bank-info {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 4px 0 8px;
+}
+
+.btn {
+  min-height: var(--tap);
+  border: none;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 14px 18px;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #042015;
+  box-shadow: 0 4px 14px rgba(62, 207, 142, 0.35);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+/* QUIZ */
+.topbar {
+  display: grid;
+  grid-template-columns: 40px 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.progress-wrap {
+  min-width: 0;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  gap: 8px;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.badge.asan { color: #7ddea8; }
+.badge.orta { color: #f0c14b; }
+.badge.cetin { color: #ff9f6b; }
+.badge.daha-cetin { color: #ff6b6b; }
+
+.progress-bar {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.score-chip {
+  height: 40px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.quiz-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.q-ref {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.q-text {
+  font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  min-height: var(--tap);
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 28%, transparent);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.option .letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  background: var(--bg-2);
+  color: var(--muted);
+}
+
+.option .label {
+  flex: 1;
+  padding-top: 3px;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.option.correct .letter {
+  background: var(--ok);
+  color: #042015;
+}
+
+.option.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.option.wrong .letter {
+  background: var(--danger);
+  color: #fff;
+}
+
+.option.missed {
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+}
+
+.feedback {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.feedback.hidden,
+.q-ref.hidden,
+.hidden {
+  display: none;
+}
+
+.feedback.ok {
+  background: var(--ok-bg);
+  border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent);
+  color: #c8f5dc;
+}
+
+.feedback.bad {
+  background: var(--danger-bg);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  color: #ffd0d0;
+}
+
+.feedback strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.bottom-bar {
+  padding-top: 12px;
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent, var(--bg) 30%);
+  padding-bottom: 4px;
+}
+
+/* RESULT */
+.result-hero h1 {
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+  color: var(--accent);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 20%, transparent);
+  color: var(--muted);
+}
+
+.stat-row:last-of-type {
+  border-bottom: none;
+  margin-bottom: 8px;
+}
+
+.stat-row strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+@media (min-width: 481px) {
+  #app {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <section id="screen-start" class="screen active">
+      <header class="hero">
+        <p class="eyebrow">Vergi Məcəlləsi</p>
+        <h1>Maddə 102</h1>
+        <p class="sub">Gəlir vergisindən azadolmalar və güzəştlər</p>
+      </header>
+      <div class="panel">
+        <label class="field-label" for="diff-filter">Çətinlik</label>
+        <select id="diff-filter" class="select">
+          <option value="all">Hamısı</option>
+          <option value="asan">Asan</option>
+          <option value="orta">Orta</option>
+          <option value="cetin">Çətin</option>
+          <option value="daha-cetin">Daha çətin</option>
+        </select>
+        <label class="field-label" for="count-filter">Sual sayı</label>
+        <select id="count-filter" class="select">
+          <option value="10">10 sual</option>
+          <option value="20" selected>20 sual</option>
+          <option value="40">40 sual</option>
+          <option value="all">Hamısı</option>
+        </select>
+        <p id="bank-info" class="bank-info"></p>
+        <div id="js-error" class="js-error"></div>
+        <button type="button" id="btn-start" class="btn btn-primary" onclick="window.__startQuiz&&window.__startQuiz(event)">İmtahana başla</button>
+      </div>
+    </section>
+    <section id="screen-quiz" class="screen">
+      <div class="topbar">
+        <button type="button" id="btn-exit" class="btn-icon" aria-label="Çıxış" onclick="window.__goHome&&window.__goHome(event)">✕</button>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="q-progress">1 / 20</span>
+            <span id="q-diff" class="badge">Asan</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="score-chip" id="live-score">0</div>
+      </div>
+      <div class="quiz-body">
+        <p id="q-ref" class="q-ref hidden"></p>
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="options" class="options"></div>
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+      <div class="bottom-bar">
+        <button type="button" id="btn-next" class="btn btn-primary" disabled onclick="window.__nextQ&&window.__nextQ(event)">Növbəti</button>
+      </div>
+    </section>
+    <section id="screen-result" class="screen">
+      <header class="hero result-hero">
+        <p class="eyebrow">Nəticə</p>
+        <h1 id="result-percent">0%</h1>
+        <p id="result-summary" class="sub"></p>
+      </header>
+      <div class="panel">
+        <div class="stat-row"><span>Düzgün</span><strong id="stat-correct">0</strong></div>
+        <div class="stat-row"><span>Səhv</span><strong id="stat-wrong">0</strong></div>
+        <div class="stat-row"><span>Cəmi</span><strong id="stat-total">0</strong></div>
+        <button type="button" id="btn-restart" class="btn btn-primary" onclick="window.__startQuiz&&window.__startQuiz(event)">Yenidən başla</button>
+        <button type="button" id="btn-home" class="btn btn-ghost" onclick="window.__goHome&&window.__goHome(event)">Əsas səhifə</button>
+      </div>
+    </section>
+  </div>
+  <script>
+const QUESTIONS = [
+  {
+    "id": 1,
+    "diff": "asan",
+    "q": "Ailə üzvü olmayan şəxsdən alınan hədiyyə ilə ailə üzvündən alınan hədiyyənin vergi rejimi necə fərqlənir?",
+    "options": [
+      "Ailə üzvündən alınan tam azad, digərində yalnız müəyyən limitə qədər azaddır",
+      "Heç biri azad deyil",
+      "Yalnız ailə üzvündən alınan vergiyə cəlb olunur",
+      "Hər ikisi eyni limitlə azaddır"
+    ],
+    "answer": 0,
+    "explain": "Ailə üzvündən hədiyyə/miras/maddi yardım tam azaddır; digər şəxslərdən hədiyyənin yalnız limitə qədər hissəsi azaddır."
+  },
+  {
+    "id": 2,
+    "diff": "asan",
+    "q": "Muzdlu iş üzrə aylıq güzəştlərdən (məsələn qəhrəman, əlil, köçkün kateqoriyaları) bir neçəsinə eyni vaxtda hüquq varsa, necə tətbiq olunur?",
+    "options": [
+      "Orta məbləğ götürülür",
+      "Vergi orqanı seçir",
+      "Hamısı cəmlənir",
+      "Yalnız məbləğcə ən böyük olan biri verilir"
+    ],
+    "answer": 3,
+    "explain": "Bu qrup güzəştlərdən eyni vaxtda yalnız ən böyüyü tətbiq edilir."
+  },
+  {
+    "id": 3,
+    "diff": "asan",
+    "q": "Əmək haqqından tutulan vergi güzəştləri hansı iş yerində həyata keçirilir?",
+    "options": [
+      "İşçinin seçdiyi istənilən yerdə",
+      "Bütün iş yerlərində eyni vaxtda",
+      "Yalnız əsas iş yerində",
+      "Yalnız əlavə iş yerində"
+    ],
+    "answer": 2,
+    "explain": "Güzəştlər yalnız əsas iş yerində tətbiq olunur."
+  },
+  {
+    "id": 4,
+    "diff": "asan",
+    "q": "Alimentlər gəlir vergisinə necə münasibətdədir?",
+    "options": [
+      "Tamamilə azaddır",
+      "Yalnız 50%-i azaddır",
+      "Tam vergiyə cəlb olunur",
+      "Yalnız 2500 manatadək azaddır"
+    ],
+    "answer": 0,
+    "explain": "Alimentlər gəlir vergisindən azaddır."
+  },
+  {
+    "id": 5,
+    "diff": "asan",
+    "q": "Dövlət pensiyası ilə əmək qabiliyyətinin müvəqqəti itirilməsinə görə müavinət eyni azadolma qaydasına düşürmü?",
+    "options": [
+      "Hər ikisi vergiyə cəlb olunur",
+      "Yalnız müavinət azaddır",
+      "Xeyr — pensiya azaddır, müvəqqəti əmək qabiliyyəti itirmə müavinəti bu azadolmadan istisna olunub",
+      "Bəli, hər ikisi azaddır"
+    ],
+    "answer": 2,
+    "explain": "Dövlət pensiyaları azaddır; müvəqqəti əmək qabiliyyəti itirmə müavinətləri həmin azadolma siyahısından istisna edilib."
+  },
+  {
+    "id": 6,
+    "diff": "asan",
+    "q": "Lotereyadan pul uduşu ilə yarışda əşya şəklində alınan mükafatın vergi rejimi necə fərqlənir?",
+    "options": [
+      "Hər ikisi tam azaddır",
+      "Əşya mükafatı həmişə vergiyə cəlb olunur",
+      "Hər ikisi yalnız 500-ə qədər azaddır",
+      "Əşya mükafatı tam azad ola bilər; pul uduşunda isə yalnız limitə qədər azadlıq var"
+    ],
+    "answer": 3,
+    "explain": "Əşya şəklində mükafatların tam dəyəri azaddır; lotereya/mərc pul uduşunda isə limit tətbiq olunur."
+  },
+  {
+    "id": 7,
+    "diff": "asan",
+    "q": "Şəhid statusu almış şəxsin dul arvadı ilə şəhid statusu almayan həlak döyüşçünün dul arvadının aylıq güzəşt məbləği eynidirmi?",
+    "options": [
+      "Xeyr — şəhid ailəsi üçün daha yüksək məbləğ nəzərdə tutulub",
+      "Yalnız övladlara güzəşt var",
+      "Bəli, hər ikisinə eyni məbləğ",
+      "Şəhid ailəsinə güzəşt yoxdur"
+    ],
+    "answer": 0,
+    "explain": "Şəhid statusu olan şəxsin valideyn/dul/övladı üçün ayrıca daha yüksək aylıq güzəşt var; digər həlak döyüşçü dulları ayrı (aşağı) kateqoriyadadır."
+  },
+  {
+    "id": 8,
+    "diff": "asan",
+    "q": "Əsas iş yerində aylıq muzdlu gəlir azadolması (kiçik sabit məbləğ) nə zaman tətbiq olunur?",
+    "options": [
+      "İstənilən məbləğdə gəlirə",
+      "Yalnız pensiyaçılara",
+      "Yalnız aylıq gəlir müəyyən həddən çox olmadıqda",
+      "Yalnız əlavə iş yerində"
+    ],
+    "answer": 2,
+    "explain": "Aylıq azadolma gəlir müəyyən həddən (2500 manat) çox olmadıqda tətbiq olunur."
+  },
+  {
+    "id": 9,
+    "diff": "asan",
+    "q": "Bilavasitə kənd təsərrüfatı məhsullarının istehsalından gəlir azaddırmı?",
+    "options": [
+      "Yalnız 50%-i",
+      "Bəli",
+      "Yalnız subsidiya azaddır",
+      "Xeyr"
+    ],
+    "answer": 1,
+    "explain": "KT istehsalından gəlir (o cümlədən sənaye üsulu ilə) azaddır."
+  },
+  {
+    "id": 10,
+    "diff": "asan",
+    "q": "İnvestisiya təşviqi sənədi alan fərdi sahibkarın güzəşti nəyə şamil edilir?",
+    "options": [
+      "Bütün gəlirin tamına müddətsiz",
+      "Yalnız əmək haqqına",
+      "Yalnız dividendə",
+      "Gəlirin müəyyən faizininə müəyyən müddətə"
+    ],
+    "answer": 3,
+    "explain": "Sənəd alındığı tarixdən gəlirin 50%-i 7 il müddətinə azaddır."
+  },
+  {
+    "id": 11,
+    "diff": "orta",
+    "q": "Təhsil haqqı üçün maddi yardım alan şəxsə azadolma hansı əlavə şərtdən asılıdır?",
+    "options": [
+      "Məbləğin təyinatı üzrə ödənildiyini təsdiq edən sənədlər təqdim edilməlidir",
+      "Yardımın məbləği 10000-dən çox olmalıdır",
+      "Heç bir əlavə şərt yoxdur",
+      "Yalnız dövlətdən alınmalıdır"
+    ],
+    "answer": 0,
+    "explain": "Təhsil/müalicə üçün yardımda təyinatı üzrə ödənişi təsdiq edən sənəd tələb olunur."
+  },
+  {
+    "id": 12,
+    "diff": "orta",
+    "q": "Ölkə daxilində müalicə üçün yardım ilə xaricdə müalicə üçün yardımın azad limitləri eynidirmi?",
+    "options": [
+      "Yalnız ölkə daxili azaddır",
+      "Xeyr — xaricdə müalicə üçün daha yüksək limit nəzərdə tutulub",
+      "Bəli, eyni limit",
+      "Müalicə yardımı heç vaxt azad deyil"
+    ],
+    "answer": 1,
+    "explain": "Ölkə daxili müalicə üçün 10000, xaricdə müalicə üçün 50000 manatadək limit var."
+  },
+  {
+    "id": 13,
+    "diff": "orta",
+    "q": "Hərbi əməliyyatlar nəticəsində əlilliyi müəyyən edilmiş mülki şəxsə maddi yardım güzəşti üçün nə tələb olunur?",
+    "options": [
+      "Notarial razılıq",
+      "Heç nə — avtomatikdir",
+      "Müvafiq orqanın əlilliyi təsdiq edən arayışı",
+      "Yalnız ərizə"
+    ],
+    "answer": 2,
+    "explain": "Mülki şəxslər üçün müvafiq orqanın arayışı təqdim edilməlidir."
+  },
+  {
+    "id": 14,
+    "diff": "orta",
+    "q": "Daşınan maddi əmlakın təqdimindən gəlir ümumən azad ola bilər. Aşağıdakılardan hansı bu azadolmaya düşmür?",
+    "options": [
+      "İstifadə olunmuş telefonun satışı",
+      "Sadə məişət əşyasının satışı",
+      "Köhnə mebelin satışı",
+      "Qiymətli metal məmulatının satışı"
+    ],
+    "answer": 3,
+    "explain": "Qiymətli daş/metal, onların məmulatları, incəsənət, əntiq və sahibkarlıq əmlakı istisna olunub."
+  },
+  {
+    "id": 15,
+    "diff": "orta",
+    "q": "İşəgötürənin ödədiyi könüllü tibbi sığorta haqqı ilə həyatın yığım sığortası haqqının azadolma şərtləri eynidirmi?",
+    "options": [
+      "Yalnız yığım sığortası azaddır",
+      "Bəli, hər ikisi limitsiz və şərtsiz azaddır",
+      "Xeyr — könüllü tibbi sığorta haqları ümumən azad qeyd olunur; yığım/pensiya sığortasında müddət və faiz limiti kimi əlavə şərtlər var",
+      "Heç biri azad deyil"
+    ],
+    "answer": 2,
+    "explain": "İcbari və könüllü tibbi sığorta haqları ayrıca; yığım/pensiya sığortasında 3 il, 50% hədd və digər şərtlər tətbiq olunur."
+  },
+  {
+    "id": 16,
+    "diff": "orta",
+    "q": "Həyatın yığım sığortası üzrə sığortaolunana ödənilən məbləğ nə zaman azad olur?",
+    "options": [
+      "Müqavilə bağlanan kimi",
+      "Müqavilənin qüvvəyə mindiyi andan 3 il keçdikdən sonra",
+      "Yalnız ölüm halında",
+      "Heç vaxt"
+    ],
+    "answer": 1,
+    "explain": "Müqavilə qüvvəyə mindikdən 3 illik müddət keçdikdən sonra ödənişlər azaddır."
+  },
+  {
+    "id": 17,
+    "diff": "orta",
+    "q": "Sənaye/texnologiyalar parkı rezidenti fiziki şəxsin park fəaliyyətindən gəliri azad ola bilər. Nə istisna olunub?",
+    "options": [
+      "Əmək haqqından tutulan gəlir vergisi",
+      "Dividend",
+      "İcarə gəliri",
+      "Satışdankənar gəlir"
+    ],
+    "answer": 0,
+    "explain": "Park fəaliyyəti güzəştində əmək haqqından tutulan gəlir vergisi istisna olunub."
+  },
+  {
+    "id": 18,
+    "diff": "orta",
+    "q": "Kiçik müəssisənin təsisçisi fiziki şəxsin dividend azadolması üçün hansı şərt səhvdir?",
+    "options": [
+      "Gəlir-xərc uçotu aparılmalıdır",
+      "Əməliyyat həcmi müəyyən həddən çox olmamalıdır",
+      "Müəssisə rezident olmalıdır",
+      "ƏDV-yə qeydiyyata alınmış olmalıdır"
+    ],
+    "answer": 3,
+    "explain": "ƏDV məqsədləri üçün qeydiyyata alınMAMAQ şərtdir (alınmış olmamalıdır)."
+  },
+  {
+    "id": 19,
+    "diff": "orta",
+    "q": "Milli valyutada depozit faiz azadolması necə tətbiq olunur?",
+    "options": [
+      "Hər bank (və ya xarici bankın filialı) üzrə ayrıca aylıq limit tətbiq olunur",
+      "Yalnız dollar depozitinə şamil edilir",
+      "Bütün banklardakı faizlər birlikdə bir limitə düşür",
+      "Yalnız illik faizə şamil edilir"
+    ],
+    "answer": 0,
+    "explain": "Hər bir bank üzrə milli valyutada aylıq faiz gəlirinin müəyyən hissəsi azaddır."
+  },
+  {
+    "id": 20,
+    "diff": "orta",
+    "q": "18 ay və daha artıq müddətə yerləşdirilmiş depozit faizinin tam azadolması üçün əlavə şərt hansıdır?",
+    "options": [
+      "Faiz illik 10%-dən az olmalıdır",
+      "Yalnız dövlət bankında olmalıdır",
+      "Depozit məbləği 18 aydan tez ödənilməməlidir",
+      "Yalnız hüquqi şəxslərə şamil edilir"
+    ],
+    "answer": 2,
+    "explain": "Müddət 18 ay+ olmalı və məbləğ 18 aydan tez ödənilməməlidir; güzəşt müəyyən müddətədir."
+  },
+  {
+    "id": 21,
+    "diff": "orta",
+    "q": "İştirak payı/səhm satışından gəlirin yarısının azad olması üçün əsas şərt nədir?",
+    "options": [
+      "Aktiv azı 3 il mülkiyyətdə olmalıdır",
+      "Alıcı rezident olmalıdır",
+      "Yalnız birjada satılmalıdır",
+      "Satış qiyməti 10000-dən çox olmalıdır"
+    ],
+    "answer": 0,
+    "explain": "Azı 3 il mülkiyyətdə olan iştirak payı/səhm təqdimindən gəlirin 50%-i azaddır."
+  },
+  {
+    "id": 22,
+    "diff": "orta",
+    "q": "Mikro sahibkar fərdi sahibkarın 75% güzəşti üçün hansı şərt zəruridir?",
+    "options": [
+      "İllik gəlir mütləq 45000-dən çox olmalıdır",
+      "Yalnız kənd yerində fəaliyyət",
+      "Orta aylıq muzdlu işçi sayı müəyyən həddən az olmamalı və sosial sığorta borcu olmamalıdır",
+      "Yalnız ƏDV ödəyicisi olmalıdır"
+    ],
+    "answer": 2,
+    "explain": "Orta aylıq muzdlu işçi sayı 3-dən az olmamalı və məcburi dövlət sosial sığorta borcu olmamalıdır."
+  },
+  {
+    "id": 23,
+    "diff": "orta",
+    "q": "Mikro sahibkar güzəştində əmtəəsiz əməliyyatlardan gəlir necə qiymətləndirilir?",
+    "options": [
+      "Tam azaddır",
+      "75% azadlığa daxildir",
+      "Bu güzəşt əmtəəsiz əməliyyat gəlirlərinə tətbiq edilmir",
+      "Yalnız 50% azaddır"
+    ],
+    "answer": 2,
+    "explain": "Əmtəəsiz əməliyyatlardan yaranan gəlirlərə bu güzəşt tətbiq edilmir."
+  },
+  {
+    "id": 24,
+    "diff": "orta",
+    "q": "Müəyyən peşə fəaliyyətləri (tərcümə, reklam, proqram və s.) üzrə 75% güzəşt mikro sahibkar güzəşti ilə eyni şərtlərə malikdirmi?",
+    "options": [
+      "Peşə güzəştində heç bir limit yoxdur",
+      "Xeyr — peşə güzəştində işçi sayı şərti yoxdur, amma illik gəlir həddi var",
+      "Bəli, hər ikisində 3 işçi şərti var",
+      "Peşə güzəşti yalnız hüquqi şəxslərədir"
+    ],
+    "answer": 1,
+    "explain": "Peşə siyahısı güzəştində illik gəlir (xərclərsiz) 45000-ə qədər olmalıdır; mikro güzəştin işçi şərti bu hala şamil edilmir (istisna kimi nəzərdə tutulub)."
+  },
+  {
+    "id": 25,
+    "diff": "orta",
+    "q": "Aşağıdakı fəaliyyətlərdən hansı peşə 75% güzəşt siyahısına daxil DEYİL?",
+    "options": [
+      "Kuryer fəaliyyəti (yükdaşıma istisna olmaqla)",
+      "Qiymətləndirmə fəaliyyəti",
+      "Avtonəqliyyat vasitələri ilə yükdaşımaları",
+      "Turizm bələdçiliyi"
+    ],
+    "answer": 2,
+    "explain": "Sifariş çatdırılması/kuryer daxildir, amma avtonəqliyyatla yükdaşımaları istisna olunub."
+  },
+  {
+    "id": 26,
+    "diff": "orta",
+    "q": "Himayəsində azı 3 nəfər olan şəxsə aylıq güzəşt kimə verilir?",
+    "options": [
+      "Ər və arvadda hər ikisinə eyni vaxtda",
+      "Yalnız pensiyaçılara",
+      "Yalnız uşaqlara",
+      "Ər və ya arvaddan yalnız birinə"
+    ],
+    "answer": 3,
+    "explain": "Ər və ya arvaddan birinin vergi tutulmalı aylıq gəliri azaldılır."
+  },
+  {
+    "id": 27,
+    "diff": "orta",
+    "q": "Himayədə olanlara kimlər aid edilmir?",
+    "options": [
+      "Pensiya alan qardaş (uşaq deyil)",
+      "22 yaşlı şagird",
+      "Gündüz təhsil alan 20 yaşlı tələbə",
+      "16 yaşlı uşaq"
+    ],
+    "answer": 0,
+    "explain": "Təqaüd, pensiya və işsizlik sığortası alanlar (uşaqlardan başqa) himayədə sayılmır."
+  },
+  {
+    "id": 28,
+    "diff": "orta",
+    "q": "Uşaq 18 yaşına çatdıqda himayə güzəşti dərhal dayanırmı?",
+    "options": [
+      "Bəli, doğum günündən",
+      "Yalnız 1 ay əlavə edilir",
+      "Xeyr — çatdığı ilin sonunadək saxlanılır",
+      "23 yaşa qədər davam edir (uşaq kimi)"
+    ],
+    "answer": 2,
+    "explain": "Uşaqların 18 yaşa çatdığı ilin sonunadək qayda saxlanılır."
+  },
+  {
+    "id": 29,
+    "diff": "orta",
+    "q": "Məcburi köçkün güzəşti kimə şamil edilmir?",
+    "options": [
+      "Ayrıca mənzil əldə edib daimi məskunlaşmış şəxslərə",
+      "Uşaqlara",
+      "İşləyənlərə",
+      "Heç kimə — hamıya şamil edilir"
+    ],
+    "answer": 0,
+    "explain": "Mənzil qanunvericiliyi və ya mülki əqdələrlə ayrıca mənzil əldə edib daimi məskunlaşmışlara şamil edilmir."
+  },
+  {
+    "id": 30,
+    "diff": "orta",
+    "q": "Həlak olmuş döyüşçünün (şəhid statusu yox) arvadına 100 manatlıq güzəşt nə zaman verilmir?",
+    "options": [
+      "Uşağı olduqda",
+      "İşləmədikdə",
+      "Həmişə verilir",
+      "Təkrar nikaha girdikdə"
+    ],
+    "answer": 3,
+    "explain": "Arvadlara (ərlərə) güzəşt təkrar nikaha girməmiş olduqda verilir."
+  },
+  {
+    "id": 31,
+    "diff": "orta",
+    "q": "Müharibə ilə əlaqədar əlilliyi olan şəxs “61-100% əlillik” üçün nəzərdə tutulan 200 manatlıq güzəşt qrupuna düşürmü?",
+    "options": [
+      "Xeyr — müharibə əlilləri həmin qrupdan istisna olunub; onlar ayrı (daha yüksək) kateqoriyadadır",
+      "Bəli, avtomatik 200 manat",
+      "Heç bir güzəşt yoxdur",
+      "Hər iki güzəşt cəmlənir"
+    ],
+    "answer": 0,
+    "explain": "61-100% əlillik güzəştindən müharibə ilə əlaqədar əlillər istisna olunub; müharibə əlilləri 400 manatlıq qrupdadır."
+  },
+  {
+    "id": 32,
+    "diff": "orta",
+    "q": "Beynəlxalq qeyri-idman yarışında pul mükafatı ilə beynəlxalq idman yarışında verilən mükafatın rejimi eynidirmi?",
+    "options": [
+      "İdman mükafatı həmişə vergiyə cəlb olunur",
+      "Xeyr — idman yarışlarında (müəyyən təşkilatçılar tərəfindən) mükafatlar tam azad ola bilər; qeyri-idmanda pul mükafatı limitlidir",
+      "Bəli, hər ikisi eyni limitlə",
+      "Qeyri-idman mükafatı həmişə tam azaddır"
+    ],
+    "answer": 1,
+    "explain": "Qeyri-idman beynəlxalq pul mükafatı limitlidir; beynəlxalq/ölkələrarası idman mükafatları (təşkilatçı/federasiya) tam azad ola bilər."
+  },
+  {
+    "id": 33,
+    "diff": "orta",
+    "q": "Ölkədaxili idman yarışında federasiya/klubun pul mükafatı hansı rejimdədir?",
+    "options": [
+      "Yalnız 200 manatadək azaddır",
+      "Yalnız 4000 manatadək azaddır",
+      "Müəyyən yüksək limitə qədər azad ola bilər",
+      "Tam vergiyə cəlb olunur"
+    ],
+    "answer": 2,
+    "explain": "Ölkədaxili idman yarışlarında federasiya/klub pul mükafatı 50000 manatadək azad ola bilər."
+  },
+  {
+    "id": 34,
+    "diff": "orta",
+    "q": "Hərbi qulluqçulara ödənilən kompensasiya xarakterli ödənişlərdə hansı istisna var?",
+    "options": [
+      "Yalnız mükafatlar vergiyə cəlb olunur",
+      "Yalnız ezamiyyə azaddır",
+      "Bütün ödənişlər azaddır",
+      "Vəzifə və hərbi (xüsusi) rütbəyə görə maaşlar istisna olunub"
+    ],
+    "answer": 3,
+    "explain": "Bütün növ ödənişlər azad ola bilər, lakin vəzifə və rütbə maaşları istisna olunub."
+  },
+  {
+    "id": 35,
+    "diff": "orta",
+    "q": "Media subyektlərinin gəlir güzəştinə hansı kateqoriya daxil deyil?",
+    "options": [
+      "Müvafiq orqanın maddi yardımı",
+      "Çap media",
+      "Audiovizual media subyektləri",
+      "Reklam gəlirləri (audiovizual olmayan media)"
+    ],
+    "answer": 2,
+    "explain": "Audiovizual media subyektləri istisna olunub."
+  },
+  {
+    "id": 36,
+    "diff": "orta",
+    "q": "Startap güzəşti nəyə və nə müddətə şamil edilir?",
+    "options": [
+      "Bütün gəlirə 10 il",
+      "Innovasiya fəaliyyətindən gəlirə — şəhadətnamədən 3 il",
+      "Yalnız dividendə 7 il",
+      "Yalnız əmək haqqına 1 il"
+    ],
+    "answer": 1,
+    "explain": "Mikro/kiçik FS startapın innovasiya gəliri şəhadətnamədən 3 il azaddır."
+  },
+  {
+    "id": 37,
+    "diff": "orta",
+    "q": "KOB klaster iştirakçısının güzəşti bütün müqavilə gəlirinə şamil edilirmi?",
+    "options": [
+      "Xeyr — yalnız kapital xarakterli xərclərə yönəldilən hissəyə (müəyyən müddətə)",
+      "Yalnız 50%-ə",
+      "Yalnız əmək haqqına",
+      "Bəli, bütün gəlirə"
+    ],
+    "answer": 0,
+    "explain": "Kapital xərclərinə yönəldilən hissə 7 il müddətinə azaddır."
+  },
+  {
+    "id": 38,
+    "diff": "orta",
+    "q": "Aktiv istehlakçının bərpa olunan enerjidən şəbəkəyə ötürmə gəliri azad olmaq üçün güc həddi necədir?",
+    "options": [
+      "Limitsiz",
+      "Yalnız hüquqi şəxslərə",
+      "Yalnız 10 kVt-dən yuxarı",
+      "Müəyyən kVt həddinədək (hədd daxil olmaqla)"
+    ],
+    "answer": 3,
+    "explain": "150 kVt (daxil olmaqla) güc həddinədək istehsal olunan enerjinin şəbəkəyə ötürülməsindən gəlir azaddır."
+  },
+  {
+    "id": 39,
+    "diff": "orta",
+    "q": "Film istehsalı/dublyaj gəliri ilə teatr/muzey/film royalti güzəştləri faiz baxımından eynidirmi?",
+    "options": [
+      "Xeyr — film istehsalı/dublyajda gəlirin müəyyən faizi azaddır; royalti isə ayrı qaydada (müddətli) azad ola bilər",
+      "Film gəliri heç vaxt azad deyil",
+      "Bəli, hər ikisi 100% azaddır",
+      "Royalti heç vaxt azad deyil"
+    ],
+    "answer": 0,
+    "explain": "Film istehsalı/dublyajda 90% azadlıq var; royalti gəlirləri ayrıca müddətli azadolmadadır."
+  },
+  {
+    "id": 40,
+    "diff": "orta",
+    "q": "Dövlət-özəl tərəfdaşlıq/bərpa enerji layihəsi güzəştinin yuxarı müddət həddi varmı?",
+    "options": [
+      "Xeyr, müqavilə nə qədərdirsə o qədər",
+      "Maksimum 5 il",
+      "Bəli — müqavilə müddəti, lakin tikinti daxil olmaqla müəyyən maksimum ildən çox olmamalıdır",
+      "Yalnız 1 il"
+    ],
+    "answer": 2,
+    "explain": "Müqavilə ilə müəyyən olunan müddət, lakin 30 ildən (tikinti daxil) çox olmayaraq."
+  },
+  {
+    "id": 41,
+    "diff": "orta",
+    "q": "Diplomatik nümayəndəlikdə işləyən və Azərbaycan vətəndaşı olmayan işçinin əməkhaqqı azaddırmı?",
+    "options": [
+      "Bəli",
+      "Yalnız 200 manat",
+      "Yalnız 50%",
+      "Xeyr"
+    ],
+    "answer": 0,
+    "explain": "Diplomatik nümayəndəlik/konsulluqda işləyən vətəndaş olmayan işçinin əməkhaqqı azaddır."
+  },
+  {
+    "id": 42,
+    "diff": "orta",
+    "q": "Xaricdə nümayəndələrə ödənilən məbləğlərdə azadolmadan istisna olunan nədir?",
+    "options": [
+      "Dövlət məvacibi",
+      "Aylıq əlavələr",
+      "Müavinətlər",
+      "Kompensasiyalar"
+    ],
+    "answer": 0,
+    "explain": "Dövlət məvacibi istisna olunub."
+  },
+  {
+    "id": 43,
+    "diff": "orta",
+    "q": "Qeyri-rezidentin iş yerindən gəliri nə zaman azad ola bilər?",
+    "options": [
+      "Qeyri-rezident işəgötürən ödəyəndə və daimi nümayəndəliklə əlaqəli ödənilməyəndə",
+      "Həmişə",
+      "Heç vaxt",
+      "Yalnız diplomatik statusda"
+    ],
+    "answer": 0,
+    "explain": "Qeyri-rezident işəgötürən (və ya onun adından) ödəməli və PE ilə bağlı ödənilməməlidir."
+  },
+  {
+    "id": 44,
+    "diff": "orta",
+    "q": "Güzəşt sənədləri əmək müqaviləsindən sonra təqdim edilərsə, güzəşt nə vaxtdan hesablanır?",
+    "options": [
+      "Əmək müqaviləsinin hüquqi qüvvəyə mindiyi tarixdən",
+      "Növbəti ildən",
+      "Sənəd təqdim edilən aydan",
+      "Heç vaxt geriyə hesablanmır"
+    ],
+    "answer": 0,
+    "explain": "Status olub, sənəd gec verilibsə — müqavilənin qüvvəyə mindiyi tarixdən hesablanır."
+  },
+  {
+    "id": 45,
+    "diff": "orta",
+    "q": "Uşaq mart ayında doğulub. Himayə güzəşti nə vaxtdan başlayır?",
+    "options": [
+      "Apreldən",
+      "Növbəti ildən",
+      "Doğulduğu aydan (mart)",
+      "Yanvarın 1-indən"
+    ],
+    "answer": 2,
+    "explain": "Doğulduğu və ya himayəyə götürüldüyü aydan başlayır."
+  },
+  {
+    "id": 46,
+    "diff": "orta",
+    "q": "Himayədəkilərin sayı azaldıqda (ölüm istisna) güzəştə nə vaxt xitam verilir?",
+    "options": [
+      "Həmin ayın 1-indən",
+      "Dərhal həmin gün",
+      "İlin sonundan",
+      "Azaldığı aydan sonrakı aydan"
+    ],
+    "answer": 3,
+    "explain": "Sayın azaldığı aydan sonrakı aydan xitam verilir."
+  },
+  {
+    "id": 47,
+    "diff": "orta",
+    "q": "Uşaq öldükdə himayə güzəşti necə saxlanılır?",
+    "options": [
+      "Ölüm ilinin sonunadək saxlanılır",
+      "3 il əlavə",
+      "Dərhal dayanır",
+      "Yalnız 1 ay"
+    ],
+    "answer": 0,
+    "explain": "Ölüm hallarında ölüm ilinin sonunadək saxlanılır."
+  },
+  {
+    "id": 48,
+    "diff": "orta",
+    "q": "Orta aylıq muzdlu işçi sayı necə hesablanır?",
+    "options": [
+      "İlin sonundakı işçi sayı",
+      "Təqvim ili ərzində işçilərin sayının cəmi 12-yə bölünür",
+      "Ən yüksək aylıq say",
+      "Yanvar + dekabr ortası"
+    ],
+    "answer": 1,
+    "explain": "İl ərzində muzdlu işçilərin sayı cəmlənərək 12-yə bölünür."
+  },
+  {
+    "id": 49,
+    "diff": "orta",
+    "q": "Vətən müharibəsi iştirakçısının bank borcunun silinməsindən gəlir azaddırmı?",
+    "options": [
+      "Bəli — göstərilən kateqoriyalar üçün belə gəlir azaddır",
+      "Yalnız 50%",
+      "Yalnız 20000-ə qədər",
+      "Xeyr — borc silinməsi həmişə vergiyə cəlb olunur"
+    ],
+    "answer": 0,
+    "explain": "VM iştirakçıları, şəhid ailəsi və müəyyən əlillər üçün kredit borcunun silinməsindən gəlir azaddır."
+  },
+  {
+    "id": 50,
+    "diff": "orta",
+    "q": "Vergi borclarının qanuna uyğun silinməsindən gəlir azaddırmı?",
+    "options": [
+      "Xeyr",
+      "Yalnız faiz hissəsi",
+      "Yalnız 50%",
+      "Bəli"
+    ],
+    "answer": 3,
+    "explain": "Qanuna uyğun vergi borcu silinməsindən gəlir azaddır."
+  },
+  {
+    "id": 51,
+    "diff": "orta",
+    "q": "ƏDV-nin istehlakçıya qaytarılmasından əldə olunan gəlir azaddırmı?",
+    "options": [
+      "Bəli",
+      "Xeyr",
+      "Yalnız 50%",
+      "Yalnız nağdsız"
+    ],
+    "answer": 0,
+    "explain": "Müvafiq qaydada ƏDV qaytarılmasından gəlir azaddır."
+  },
+  {
+    "id": 52,
+    "diff": "orta",
+    "q": "Lotereya biletlərinin agent qaydasında satışından xidmət gəliri azaddırmı?",
+    "options": [
+      "Yalnız 500-ə qədər",
+      "Bəli",
+      "Xeyr — ticarət gəliridir",
+      "Yalnız 50%"
+    ],
+    "answer": 1,
+    "explain": "Agent qaydasında satış xidmətlərindən gəlir azaddır."
+  },
+  {
+    "id": 53,
+    "diff": "orta",
+    "q": "İctimai təşkilat, xeyriyyə cəmiyyəti və fondlardan maddi yardım azaddırmı?",
+    "options": [
+      "Bəli (kompensasiya xarakterli ödəmələr sırasında)",
+      "Yalnız dövlət fondlarından",
+      "Xeyr",
+      "Yalnız 2500-ə qədər"
+    ],
+    "answer": 0,
+    "explain": "Bu mənbələrdən maddi yardımlar azadolmaya daxildir."
+  },
+  {
+    "id": 54,
+    "diff": "orta",
+    "q": "Sənətkarlıq azadolmasına hansı fəaliyyət daxil DEYİL?",
+    "options": [
+      "Avtomobil təmiri",
+      "Suvenir düzəltmə",
+      "Xalq musiqi alətlərinin düzəldilməsi",
+      "Bədii tikmə"
+    ],
+    "answer": 0,
+    "explain": "Sənətkarlıq siyahısı konkret peşələri əhatə edir; avtomobil təmiri oraya düşmür."
+  },
+  {
+    "id": 55,
+    "diff": "orta",
+    "q": "KT hüquqi şəxsin iştirakçısı olan fiziki şəxsin bu sahə üzrə dividend güzəşti müddətlidirmi?",
+    "options": [
+      "Dividend heç vaxt azad deyil",
+      "Müddətsizdir",
+      "Bəli — müəyyən başlanğıc tarixdən müəyyən il müddətinə",
+      "Yalnız 1 ay"
+    ],
+    "answer": 2,
+    "explain": "2023-cü il yanvarın 1-dən 4 il müddətinə nəzərdə tutulub."
+  },
+  {
+    "id": 56,
+    "diff": "orta",
+    "q": "Kütləvi təklif edilmiş və tənzimlənən bazarda ticarətə buraxılmış səhm/istiqraz üzrə faiz və dividend güzəşti nəyi əhatə edir?",
+    "options": [
+      "Yalnız dividendi",
+      "Dividend, diskont və faiz gəlirlərini (müəyyən müddətə)",
+      "Yalnız diskontu",
+      "Yalnız xarici səhmləri"
+    ],
+    "answer": 1,
+    "explain": "Dividend, diskont (nominaldan aşağı yerləşdirmə fərqi) və faiz gəlirləri müəyyən müddətə azad ola bilər."
+  },
+  {
+    "id": 57,
+    "diff": "orta",
+    "q": "Parkdan kənar sistem inteqrasiyası/proqram fəaliyyəti güzəştinə texniki dəstək və təlim xidmətləri daxildirmi?",
+    "options": [
+      "Bəli — həmin fəaliyyətdən irəli gələnlər də daxildir",
+      "Yalnız təlim",
+      "Yalnız satış",
+      "Xeyr"
+    ],
+    "answer": 0,
+    "explain": "Təkmilləşmə, texniki dəstək və təlim xidmətləri də əhatə olunur."
+  },
+  {
+    "id": 58,
+    "diff": "orta",
+    "q": "Haqqı ödənilən ictimai işlərdən gəlir azaddırmı?",
+    "options": [
+      "Xeyr",
+      "Yalnız 200 manat",
+      "Yalnız 50%",
+      "Bəli — müvafiq orqanın cəlb etdiyi işçilərin bu fəaliyyətdən gəliri"
+    ],
+    "answer": 3,
+    "explain": "Məşğulluq qanunu çərçivəsində cəlb olunan işçilərin həmin gəlirləri azaddır."
+  },
+  {
+    "id": 59,
+    "diff": "orta",
+    "q": "Torpaqların dövlət ehtiyacları üçün alınmasına görə kompensasiya azaddırmı?",
+    "options": [
+      "Bəli",
+      "Yalnız 20000-ə qədər",
+      "Xeyr",
+      "Yalnız 50%"
+    ],
+    "answer": 0,
+    "explain": "Müvafiq Qanun üzrə ödənilən kompensasiya azaddır."
+  },
+  {
+    "id": 60,
+    "diff": "orta",
+    "q": "Dövlət qulluqçusunun pensiya yaşına/yaş həddinə görə işdən çıxması ilə bağlı birdəfəlik haqq azaddırmı?",
+    "options": [
+      "Xeyr",
+      "Yalnız 50%",
+      "Bəli",
+      "Yalnız 3 illik maaş"
+    ],
+    "answer": 2,
+    "explain": "Belə birdəfəlik haqq azaddır."
+  },
+  {
+    "id": 61,
+    "diff": "orta",
+    "q": "Rəhbər işçilərə təmsilçilik xərcləri üçün aylıq əlavə pul təminatı azaddırmı?",
+    "options": [
+      "Bəli — müəyyən kateqoriya rəhbər işçilər üçün",
+      "Yalnız ezamiyyə kimi",
+      "Yalnız 50%",
+      "Xeyr — əmək haqqının bir hissəsidir"
+    ],
+    "answer": 0,
+    "explain": "Müəyyən orqan/MB/publik hüquqi şəxs rəhbərlərinə təmsilçilik əlavəsi azaddır."
+  },
+  {
+    "id": 62,
+    "diff": "cetin",
+    "q": "Şəxs eyni ildə dostdan 4000 manat hədiyyə və atadan 30000 manat miras alıb. Vergiyə cəlb olunan hissə necə tapılır?",
+    "options": [
+      "Hər ikisi tam vergiyə cəlb olunur",
+      "Yalnız miras vergiyə cəlb olunur",
+      "Hər ikisindən limit çıxılır və cəmlənir",
+      "Ata mirası (ailə) tam azad; dost hədiyyəsindən yalnız limit üstü vergiyə cəlb olunur"
+    ],
+    "answer": 3,
+    "explain": "Ailə üzvündən miras tam azaddır. Dostdan hədiyyədə 2500 azad, artıq hissə vergiyə cəlb olunur."
+  },
+  {
+    "id": 63,
+    "diff": "cetin",
+    "q": "Əsas iş yerində aylıq gəlir 2800 manatdır və şəxs müharibə veteranıdır. 200 manatlıq aylıq azadolma + 400 manatlıq güzəşt necə qiymətləndirilir?",
+    "options": [
+      "200 manatlıq azadolma gəlir həddi aşıldığı üçün tətbiq olunmur; veteran güzəşti ayrıca qalır",
+      "600 manat cəmlənib tətbiq olunur",
+      "Heç biri tətbiq olunmur",
+      "Yalnız 200 manat qalır"
+    ],
+    "answer": 0,
+    "explain": "Aylıq 200 manat azadolma yalnız gəlir ≤2500 olduqda. 2800-də o azadolma yoxdur; veteran 400 manat güzəşti ayrı qaydadır."
+  },
+  {
+    "id": 64,
+    "diff": "cetin",
+    "q": "Şəhid övladı həm də Vətən Müharibəsi Qəhrəmanıdır. Aylıq güzəşt məbləği?",
+    "options": [
+      "Yalnız 400",
+      "Yalnız 800 (ən böyüyü)",
+      "800 + 400 = 1200",
+      "200"
+    ],
+    "answer": 1,
+    "explain": "Bir neçə güzəşt hüququnda yalnız ən böyüyü — 800 manat."
+  },
+  {
+    "id": 65,
+    "diff": "cetin",
+    "q": "Peşə FS-nin illik gəliri (xərclərsiz) 50000 manatdır. 75% peşə güzəşti?",
+    "options": [
+      "Yalnız 45000-ə 75% hesablanır",
+      "50%-ə düşür",
+      "Tətbiq olunmur, çünki gəlir həddi aşılıb",
+      "Tam 75% tətbiq olunur"
+    ],
+    "answer": 2,
+    "explain": "Peşə güzəşti üçün illik gəlir həcmi 45000-ə qədər olmalıdır; aşılırsa bu güzəşt yoxdur."
+  },
+  {
+    "id": 66,
+    "diff": "cetin",
+    "q": "Proqramçı FS, illik gəlir 40000, muzdlu işçi yoxdur. Mikro 75% ilə peşə 75% arasında hansı daha uyğundur?",
+    "options": [
+      "Mikro güzəşt — işçi olmasa da olur",
+      "Hər ikisi eyni vaxtda 150%",
+      "Heç biri",
+      "Peşə güzəşti — işçi şərti yoxdur; mikro güzəşt isə minimum işçi sayı tələb edir"
+    ],
+    "answer": 3,
+    "explain": "Mikro güzəşt ən azı 3 işçi tələb edir. Peşə siyahısı (proqram) işçi şərti olmadan, gəlir həddi daxilində 75% verə bilər."
+  },
+  {
+    "id": 67,
+    "diff": "cetin",
+    "q": "FS peşə fəaliyyətindən gəliri ümumi illik gəlirin 40%-idir və digər fəaliyyəti də var. Peşə 75% güzəşti?",
+    "options": [
+      "Tətbiq olunmur — peşə gəlirinin ümumi gəlirdə payı yetərli deyil",
+      "Avtomatik 50%-ə düşür",
+      "Tətbiq olunur",
+      "Yalnız 40% azad olur"
+    ],
+    "answer": 0,
+    "explain": "Peşə fəaliyyətindən illik gəlirin ümumi gəlirdə xüsusi çəkisi 50%-dən az olmamalıdır."
+  },
+  {
+    "id": 68,
+    "diff": "cetin",
+    "q": "İşçi peşə sahəsində işləyib, müqaviləyə xitam verilib, FS olub və 8 ay sonra əvvəlki işəgötürənə eyni xidməti göstərir. Nəticə?",
+    "options": [
+      "75% güzəşt qalır",
+      "Peşə güzəşti şamil edilmir",
+      "Yalnız 1 ildən sonra avtomatik qayıdır",
+      "Cərimə tutulur, amma güzəşt qalır"
+    ],
+    "answer": 1,
+    "explain": "FS kimi fəaliyyətə başladığı tarixdən 1 il ərzində eyni xidmətləri əvvəlki işəgötürənə göstərdikdə güzəşt şamil edilmir."
+  },
+  {
+    "id": 69,
+    "diff": "cetin",
+    "q": "18 aylıq depozit 12-ci ayda tam çıxarılıb, faiz hesablanıb. “Tam faiz azadolması” (uzunmüddətli depozit qaydası) tətbiq olunurmu?",
+    "options": [
+      "Xeyr — məbləğ 18 aydan tez ödənildiyi üçün bu tam azadolma şərti pozulur",
+      "Yalnız 50% azad qalır",
+      "Yalnız hüquqi şəxslərə şamil edilir",
+      "Bəli, çünki müqavilə 18 aylıq yazılıb"
+    ],
+    "answer": 0,
+    "explain": "Tam azadolma üçün məbləğ 18 aydan tez ödənilməməlidir. (Aylıq kiçik faiz limiti ayrı qaydadır.)"
+  },
+  {
+    "id": 70,
+    "diff": "cetin",
+    "q": "İki bankda milli valyutada depozit: hər birində aylıq faiz 180 manat. Aylıq limit qaydası ilə cəmi azad məbləğ?",
+    "options": [
+      "Yalnız 200 manat (ümumi limit)",
+      "0 — iki bankda olmaz",
+      "180 manat",
+      "360 manat — hər banka ayrı limit tətbiq olunduğu üçün hər ikisi limit daxilindədir"
+    ],
+    "answer": 3,
+    "explain": "Limit hər bank üzrə ayrıca tətbiq olunur; 180+180=360 azad ola bilər."
+  },
+  {
+    "id": 71,
+    "diff": "cetin",
+    "q": "Səhm 2 il 11 ay saxlanılıb, satışdan 10000 manat gəlir. 50% azadolma?",
+    "options": [
+      "Tətbiq olunmur — azı 3 il şərti ödənməyib",
+      "5000 azaddır",
+      "2500 azaddır",
+      "10000 azaddır"
+    ],
+    "answer": 0,
+    "explain": "Azı 3 il mülkiyyət şərti tamam olmalıdır."
+  },
+  {
+    "id": 72,
+    "diff": "cetin",
+    "q": "ƏDV-yə qeydiyyatlı, aylıq əməliyyatı 150000 olan rezident müəssisənin təsisçisinə dividend. Kiçik müəssisə dividend azadolması?",
+    "options": [
+      "Yalnız 50% azaddır",
+      "Tətbiq olunmur — ƏDV qeydiyyatı şərti pozulur",
+      "Azaddır — əməliyyat 200000-dən azdır",
+      "Yalnız ödəmə mənbəyində vergi yoxdur"
+    ],
+    "answer": 1,
+    "explain": "Bu azadolma üçün ƏDV-yə qeydiyyata alınmamaq şərtdir."
+  },
+  {
+    "id": 73,
+    "diff": "cetin",
+    "q": "Himayədə 2 uşaq və pensiya alan qardaş var. “Azı 3 himayədar” şərti?",
+    "options": [
+      "Ödənmir — pensiya alan himayədə sayılmır, qalan 2 nəfərdir",
+      "100 manat güzəşt yaranır",
+      "Yalnız uşaqlara görə 50 manat avtomatikdir",
+      "Ödənir — 3 nəfər var"
+    ],
+    "answer": 0,
+    "explain": "Pensiya alan (uşaq deyilsə) himayədə sayılmır → 2 < 3."
+  },
+  {
+    "id": 74,
+    "diff": "cetin",
+    "q": "Mikro FS şərtləri pozulub və növbəti il digər kateqoriyaya keçib. Əvvəlki mikro illər üzrə nə ola bilər?",
+    "options": [
+      "Bütün vergi avtomatik qaytarılır",
+      "Cərimə tutulur",
+      "Heç nə",
+      "Mikro olduğu əvvəlki 3 təqvim ili üzrə ödənilmiş gəlir vergisinin 75%-i sonrakı dövrdə öhdəlikdən çıxıla bilər"
+    ],
+    "answer": 3,
+    "explain": "Keçid zamanı əvvəlki 3 mikro il üzrə hesablanıb ödənilmiş gəlir vergisinin 75%-i digər kateqoriya dövrlərində öhdəlikdən çıxılır."
+  },
+  {
+    "id": 75,
+    "diff": "cetin",
+    "q": "Beynəlxalq qeyri-idman müsabiqədə 5500 manat pul mükafatı. Vergiyə cəlb olunan məntiqi?",
+    "options": [
+      "Yalnız 50% vergiyə cəlb olunur",
+      "Tam 5500 vergiyə cəlb olunur",
+      "Limit azad olur, artıq hissə vergiyə cəlb olunur",
+      "Tam azaddır çünki beynəlxalqdır"
+    ],
+    "answer": 2,
+    "explain": "Beynəlxalq qeyri-idmanda pul mükafatı 4000-ə qədər azad; artıq 1500 vergiyə cəlb olunur."
+  },
+  {
+    "id": 76,
+    "diff": "cetin",
+    "q": "Ölkədaxili idman yarışında 60000 manat pul mükafatı (federasiya/klub). Vergiyə cəlb?",
+    "options": [
+      "0 — idman olduğu üçün",
+      "Limit üstü hissə vergiyə cəlb olunur",
+      "Tam 60000",
+      "Yalnız 4000 azaddır"
+    ],
+    "answer": 1,
+    "explain": "Ölkədaxili idman pul mükafatı 50000-ə qədər azad ola bilər; 10000 artıqdır."
+  },
+  {
+    "id": 77,
+    "diff": "cetin",
+    "q": "Şəhid ailəsinə 25000 manat maddi yardım. Hansı hissə vergiyə cəlb oluna bilər?",
+    "options": [
+      "Limitdən artıq hissə",
+      "Tam məbləğ",
+      "Yalnız 2500",
+      "Heç biri"
+    ],
+    "answer": 0,
+    "explain": "Şəhid ailəsi maddi yardımı 20000-ə qədər azad; 5000 artıq ola bilər."
+  },
+  {
+    "id": 78,
+    "diff": "cetin",
+    "q": "Ölkə daxilində müalicə üçün 15000 manat yardım, sənəd var. Vergiyə cəlb olunan?",
+    "options": [
+      "0",
+      "2500",
+      "15000",
+      "Limit üstü 5000"
+    ],
+    "answer": 3,
+    "explain": "Ölkə daxili müalicə limiti 10000; 5000 vergiyə cəlb oluna bilər."
+  },
+  {
+    "id": 79,
+    "diff": "cetin",
+    "q": "Xaricdə müalicə üçün 60000 manat yardım, sənəd var. Vergiyə cəlb?",
+    "options": [
+      "10000",
+      "20000",
+      "0",
+      "60000"
+    ],
+    "answer": 0,
+    "explain": "Xaricdə müalicə limiti 50000; 10000 artıqdır."
+  },
+  {
+    "id": 80,
+    "diff": "cetin",
+    "q": "Park rezidentinin park fəaliyyətindən gəliri azaddır. Eyni şəxsin parkdan kənar adi əmək haqqı gəliri?",
+    "options": [
+      "Avtomatik 10 il azaddır",
+      "Yalnız 50% azaddır",
+      "Park güzəşti əmək haqqı vergisini əhatə etmir; əmək haqqı ümumi qaydada vergiyə cəlb oluna bilər",
+      "Tam azaddır"
+    ],
+    "answer": 2,
+    "explain": "Park güzəştində əmək haqqından tutulan gəlir vergisi istisna olunub."
+  },
+  {
+    "id": 81,
+    "diff": "cetin",
+    "q": "İnvestisiya təşviqi (50%, 7 il) alan mikro FS eyni gəlirə mikro 75% güzəştini də “üstünə” əlavə edə bilərmi?",
+    "options": [
+      "Eyni gəlir bazasını 100%-dən artıq azad etmək məntiqi yoxdur; güzəştlər ayrı əsaslarla qiymətləndirilir, bir-birinin üzərinə “cəmlənmir”",
+      "Yalnız 50% qalır",
+      "Yalnız 75% qalır",
+      "Bəli, 125% azadlıq olur"
+    ],
+    "answer": 0,
+    "explain": "Eyni gəliri 125% azad etmək olmaz; hər güzəşt öz şərtləri ilə ayrıca təhlil olunur."
+  },
+  {
+    "id": 82,
+    "diff": "cetin",
+    "q": "Zərərli/ağır/yeraltı işlərdə pulsuz yemək və xüsusi geyim dəyəri ilə adi yemək yardımı eyni qaydada azaddırmı?",
+    "options": [
+      "Heç biri azad deyil",
+      "Yalnız süd azaddır",
+      "Bəli, hər cür yemək azaddır",
+      "Xeyr — qanunda göstərilən kateqoriya işçilərə verilən müalicə-profilaktik yemək, süd və fərdi mühafizə vasitələri azadolmaya daxildir"
+    ],
+    "answer": 3,
+    "explain": "Konkret əmək şəraiti və vasitələr üçün nəzərdə tutulan ödəmələr azaddır; hər yardım avtomatik deyil."
+  },
+  {
+    "id": 83,
+    "diff": "cetin",
+    "q": "Ezamiyyə xərclərinin “istənilən məbləği” azaddırmı?",
+    "options": [
+      "Xeyr — müvafiq orqanın müəyyən etdiyi / qanunvericiliklə nəzərdə tutulan məbləğlər çərçivəsində",
+      "Bəli, limitsiz",
+      "Yalnız 50%",
+      "Yalnız xarici ezamiyyə"
+    ],
+    "answer": 0,
+    "explain": "Müəyyən edilmiş/qanuni məbləğlər azaddır; süni şişirdilmiş məbləğ bu örtüyə düşməyə bilər."
+  },
+  {
+    "id": 84,
+    "diff": "cetin",
+    "q": "Daşınan əmlak azadolmasında KT istehsalçısının öz KT məhsulunu vergi ödəyicisinə təqdimi necə qiymətləndirilir?",
+    "options": [
+      "Yalnız ƏDV tutulur, gəlir vergisi yox",
+      "Müəyyən mallar üzrə istisna qaydasından KT məhsulu çıxarılıb; üstəlik KT istehsal gəliri ayrıca azad ola bilər",
+      "Həmişə vergiyə cəlb olunur",
+      "Yalnız 5% vergi"
+    ],
+    "answer": 1,
+    "explain": "Nağdsız qanunun göstərilən malları üzrə istisna var, amma KT istehsalçılarının KT məhsulu bu istisnadan çıxarılıb; üstəlik KT istehsal gəliri ayrıca azad ola bilər."
+  },
+  {
+    "id": 85,
+    "diff": "cetin",
+    "q": "Audiovizual media subyektinin reklam gəliri media güzəştinə düşürmü?",
+    "options": [
+      "Yalnız 50%",
+      "Yalnız 6 ildən sonra",
+      "Xeyr — audiovizual media bu güzəştdən istisna olunub",
+      "Bəli, bütün media eynidir"
+    ],
+    "answer": 2,
+    "explain": "Media güzəştində audiovizual media subyektləri istisna olunub."
+  },
+  {
+    "id": 86,
+    "diff": "cetin",
+    "q": "WUF13 ilə bağlı qeyri-rezident fiziki şəxslərin gəlir güzəşti hansı xüsusiyyətlə seçilir?",
+    "options": [
+      "Müddətsizdir",
+      "Yalnız 50%",
+      "Yalnız rezidentlərə",
+      "Müəyyən başlanğıc tarixdən qısa (1 il) müddətə və təsdiqedici sənəd əsasında"
+    ],
+    "answer": 3,
+    "explain": "2025-ci il sentyabrın 1-dən 1 il; müvafiq orqanın təsdiqedici sənədi lazımdır."
+  },
+  {
+    "id": 87,
+    "diff": "cetin",
+    "q": "81-100% əlilə baxan valideyn güzəşti üçün hansı şərt vacibdir?",
+    "options": [
+      "Birlikdə yaşamaq və valideynlərdən biri (öz istəyi ilə) olması kimi şərtlər",
+      "Avtomatik hər iki valideynə",
+      "Yalnız qohumluq kifayətdir",
+      "Yalnız məhkəmə qərarı"
+    ],
+    "answer": 0,
+    "explain": "Birlikdə yaşayan valideynlərdən (övladlığa götürən daxil) biri öz istəyi ilə güzəşt alır."
+  },
+  {
+    "id": 88,
+    "diff": "cetin",
+    "q": "Çernobıl/radiasiya qəzası ilə bağlı şüa xəstəliyi keçirən şəxsin güzəşti hansı qrupdadır?",
+    "options": [
+      "800 manatlıq şəhid ailəsi qrupu",
+      "400 manatlıq kateqoriya",
+      "200 manatlıq ümumi əlillik qrupu",
+      "Güzəşt yoxdur"
+    ],
+    "answer": 1,
+    "explain": "Bu kateqoriya 400 manatlıq aylıq güzəşt siyahısındadır."
+  },
+  {
+    "id": 89,
+    "diff": "cetin",
+    "q": "Minatəmizləmədə həlak olanın ailə üzvlərinin güzəşti hansı qrupdadır?",
+    "options": [
+      "400 manat",
+      "800 manat",
+      "50 manat",
+      "100 manat"
+    ],
+    "answer": 0,
+    "explain": "Valideyn, dul arvad/ər və övladlar 400 manatlıq kateqoriyadadır."
+  },
+  {
+    "id": 90,
+    "diff": "cetin",
+    "q": "Əfqanıstan və digər döyüş ölkələrinə göndərilmiş hərbi qulluqçunun güzəşti hansı məbləğ qrupundadır?",
+    "options": [
+      "800",
+      "200",
+      "100",
+      "400"
+    ],
+    "answer": 2,
+    "explain": "Bu kateqoriya 100 manatlıq güzəşt qrupundadır."
+  },
+  {
+    "id": 91,
+    "diff": "cetin",
+    "q": "İstehsalatdan ayrılmaqla təhsil alan tələbəyə müəssisə hesabına təqaüd azaddırmı?",
+    "options": [
+      "Bəli — göstərilən hallarda azadolmaya daxildir",
+      "Xeyr — təqaüd həmişə vergiyə cəlb olunur",
+      "Yalnız 50%",
+      "Yalnız dövlət təqaüdü azaddır"
+    ],
+    "answer": 0,
+    "explain": "Müəssisə/təşkilat hesabına ödənilən belə təqaüdlər azaddır."
+  },
+  {
+    "id": 92,
+    "diff": "cetin",
+    "q": "Donor kompensasiyası ilə adi maddi yardım eyni qaydada azaddırmı?",
+    "options": [
+      "Heç biri azad deyil",
+      "Xeyr — qan verməyə görə donor kompensasiyası ayrıca azadolma maddəsinə düşür; digər yardımlar öz qaydaları ilə qiymətləndirilir",
+      "Bəli, hər yardım azaddır",
+      "Yalnız 2500-ə qədər"
+    ],
+    "answer": 1,
+    "explain": "Donor kompensasiyası ayrıca göstərilib; digər yardımlar hədiyyə/maddi yardım və ya digər bəndlərlə tənzimlənir."
+  },
+  {
+    "id": 93,
+    "diff": "cetin",
+    "q": "Keçmiş Prezidentə və ailəsinə ödənişlər azaddır. Bu, bütün dövlət qulluqçularına şamil edilirmi?",
+    "options": [
+      "Xeyr — bu xüsusi kateqoriya üçündür",
+      "Yalnız pensiyaya",
+      "Yalnız nazirlərə",
+      "Bəli"
+    ],
+    "answer": 0,
+    "explain": "Keçmiş Prezident və ailəsi üçün xüsusi azadolma var."
+  },
+  {
+    "id": 94,
+    "diff": "cetin",
+    "q": "Yerli qida istehsalı (idxalı əvəz) güzəşti nə ilə şərtlənir?",
+    "options": [
+      "Yalnız ixrac",
+      "Yalnız 10 il",
+      "İstənilən qida istehsalı avtomatik 50% azaddır",
+      "Müvafiq orqanın təsdiq etdiyi siyahıdakı malları əvəz edən istehsal və müəyyən müddət"
+    ],
+    "answer": 3,
+    "explain": "Təsdiq edilmiş siyahı + həmin fəaliyyətdən gəlirin 50%-i, siyahı ilindən 7 il."
+  },
+  {
+    "id": 95,
+    "diff": "cetin",
+    "q": "İctimai iaşə və özəl tibbi praktikada ƏDV azaldılmasından yaranan gəlir azaddırmı?",
+    "options": [
+      "Yalnız 50%",
+      "Xeyr",
+      "Bəli — göstərilən fəaliyyətlərdə ƏDV hesablanarkən azaldılmadan gəlir azad ola bilər",
+      "Yalnız iaşə"
+    ],
+    "answer": 2,
+    "explain": "Müvafiq ƏDV azaldılması nəticəsində gəlir azaddır."
+  },
+  {
+    "id": 96,
+    "diff": "cetin",
+    "q": "Zəmanətli kredit üzrə borcun ödənilməsindən borcalanın gəliri azaddırmı?",
+    "options": [
+      "Xeyr — borc bağışlanması həmişə vergiyə cəlb olunur",
+      "Bəli — müvafiq qayda ilə zəmanət verilmiş kredit üzrə ödəniş hallarında",
+      "Yalnız faiz",
+      "Yalnız 50%"
+    ],
+    "answer": 1,
+    "explain": "Müvafiq orqanın qaydası ilə zəmanətli kredit ödənişindən yaranan gəlir azaddır."
+  },
+  {
+    "id": 97,
+    "diff": "cetin",
+    "q": "Müvafiq orqanın ödədiyi maddi yardım (dəstək) ilə dostun maddi yardımı eyni limitləmi qiymətləndirilir?",
+    "options": [
+      "Xeyr — müvafiq orqanın yardımı ayrıca azadolma kimi nəzərdə tutula bilər; digər şəxslərin yardımı ümumi hədiyyə/maddi yardım qaydaları ilə",
+      "Heç biri azad deyil",
+      "Hər ikisi tam azaddır",
+      "Bəli, hər ikisi 2500"
+    ],
+    "answer": 0,
+    "explain": "Müvafiq orqanın maddi yardımı ayrıca bənddə azaddır."
+  },
+  {
+    "id": 98,
+    "diff": "cetin",
+    "q": "Səyyar/çöl işində ezamiyyə əvəzinə əlavə vəsait limitsiz azaddırmı?",
+    "options": [
+      "Bəli",
+      "Yalnız xarici ezamiyyə",
+      "Yalnız 50%",
+      "Xeyr — qanunvericiliklə nəzərdə tutulan məbləğ çərçivəsində"
+    ],
+    "answer": 3,
+    "explain": "Qanunvericiliklə nəzərdə tutulan məbləğ azaddır."
+  },
+  {
+    "id": 99,
+    "diff": "cetin",
+    "q": "Ağır/zərərli/təhlükəli istehsalatda tibbi müayinə xərci (işəgötürən hesabına) azaddırmı?",
+    "options": [
+      "Bəli — qanunvericiliklə müəyyən edilmiş qaydada ödənildikdə",
+      "Yalnız işçinin özü ödəyəndə",
+      "Xeyr",
+      "Yalnız 50%"
+    ],
+    "answer": 0,
+    "explain": "İşəgötürən hesabına qanuni qaydada ödənilmiş tibbi müayinə xərcləri azaddır."
+  },
+  {
+    "id": 100,
+    "diff": "cetin",
+    "q": "İşçinin hərbi/alternativ xidmətə çağırılması ilə bağlı müavinət azaddırmı?",
+    "options": [
+      "Xeyr",
+      "Yalnız 50%",
+      "Bəli — qanunvericilikdə nəzərdə tutulan məbləğ",
+      "Yalnız 3 aylıq maaş"
+    ],
+    "answer": 2,
+    "explain": "Qanunvericilikdə nəzərdə tutulan məbləğ azaddır."
+  },
+  {
+    "id": 101,
+    "diff": "cetin",
+    "q": "Dəniz ticarət donanması heyətinin aylıq əlavə pul təminatı azad olmaq üçün nə lazımdır?",
+    "options": [
+      "Müvafiq orqanın təsdiq etdiyi məbləğ çərçivəsində",
+      "Yalnız kapitanlara",
+      "Yalnız xarici valyutada",
+      "İstənilən məbləğ avtomatik azaddır"
+    ],
+    "answer": 0,
+    "explain": "Müvafiq orqanın təsdiq etdiyi məbləğ azaddır."
+  },
+  {
+    "id": 102,
+    "diff": "cetin",
+    "q": "Təbii fəlakət yardımı kimlər tərəfindən verildikdə azadolmaya düşə bilər?",
+    "options": [
+      "Yalnız sığorta şirkətləri",
+      "Heç kim",
+      "Yalnız qohumlar",
+      "Müvafiq icra hakimiyyəti orqanlarının qərarları əsasında, habelə xarici dövlət və digər təşkilatlar"
+    ],
+    "answer": 3,
+    "explain": "Dövlət qərarları və xarici dövlət/təşkilat yardımları göstərilib."
+  },
+  {
+    "id": 103,
+    "diff": "cetin",
+    "q": "Müəssisə ləğvi ilə əmək müqaviləsinə xitamda Əmək Məcəlləsinə uyğun təminat azaddırmı?",
+    "options": [
+      "Bəli",
+      "Xeyr",
+      "Yalnız 3 aylıq",
+      "Yalnız 50%"
+    ],
+    "answer": 0,
+    "explain": "Ləğv/ixtisar və digər göstərilən hallarda Əmək Məcəlləsinə uyğun təminatlar azaddır."
+  },
+  {
+    "id": 104,
+    "diff": "cetin",
+    "q": "İşçinin vəfatı ilə bağlı vərəsələrə ödənilən Əmək Məcəlləsi təminatları azaddırmı?",
+    "options": [
+      "Yalnız 50%",
+      "Bəli",
+      "Xeyr",
+      "Yalnız 20000"
+    ],
+    "answer": 1,
+    "explain": "Vərəsələrə ödənilən belə təminatlar azaddır."
+  },
+  {
+    "id": 105,
+    "diff": "cetin",
+    "q": "Əvəzsiz dövlət köçürmələri azaddırmı?",
+    "options": [
+      "Yalnız 50%",
+      "Yalnız 2500",
+      "Bəli",
+      "Xeyr"
+    ],
+    "answer": 2,
+    "explain": "Əvəzsiz dövlət köçürmələri azaddır."
+  },
+  {
+    "id": 106,
+    "diff": "cetin",
+    "q": "Dalğıc işləri üçün pul mükafatı azaddırmı?",
+    "options": [
+      "Xeyr",
+      "Yalnız 200 manat",
+      "Yalnız 50%",
+      "Bəli"
+    ],
+    "answer": 3,
+    "explain": "Dalğıc mükafatı azadolmaya daxildir."
+  },
+  {
+    "id": 107,
+    "diff": "daha-cetin",
+    "q": "Şəhid statusu almış şəxsin dul arvadı üçün 800 manatlıq güzəşt ilə “şəhid istisna olmaqla həlak döyüşçü dul arvadı” üçün 400 manatlıq güzəşt eyni şəxsə necə seçilir?",
+    "options": [
+      "Statusa görə müvafiq bənd tətbiq olunur; şəhid ailəsi ayrıca yüksək məbləğdədir və eyni vaxtda digər güzəştlə cəmlənmir — ən böyüyü qalır",
+      "Həmişə 100",
+      "Hər ikisi cəmlənir",
+      "Həmişə 400"
+    ],
+    "answer": 0,
+    "explain": "Şəhid ailəsi 800-lük ayrıca qaydadır; digər döyüşçü dulları 400-lük qrupdadır. Bir neçə hüquqda ən böyüyü seçilir."
+  },
+  {
+    "id": 108,
+    "diff": "daha-cetin",
+    "q": "Veteran (400) və himayə güzəşti (50) eyni vaxtda ola bilərmi?",
+    "options": [
+      "Xeyr — yalnız biri",
+      "400/200/100/800 qrupunda ən böyüyü seçilir; himayə güzəşti ayrı mexanizmdir və həmin “ən böyük” qaydasına daxil deyil",
+      "Yalnız 50 qalır",
+      "450 məcburi cəmlənir"
+    ],
+    "answer": 1,
+    "explain": "“Ən böyük güzəşt” qaydası müəyyən aylıq kateqoriya güzəştlərinə aiddir; himayə ayrıca tənzimlənir."
+  },
+  {
+    "id": 109,
+    "diff": "daha-cetin",
+    "q": "Əsas və əlavə iş yeri var; güzəşt sənədi yalnız əlavə işə verilib. Nəticə?",
+    "options": [
+      "Güzəşt yalnız əsas iş yerində həyata keçirilir — əlavədə tətbiq olunmur",
+      "Hər ikisində yarısı",
+      "Vergi orqanı seçir",
+      "Əlavə işdə tətbiq olunur"
+    ],
+    "answer": 0,
+    "explain": "Güzəştlər yalnız əsas iş yerində həyata keçirilir."
+  },
+  {
+    "id": 110,
+    "diff": "daha-cetin",
+    "q": "Ailə üzvü olmayan şəxsdən 6000 hədiyyə + lotereyadan 800 uduş. Vergiyə cəlb olunan ümumi məntiqi?",
+    "options": [
+      "Hər ikisi bir limitə düşür",
+      "Yalnız hədiyyə vergiyə cəlb olunur",
+      "Yalnız uduş vergiyə cəlb olunur",
+      "Hər gəlir növü öz qaydası ilə: hədiyyədə limit üstü + uduşda limit üstü ayrı-ayrı hesablanır"
+    ],
+    "answer": 3,
+    "explain": "Hədiyyə: 6000−2500=3500; uduş: 800−500=300; cəmi ayrı bazalar üzrə."
+  },
+  {
+    "id": 111,
+    "diff": "daha-cetin",
+    "q": "Hərbi əməliyyatlar nəticəsində əlil mülki şəxsə 25000 yardım var, amma əlillik arayışı yoxdur. Güzəşt?",
+    "options": [
+      "Bu xüsusi 20000-lik güzəşt verilmir (şərt ödənməyib); yardım digər ümumi qaydalarla qiymətləndirilə bilər",
+      "Yenə 20000 azaddır",
+      "Yalnız 50%",
+      "Tam 25000 azaddır"
+    ],
+    "answer": 0,
+    "explain": "Mülki şəxslər üçün arayış şərti ödənməyəndə həmin xüsusi güzəşt verilmir."
+  },
+  {
+    "id": 112,
+    "diff": "daha-cetin",
+    "q": "Texnopark rezidentinin parkdan kənar proqram fəaliyyəti üzrə ödədiyi dividend azad ola bilər. Bu, adi kiçik müəssisə dividend azadolması ilə eyni şərtlərdirmi?",
+    "options": [
+      "Heç biri azad deyil",
+      "Xeyr — park/proqram dividend güzəşti qeydiyyat şəhadətnaməsi və müddətə bağlıdır; kiçik müəssisə dividend azadolması isə ƏDV, əməliyyat həcmi və uçot şərtlərinə bağlıdır",
+      "Bəli, tam eyni",
+      "Yalnız ödəmə mənbəyi vergisi fərqlidir"
+    ],
+    "answer": 1,
+    "explain": "İki ayrı azadolma mexanizmi; şərtlər fərqlidir."
+  },
+  {
+    "id": 113,
+    "diff": "daha-cetin",
+    "q": "Mikro FS əmtəəli gəliri 20000, əmtəəsiz əməliyyatdan 4000 (şərtlər ödənir). 75% necə tətbiq olunur?",
+    "options": [
+      "Yalnız əmtəəli hissəyə; əmtəəsizə güzəşt düşmür",
+      "Heç birinə",
+      "Yalnız əmtəəsizə",
+      "24000-in hamısına 75%"
+    ],
+    "answer": 0,
+    "explain": "Əmtəəsiz əməliyyat gəlirlərinə mikro güzəşt tətbiq edilmir."
+  },
+  {
+    "id": 114,
+    "diff": "daha-cetin",
+    "q": "Şəxs 61-100% əlildir (müharibə əlili deyil) və məcburi köçkündür. Aylıq güzəşt?",
+    "options": [
+      "Yalnız 100",
+      "800",
+      "200+100=300",
+      "Yalnız 200 (ən böyüyü)"
+    ],
+    "answer": 3,
+    "explain": "200 və 100 eyni “ən böyük” qrupundadır → 200 seçilir."
+  },
+  {
+    "id": 115,
+    "diff": "daha-cetin",
+    "q": "Güzəşt hüququ var, sənəd müqavilədən 5 ay sonra verilib. Geriyə hesablama?",
+    "options": [
+      "Yalnız 1 ay geriyə",
+      "Yalnız sənəd ayından",
+      "Müqavilənin hüquqi qüvvəyə mindiyi tarixdən hesablana bilər",
+      "Heç vaxt geriyə olmaz"
+    ],
+    "answer": 2,
+    "explain": "Status olub sənəd gec verilibsə — müqavilə tarixindən hesablanır."
+  },
+  {
+    "id": 116,
+    "diff": "daha-cetin",
+    "q": "Himayədə 3 uşaq var; biri il ərzində pensiya almağa başlayıb (uşaq deyil, böyüyüb). Nə baş verir?",
+    "options": [
+      "Heç nə — say 3 qalır",
+      "Pensiya alan himayədə sayılmadığı üçün say azala bilər və güzəşt şərtləri dəyişə bilər",
+      "Güzəşt avtomatik 100 manata yüksəlir",
+      "Cərimə tutulur"
+    ],
+    "answer": 1,
+    "explain": "Pensiya alan (uşaq istisna qaydası xaricində) himayədə sayılmır; say 3-dən düşə bilər."
+  },
+  {
+    "id": 117,
+    "diff": "daha-cetin",
+    "q": "İki peşə: tərcümə 30000 + reklam 10000 (xərclərsiz), digər fəaliyyət yox. Peşə 75%?",
+    "options": [
+      "Hər iki fəaliyyət peşə siyahısındadırsa və birlikdə 45000-ə qədərdirsə, şərtlər ödəyə bilər (ümumi peşə gəliri həddi kontekstində)",
+      "Yalnız tərcüməyə 75%",
+      "Yalnız reklama 75%",
+      "Tətbiq olunmur — hər biri ayrı 45000-ə baxılır və reklam artıqdır"
+    ],
+    "answer": 0,
+    "explain": "Siyahıdakı fəaliyyətlərdən gəlirlərin həcmi 45000-ə qədər olmalıdır; 40000 ≤ 45000."
+  },
+  {
+    "id": 118,
+    "diff": "daha-cetin",
+    "q": "FS peşə gəliri 30000, digər fəaliyyətdən 40000. Peşə payı və güzəşt?",
+    "options": [
+      "Peşə 75% tam tətbiq olunur",
+      "Hər ikisi 75% azaddır",
+      "Yalnız digər fəaliyyət vergiyə cəlb olunur",
+      "Peşə payı 30000/70000 ≈ 43% < 50% olduğu üçün peşə güzəşti şamil edilmir"
+    ],
+    "answer": 3,
+    "explain": "Peşə gəlirinin ümumi gəlirdə payı 50%-dən az olmamalıdır."
+  },
+  {
+    "id": 119,
+    "diff": "daha-cetin",
+    "q": "Uzunmüddətli depozit tam faiz azadolması müddəti bitib, amma depozit hələ durur. Bundan sonra faizlər?",
+    "options": [
+      "Tam azadolma müddəti bitdikdən sonra ümumi qaydalar (məsələn aylıq limit) tətbiq oluna bilər",
+      "Avtomatik 0 vergi",
+      "Ömürlük azad qalır",
+      "Faizlər qadağan olunur"
+    ],
+    "answer": 0,
+    "explain": "Tam azadolma müəyyən müddətə verilir; bitəndən sonra digər qaydalar qüvvədə qalır."
+  },
+  {
+    "id": 120,
+    "diff": "daha-cetin",
+    "q": "Park güzəşti 10 ildir. 11-ci ildə park fəaliyyətindən gəlir?",
+    "options": [
+      "Hələ də azaddır",
+      "Yalnız 50% azaddır",
+      "Müddət bitdiyindən ümumi qaydada vergiyə cəlb oluna bilər",
+      "Avtomatik uzadılır"
+    ],
+    "answer": 2,
+    "explain": "Güzəşt qeydiyyat ilindən 10 il müddətinədir."
+  },
+  {
+    "id": 121,
+    "diff": "daha-cetin",
+    "q": "Film prodüserinin gəlirinin 90%-i azaddır. Qalan 10% üçün nə deməkdir?",
+    "options": [
+      "Gəlirin 10%-i bu güzəştlə azad deyil və ümumi qaydada vergiyə cəlb oluna bilər",
+      "0 vergi",
+      "Yalnız ƏDV tutulur",
+      "O da azaddır"
+    ],
+    "answer": 0,
+    "explain": "90% azadlıq deməkdir ki, 10% güzəştdən kənarda qalır."
+  },
+  {
+    "id": 122,
+    "diff": "daha-cetin",
+    "q": "Dövlət-özəl tərəfdaşlıq müqaviləsi 40 il yazılıb. Gəlir vergisi güzəşti maksimum?",
+    "options": [
+      "Yalnız 5 il",
+      "Güzəşt olmur",
+      "40 il",
+      "Müqavilə uzun olsa belə, qanuni maksimum (tikinti daxil) aşılmamalıdır"
+    ],
+    "answer": 3,
+    "explain": "Müqavilə müddəti nəzərə alınır, lakin 30 ildən (tikinti daxil) çox olmayaraq."
+  },
+  {
+    "id": 123,
+    "diff": "daha-cetin",
+    "q": "Şəxs eyni vaxtda: şəhid valideyni (800), müharibə veteranı (400), himayə (50). Hansı düzgün tətbiq məntiqidir?",
+    "options": [
+      "Kateqoriya güzəştlərindən 800 seçilir; himayə ayrı qayda ilə qiymətləndirilir",
+      "800+400+50=1250",
+      "Yalnız 400",
+      "Yalnız 50"
+    ],
+    "answer": 0,
+    "explain": "800/400/200/100 qrupunda ən böyüyü 800; himayə bu “birini seç” siyahısına daxil deyil."
+  },
+  {
+    "id": 124,
+    "diff": "daha-cetin",
+    "q": "Kiçik müəssisə dividend azadolması üçün “ardıcıl 12 ayın istənilən ayında” həcm şərti nə deməkdir?",
+    "options": [
+      "Yalnız dekabr ayına baxılır",
+      "12 aylıq pəncərədə heç bir ayın əməliyyat həcmi həddi aşmamalıdır",
+      "İllik cəm 200000-dən az olsa kifayətdir",
+      "Yalnız orta aylıq həcmə baxılır"
+    ],
+    "answer": 1,
+    "explain": "Ardıcıl 12 aylıq dövrün istənilən ayında həcm 200000-ə qədər olmalıdır."
+  },
+  {
+    "id": 125,
+    "diff": "daha-cetin",
+    "q": "Yığım sığortası müqaviləsi 3 illikdir, amma işəgötürən haqqı işçinin vergiyə cəlb olunan gəlirinin 70%-i qədər ödəyir. Azadolma?",
+    "options": [
+      "Heç nə azad deyil",
+      "Yalnız 3 ildən sonra hər şey azaddır",
+      "Yalnız gəlirin 50%-dən çox olmayan hissə azadolma şərtinə uyğun gəlir; artıq hissə bu örtüyə düşməyə bilər",
+      "Tam haqq azaddır"
+    ],
+    "answer": 2,
+    "explain": "Qeyri-dövlət işəgötürənin yığım/pensiya sığortası haqqı gəlirin 50%-dən çox olmamalıdır."
+  },
+  {
+    "id": 126,
+    "diff": "daha-cetin",
+    "q": "Qeyri-rezident işçi Azərbaycanda daimi nümayəndəlik vasitəsilə ödəniş alır. “Qeyri-rezident iş yeri gəliri azadolması”?",
+    "options": [
+      "Azaddır",
+      "Yalnız 200 manat",
+      "Yalnız 50%",
+      "Bu azadolma PE ilə bağlı ödənişə şamil edilmir"
+    ],
+    "answer": 3,
+    "explain": "Azadolma PE tərəfindən/adından və ya PE fəaliyyəti ilə əlaqədar ödənilməyən hallar üçündür."
+  },
+  {
+    "id": 127,
+    "diff": "orta",
+    "q": "Diplomatik nümayəndəlik/konsulluqda xidmət keçən diplomatik xidmət əməkdaşlarına ödənilən müavinət, kompensasiya və aylıq əlavə gəlir vergisindən azad ola bilərmi?",
+    "options": [
+      "Bəli — qanunda göstərilən qaydada ödənilən belə məbləğlər azadolmaya daxildir",
+      "Yalnız xarici valyutada olduqda",
+      "Xeyr — yalnız əməkhaqqı azaddır",
+      "Yalnız 50%"
+    ],
+    "answer": 0,
+    "explain": "Diplomatik xidmət əməkdaşlarına müavinət, kompensasiya və aylıq əlavə azadolma dairəsinə daxildir."
+  },
+  {
+    "id": 128,
+    "diff": "orta",
+    "q": "Əsas iş yerində illik muzdlu gəlir müəyyən həddən çox olmadıqda hansı sabit azadolma tətbiq oluna bilər?",
+    "options": [
+      "Yalnız aylıq 200 manat — illik azadolma yoxdur",
+      "İllik gəlir həddi ödəyəndə illik sabit məbləğ (2400 manat) azad ola bilər",
+      "İllik gəlirin 50%-i azaddır",
+      "İllik azadolma yalnız pensiyaçılara verilir"
+    ],
+    "answer": 1,
+    "explain": "İllik gəlir 30000 manatadək olduqda 2400 manat məbləğində hissə azaddır."
+  },
+  {
+    "id": 129,
+    "diff": "cetin",
+    "q": "Əsas iş yerində aylıq gəlir 2000, illik gəlir isə 35000 manatdır. Aylıq və illik sabit azadolmalar eyni vaxtda necə qiymətləndirilir?",
+    "options": [
+      "Aylıq azadolma gəlir həddinə uyğun ola bilər; illik azadolma isə illik hədd aşıldığı üçün tətbiq olunmur",
+      "Yalnız illik 2400 qalır",
+      "Heç biri tətbiq olunmur",
+      "Hər ikisi avtomatik tətbiq olunur"
+    ],
+    "answer": 0,
+    "explain": "Aylıq azadolma aylıq həddə (≤2500), illik azadolma illik həddə (≤30000) bağlıdır. 35000 illik həddi aşır."
+  },
+  {
+    "id": 130,
+    "diff": "orta",
+    "q": "Dəymiş zərərlərin ödənilməsi ilə bağlı alınan kompensasiya ödənişləri gəlir vergisindən azaddırmı?",
+    "options": [
+      "Xeyr — kompensasiya həmişə vergiyə cəlb olunur",
+      "Yalnız 50%",
+      "Yalnız sığorta şirkətindən olduqda",
+      "Bəli"
+    ],
+    "answer": 3,
+    "explain": "Dəymiş zərərlərin ödənilməsi ilə bağlı alınan kompensasiya ödənişləri azaddır."
+  },
+  {
+    "id": 131,
+    "diff": "orta",
+    "q": "Dövlət təqaüdləri gəlir vergisindən azaddırmı?",
+    "options": [
+      "Bəli",
+      "Xeyr",
+      "Yalnız 50%",
+      "Yalnız tələbə təqaüdü"
+    ],
+    "answer": 0,
+    "explain": "Dövlət təqaüdləri azadolma siyahısındadır."
+  },
+  {
+    "id": 132,
+    "diff": "orta",
+    "q": "Dövlət müavinətləri (müvəqqəti əmək qabiliyyəti itirmə müavinəti istisna) azaddırmı?",
+    "options": [
+      "Yalnız uşaq müavinəti",
+      "Bəli — müvəqqəti əmək qabiliyyəti itirmə müavinəti istisna olmaqla dövlət müavinətləri azaddır",
+      "Xeyr — bütün müavinətlər vergiyə cəlb olunur",
+      "Yalnız 200 manatadək"
+    ],
+    "answer": 1,
+    "explain": "Dövlət müavinətləri azaddır; müvəqqəti əmək qabiliyyəti itirmə müavinətləri istisna olunub."
+  },
+  {
+    "id": 133,
+    "diff": "orta",
+    "q": "İşçilərin sayı və ştatların ixtisarı ilə əmək müqaviləsinə xitamda Əmək Məcəlləsinə uyğun təminat azaddırmı?",
+    "options": [
+      "Bəli — ixtisar halları da azadolmaya daxildir",
+      "Yalnız 3 aylıq məbləğ",
+      "Yalnız 50%",
+      "Xeyr — yalnız müəssisə ləğvində azaddır"
+    ],
+    "answer": 0,
+    "explain": "Ləğv, fəaliyyətə xitam və ixtisar ilə bağlı Əmək Məcəlləsinə uyğun təminatlar azaddır."
+  },
+  {
+    "id": 134,
+    "diff": "orta",
+    "q": "Qanun və müvafiq orqan qərarları əsasında dövlət büdcəsindən fərdi birdəfəlik ödəmə/maddi yardım azaddırmı?",
+    "options": [
+      "Yalnız 2500-ə qədər",
+      "Yalnız 50%",
+      "Xeyr",
+      "Bəli"
+    ],
+    "answer": 3,
+    "explain": "Büdcədən belə fərdi birdəfəlik ödəmələr və maddi yardımlar azaddır."
+  },
+  {
+    "id": 135,
+    "diff": "orta",
+    "q": "KT məhsullarının istehsalı ilə məşğul olan fiziki şəxsin bu fəaliyyət üzrə satışdankənar gəlirləri azaddırmı?",
+    "options": [
+      "Yalnız subsidiya azaddır",
+      "Xeyr — yalnız satış gəliri azaddır",
+      "Bəli — satışdankənar gəlirlər də azadolmaya daxildir",
+      "Yalnız 50%"
+    ],
+    "answer": 2,
+    "explain": "KT istehsalı ilə məşğul olan fiziki şəxslərin bu fəaliyyət üzrə satışdankənar gəlirləri azaddır."
+  },
+  {
+    "id": 136,
+    "diff": "orta",
+    "q": "KT istehsalı ilə əlaqədar fiziki şəxslərə dövlət büdcəsindən verilən subsidiyalar azaddırmı?",
+    "options": [
+      "Xeyr",
+      "Bəli",
+      "Yalnız 50%",
+      "Yalnız 20000-ə qədər"
+    ],
+    "answer": 1,
+    "explain": "KT istehsalı ilə əlaqədar büdcə subsidiyaları azaddır."
+  },
+  {
+    "id": 137,
+    "diff": "orta",
+    "q": "Hakimlərə və prokurorluq işçilərinə ödənilən mükafat və maddi təminatlar (vəzifə/rütbə maaşı deyil) azadolmaya düşə bilərmi?",
+    "options": [
+      "Bəli — hakimlər və prokurorluq işçiləri də bu kompensasiya azadolması dairəsindədir",
+      "Yalnız 50%",
+      "Yalnız ezamiyyə",
+      "Xeyr — yalnız hərbi qulluqçulara şamil edilir"
+    ],
+    "answer": 0,
+    "explain": "Hakimlər, prokurorluq işçiləri və digər göstərilən kateqoriyalar üçün vəzifə/rütbə maaşı istisna olmaqla ödənişlər azad ola bilər."
+  },
+  {
+    "id": 138,
+    "diff": "cetin",
+    "q": "Hüquq mühafizə orqanının (o cümlədən vergi orqanının) xüsusi rütbəsi olan əməkdaşının vəzifə maaşı ilə mükafatı eyni azadolma rejimindədirmi?",
+    "options": [
+      "Bəli, hər ikisi azaddır",
+      "Yalnız maaş azaddır",
+      "Heç biri azad deyil",
+      "Xeyr — vəzifə və xüsusi rütbəyə görə maaşlar istisna olunub; digər ödənişlər azad ola bilər"
+    ],
+    "answer": 3,
+    "explain": "Vəzifə və hərbi (xüsusi) rütbəyə görə maaşlar istisna olunub."
+  },
+  {
+    "id": 139,
+    "diff": "orta",
+    "q": "Əməliyyat-axtarış fəaliyyəti subyektləri ilə əməkdaşlıq edən şəxslərə ödənilən əməkhaqqı, mükafat və maddi təminatlar azaddırmı?",
+    "options": [
+      "Bəli",
+      "Yalnız nağdsız",
+      "Xeyr",
+      "Yalnız 50%"
+    ],
+    "answer": 0,
+    "explain": "Bu kateqoriyaya ödənilən bütün növ əməkhaqqı, mükafat və maddi təminatlar azadolmaya daxildir."
+  },
+  {
+    "id": 140,
+    "diff": "orta",
+    "q": "Kəşfiyyat və əks-kəşfiyyat fəaliyyəti subyektlərinə kömək edən şəxslərə ödənişlər azaddırmı?",
+    "options": [
+      "Xeyr",
+      "Yalnız 50%",
+      "Bəli",
+      "Yalnız 200 manat"
+    ],
+    "answer": 2,
+    "explain": "Kəşfiyyat/əks-kəşfiyyat subyektlərinə kömək edən şəxslərə ödənişlər azaddır."
+  },
+  {
+    "id": 141,
+    "diff": "orta",
+    "q": "Azərbaycanın Milli Qəhrəmanının muzdlu iş üzrə aylıq güzəşt məbləği hansı qrupdadır?",
+    "options": [
+      "400 manat",
+      "100 manat",
+      "200 manat",
+      "800 manat"
+    ],
+    "answer": 0,
+    "explain": "Milli Qəhrəmanlar 400 manatlıq güzəşt kateqoriyasındadır."
+  },
+  {
+    "id": 142,
+    "diff": "orta",
+    "q": "Sovet İttifaqı Qəhrəmanı və Sosialist Əməyi Qəhrəmanının aylıq güzəşti?",
+    "options": [
+      "200 manat",
+      "50 manat",
+      "800 manat",
+      "400 manat"
+    ],
+    "answer": 3,
+    "explain": "Bu qəhrəmanlar 400 manatlıq kateqoriyadadır."
+  },
+  {
+    "id": 143,
+    "diff": "orta",
+    "q": "1941–1945-ci illərdə arxa cəbhədə fədakar əməyə görə orden/medalla təltif olunmuş şəxsin aylıq güzəşti?",
+    "options": [
+      "200 manat",
+      "100 manat",
+      "800 manat",
+      "400 manat"
+    ],
+    "answer": 3,
+    "explain": "Bu kateqoriya 400 manatlıq güzəşt siyahısındadır."
+  },
+  {
+    "id": 144,
+    "diff": "orta",
+    "q": "Əlilliyi olan uşağın muzdlu iş üzrə aylıq güzəşt məbləği hansı qrupdadır?",
+    "options": [
+      "100 manat",
+      "200 manat",
+      "400 manat",
+      "800 manat"
+    ],
+    "answer": 1,
+    "explain": "Əlilliyi olan uşaqlar 200 manatlıq güzəşt qrupundadır."
+  },
+  {
+    "id": 145,
+    "diff": "orta",
+    "q": "Daimi qulluq tələb edən əlil uşağa baxan və birlikdə yaşayan qəyyumun güzəşti ola bilərmi?",
+    "options": [
+      "Yalnız 50 manat",
+      "Yalnız 100 manat",
+      "Bəli — qəyyum (və himayəçi) də bu güzəşt dairəsindədir",
+      "Xeyr — yalnız valideynlərə"
+    ],
+    "answer": 2,
+    "explain": "Valideyn, övladlığa götürən, arvad/ər, himayəçi və qəyyum göstərilib."
+  },
+  {
+    "id": 146,
+    "diff": "orta",
+    "q": "81–100% əlilə baxan və birlikdə yaşayan ərin (arvadın) güzəşti valideyn güzəşti ilə eyni məbləğ qrupundadır mı?",
+    "options": [
+      "Xeyr — ərin güzəşti yoxdur",
+      "Ər üçün 100 manatdır",
+      "Ər üçün 400 manatdır",
+      "Bəli — eyni 200 manatlıq qrupdadır"
+    ],
+    "answer": 3,
+    "explain": "Arvad/ər də eyni 200 manatlıq güzəşt qrupuna daxildir."
+  },
+  {
+    "id": 147,
+    "diff": "orta",
+    "q": "Vəzifələrinin icrası zamanı həlak olmuş dövlət qulluqçusunun valideynlərinin aylıq güzəşti hansı qrupdadır?",
+    "options": [
+      "400 manat",
+      "100 manat",
+      "800 manat",
+      "200 manat"
+    ],
+    "answer": 1,
+    "explain": "Həlak olmuş dövlət qulluqçusunun valideynləri 100 manatlıq kateqoriyadadır."
+  },
+  {
+    "id": 148,
+    "diff": "orta",
+    "q": "Həlak olmuş dövlət qulluqçusunun arvadına (ərinə) 100 manat güzəşt nə zaman verilmir?",
+    "options": [
+      "Uşağı olduqda",
+      "Təkrar nikaha girdikdə",
+      "İşləmədikdə",
+      "Həmişə verilir"
+    ],
+    "answer": 1,
+    "explain": "Arvadlara/ərlərə güzəşt təkrar nikaha girməmiş olduqda verilir."
+  },
+  {
+    "id": 149,
+    "diff": "orta",
+    "q": "Təlim-yoxlama toplanışlarına çağırılmış hərbi vəzifəlilərin aylıq güzəşti?",
+    "options": [
+      "200 manat",
+      "100 manat",
+      "50 manat",
+      "400 manat"
+    ],
+    "answer": 1,
+    "explain": "Əfqanıstan/döyüş ölkələri kateqoriyası ilə birlikdə 100 manatlıq qrupdadır."
+  },
+  {
+    "id": 150,
+    "diff": "orta",
+    "q": "Himayədə gündüz təhsil alan tələbə neçə yaşa qədər (ilin sonu) himayə sayına daxil ola bilər?",
+    "options": [
+      "Yalnız 18 yaşa qədər",
+      "25 yaşınadək",
+      "Limitsiz",
+      "23 yaşınadək"
+    ],
+    "answer": 3,
+    "explain": "Gündüz təhsil alan şagird və tələbələr 23 yaşınadək himayə kontekstində nəzərə alına bilər."
+  },
+  {
+    "id": 151,
+    "diff": "cetin",
+    "q": "Himayədə 17 yaşlı uşaq və 22 yaşlı gündüz tələbə var; üçüncü nəfər yoxdur. Azı 3 himayədar şərti?",
+    "options": [
+      "Ödənmir — cəmi 2 nəfərdir",
+      "Ödənir — tələbə iki nəfər sayılır",
+      "Yalnız uşağa görə 100 manat",
+      "Tələbə olduğu üçün avtomatik 50 manat verilir"
+    ],
+    "answer": 0,
+    "explain": "Hər biri bir nəfər sayılır; 2 < 3."
+  },
+  {
+    "id": 152,
+    "diff": "orta",
+    "q": "Qanuna əsasən tam dövlət təminatında olan şəxs himayədə olanlara aid edilirmi?",
+    "options": [
+      "Bəli",
+      "Yalnız uşaqlar istisna",
+      "Xeyr — himayədə sayılmır",
+      "Yalnız əlillər istisna"
+    ],
+    "answer": 2,
+    "explain": "Tam dövlət təminatında olanlar himayədə olanlara aid edilmir."
+  },
+  {
+    "id": 153,
+    "diff": "orta",
+    "q": "Daşınan əmlak azadolmasından incəsənət əsərinin təqdimi istisna olunubmu?",
+    "options": [
+      "Bəli — incəsənət əsərləri istisna olunub",
+      "Yalnız muzeyə satışda istisna",
+      "Yalnız 50% azaddır",
+      "Xeyr — azaddır"
+    ],
+    "answer": 0,
+    "explain": "İncəsənət əsərləri daşınan əmlak azadolmasından istisna olunub."
+  },
+  {
+    "id": 154,
+    "diff": "orta",
+    "q": "Əntiq əşyanın təqdimindən gəlir daşınan əmlak azadolmasına düşürmü?",
+    "options": [
+      "Yalnız 50%",
+      "Yalnız 20000-ə qədər",
+      "Bəli, azaddır",
+      "Xeyr — əntiq əşyalar istisna olunub"
+    ],
+    "answer": 3,
+    "explain": "Əntiq əşyalar istisna olunub."
+  },
+  {
+    "id": 155,
+    "diff": "orta",
+    "q": "Vergi ödəyicisinin sahibkarlıq fəaliyyətində istifadə etdiyi əmlakın təqdimindən gəlir daşınan əmlak azadolmasına düşürmü?",
+    "options": [
+      "Yalnız 3 ildən sonra azaddır",
+      "Bəli",
+      "Xeyr — sahibkarlıqda istifadə olunan/edilmiş əmlak istisna olunub",
+      "Yalnız 50%"
+    ],
+    "answer": 2,
+    "explain": "Sahibkarlıq fəaliyyətində istifadə edilən və ya edilmiş əmlak istisna olunub."
+  },
+  {
+    "id": 156,
+    "diff": "orta",
+    "q": "Sığorta hadisəsi baş verdikdə zərərin əvəzini ödəmək üçün sığortaolunana/faydalanan şəxsə verilən vəsait azaddırmı?",
+    "options": [
+      "Xeyr — sığorta ödənişi vergiyə cəlb olunur",
+      "Bəli — pul və ya natura şəklində ödənilmiş belə vəsait azaddır",
+      "Yalnız 50%",
+      "Yalnız həyat sığortasında"
+    ],
+    "answer": 1,
+    "explain": "Sığorta hadisəsində zərərin əvəzi üçün ödənilən vəsait azaddır."
+  },
+  {
+    "id": 157,
+    "diff": "orta",
+    "q": "İşəgötürənin ödədiyi icbari sığorta haqları işçi üçün azaddırmı?",
+    "options": [
+      "Yalnız 50%",
+      "Yalnız 3 ildən sonra",
+      "Bəli — bütün növ icbari sığorta haqları da azadolmaya daxildir",
+      "Xeyr — yalnız könüllü tibbi sığorta azaddır"
+    ],
+    "answer": 2,
+    "explain": "İşəgötürənin ödədiyi bütün növ icbari sığorta və könüllü tibbi sığorta haqları azaddır."
+  },
+  {
+    "id": 158,
+    "diff": "orta",
+    "q": "Təqvim ili ərzində alınan birdəfəlik müavinət (ailə üzvü deyil, təhsil/müalicə deyil) hansı limitlə qiymətləndirilə bilər?",
+    "options": [
+      "Limitsiz azaddır",
+      "Tam vergiyə cəlb olunur",
+      "Yalnız 20000",
+      "Hədiyyə ilə eyni ümumi limit qaydası çərçivəsində (2500 manatadək hissə)"
+    ],
+    "answer": 3,
+    "explain": "Birdəfəlik müavinətin dəyərinin 2500 manatadək hissəsi azad ola bilər (xüsusi təhsil/müalicə halları ayrıdır)."
+  },
+  {
+    "id": 159,
+    "diff": "orta",
+    "q": "Sənaye parkı rezidenti ilə texnologiyalar parkı rezidentinin park fəaliyyəti güzəşti eyni müddət məntiqindədirmi?",
+    "options": [
+      "Bəli — hər ikisi qeydiyyat hesabat ilindən müəyyən müddətə (10 il) şamil edilə bilər",
+      "Texnoparkda yalnız 5 il",
+      "Xeyr — yalnız texnoparka şamil edilir",
+      "Sənaye parkında yalnız 3 il"
+    ],
+    "answer": 0,
+    "explain": "Sənaye və ya texnologiyalar parkı rezidentləri üçün eyni tip müddətli güzəşt nəzərdə tutulub."
+  },
+  {
+    "id": 160,
+    "diff": "orta",
+    "q": "Kütləvi təklif edilmiş səhm/istiqraz üzrə dividend-faiz güzəştinin başlanğıcı və müddəti hansı məntiqlədir?",
+    "options": [
+      "Müddətsizdir",
+      "Yalnız 1 il",
+      "Müəyyən tarixdən etibarən müəyyən il (5 il) müddətində",
+      "Yalnız 10 il"
+    ],
+    "answer": 2,
+    "explain": "2023-cü il fevralın 1-dən 5 il müddətində nəzərdə tutulub."
+  },
+  {
+    "id": 161,
+    "diff": "orta",
+    "q": "Kütləvi təklif edilmiş səhm/istiqraz üzrə güzəşt yalnız ölkə daxilindəki ticarətə şamil edilirmi?",
+    "options": [
+      "Xeyr — ölkə hüdudlarından kənarda da ticarətə buraxılmış alətlər əhatə oluna bilər",
+      "Yalnız bank istiqrazları",
+      "Yalnız xarici bazar",
+      "Bəli, yalnız ölkə daxili"
+    ],
+    "answer": 0,
+    "explain": "Azərbaycan ərazisində, habelə ölkə hüdudlarından kənarda ticarətə buraxılmış alətlər göstərilib."
+  },
+  {
+    "id": 162,
+    "diff": "orta",
+    "q": "Vətən müharibəsindən sonra ərazi bütövlüyü uğrunda döyüş/təxribat nəticəsində şəhid ailəsi statusu almış şəxsin bank borcunun silinməsindən gəlir azaddırmı?",
+    "options": [
+      "Xeyr — yalnız birbaşa müharibə iştirakçılarına",
+      "Yalnız 50%",
+      "Yalnız 20000-ə qədər",
+      "Bəli — şəhid ailəsi statusu almış şəxslər də bu azadolmaya daxildir"
+    ],
+    "answer": 3,
+    "explain": "VM iştirakçıları ilə yanaşı şəhid ailəsi və müəyyən əlillər də əhatə olunur."
+  },
+  {
+    "id": 163,
+    "diff": "orta",
+    "q": "İdman mərc oyunlarından pul uduşu lotereya uduşu ilə eyni limit məntiqindədirmi?",
+    "options": [
+      "Bəli — hər ikisində pul uduşunun müəyyən limitə qədər hissəsi azad ola bilər",
+      "Xeyr — mərc uduşu həmişə vergiyə cəlb olunur",
+      "Yalnız lotereya azaddır",
+      "Mərc uduşu tam azaddır"
+    ],
+    "answer": 0,
+    "explain": "Lotereya və idman mərc oyunlarından 500 manatadək pul uduşları azaddır."
+  },
+  {
+    "id": 164,
+    "diff": "orta",
+    "q": "Jurnalist fəaliyyəti peşə 75% güzəşt siyahısına daxildirmi?",
+    "options": [
+      "Yalnız 50%",
+      "Bəli — digər şərtlər (gəlir həddi və s.) ödəyərsə",
+      "Xeyr",
+      "Yalnız media subyekti güzəşti ilə"
+    ],
+    "answer": 1,
+    "explain": "Jurnalistlərin fəaliyyəti peşə siyahısındadır."
+  },
+  {
+    "id": 165,
+    "diff": "orta",
+    "q": "Hüquq, sərbəst auditor, mühasibat və maliyyə məsləhət xidmətləri peşə 75% güzəştinə düşürmü?",
+    "options": [
+      "Yalnız auditorluq",
+      "Yalnız hüquq",
+      "Bəli — siyahıdadır",
+      "Xeyr — yalnız proqram və tərcümə"
+    ],
+    "answer": 2,
+    "explain": "Hüquq, auditor, mühasibat və maliyyə məsləhəti siyahıdadır."
+  },
+  {
+    "id": 166,
+    "diff": "orta",
+    "q": "Elm, təhsil, mədəniyyət və idman sahəsində xidmətlər peşə 75% güzəştinə daxildirmi?",
+    "options": [
+      "Xeyr",
+      "Yalnız idman",
+      "Yalnız təhsil",
+      "Bəli"
+    ],
+    "answer": 3,
+    "explain": "Bu sahələrdə göstərilən xidmətlər siyahıdadır."
+  },
+  {
+    "id": 167,
+    "diff": "orta",
+    "q": "Araşdırma və tədqiqat fəaliyyəti peşə 75% güzəştinə daxildirmi?",
+    "options": [
+      "Yalnız 50%",
+      "Xeyr",
+      "Bəli",
+      "Yalnız dövlət sifarişi ilə"
+    ],
+    "answer": 2,
+    "explain": "Araşdırma və tədqiqat sahəsində fəaliyyət siyahıdadır."
+  },
+  {
+    "id": 168,
+    "diff": "orta",
+    "q": "Layihə-dizayn və dekorasiya xidmətləri peşə 75% güzəştinə daxildirmi?",
+    "options": [
+      "Xeyr",
+      "Bəli",
+      "Yalnız memarlıq",
+      "Yalnız 50%"
+    ],
+    "answer": 1,
+    "explain": "Layihə-dizayn və dekorasiya xidmətləri siyahıdadır."
+  },
+  {
+    "id": 169,
+    "diff": "orta",
+    "q": "Bazar konyukturunun öyrənilməsi peşə 75% güzəştinə daxildirmi?",
+    "options": [
+      "Bəli",
+      "Yalnız ixrac üçün",
+      "Yalnız 50%",
+      "Xeyr"
+    ],
+    "answer": 0,
+    "explain": "Bazar konyukturunun öyrənilməsi siyahıdadır."
+  },
+  {
+    "id": 170,
+    "diff": "orta",
+    "q": "Qiymətləndirmə fəaliyyəti peşə 75% güzəştinə daxildirmi?",
+    "options": [
+      "Xeyr",
+      "Yalnız daşınmaz əmlak",
+      "Yalnız 50%",
+      "Bəli"
+    ],
+    "answer": 3,
+    "explain": "Qiymətləndirmə fəaliyyəti siyahıdadır."
+  },
+  {
+    "id": 171,
+    "diff": "orta",
+    "q": "Turizm bələdçiliyi peşə 75% güzəştinə daxildirmi?",
+    "options": [
+      "Bəli",
+      "Xeyr — turizm heç vaxt daxil deyil",
+      "Yalnız 50%",
+      "Yalnız xarici turistlərlə"
+    ],
+    "answer": 0,
+    "explain": "Turizm bələdçiliyi siyahıdadır."
+  },
+  {
+    "id": 172,
+    "diff": "orta",
+    "q": "Xidmətlərin ixracı peşə 75% güzəşt siyahısına daxildirmi?",
+    "options": [
+      "Xeyr",
+      "Yalnız İT xidmətləri",
+      "Bəli",
+      "Yalnız 50%"
+    ],
+    "answer": 2,
+    "explain": "Xidmətlərin ixracı siyahıdadır."
+  },
+  {
+    "id": 173,
+    "diff": "orta",
+    "q": "Məcburi köçkünlərə bərabər tutulan şəxslər güzəşt dairəsinə düşürmü?",
+    "options": [
+      "Bəli — onlara bərabər tutulan şəxslər də göstərilib (daimi məskunlaşma istisnası ilə)",
+      "Yalnız 200 manat",
+      "Yalnız 50 manat",
+      "Xeyr — yalnız məcburi köçkün statusu"
+    ],
+    "answer": 0,
+    "explain": "Məcburi köçkünlər və onlara bərabər tutulan şəxslər 100 manatlıq qrupdadır."
+  },
+  {
+    "id": 174,
+    "diff": "orta",
+    "q": "Güzəşt hüququnu təsdiq edən sənədlər təqdim edilən andan güzəşt tətbiq edilirmi?",
+    "options": [
+      "Yalnız növbəti aydan",
+      "Vergi orqanı özü avtomatik tətbiq edir",
+      "Xeyr — yalnız ilin əvvəlindən",
+      "Bəli — ümumi qayda belədir (əsas iş yerində)"
+    ],
+    "answer": 3,
+    "explain": "Müəyyənləşdirilmiş sənədlərin təqdim edildiyi andan tətbiq edilir və yalnız əsas iş yerində həyata keçirilir."
+  },
+  {
+    "id": 175,
+    "diff": "cetin",
+    "q": "Respublika qeyri-idman yarışında 500 manat pul mükafatı. Azad/vergiyə cəlb məntiqi?",
+    "options": [
+      "Yalnız 50% azaddır",
+      "Tam azaddır çünki respublika səviyyəsidir",
+      "Yerli qeyri-idman limiti kiçikdir — limit üstü vergiyə cəlb oluna bilər",
+      "Tam 500 vergiyə cəlb olunur"
+    ],
+    "answer": 2,
+    "explain": "Respublika/regional/şəhər/rayon qeyri-idmanda pul mükafatı 200 manatadək azaddır."
+  },
+  {
+    "id": 176,
+    "diff": "cetin",
+    "q": "Şəhid ailəsinə maddi yardım 15000 manat. Bu, şəhid ailəsi üçün xüsusi yardım limiti daxilindədirmi?",
+    "options": [
+      "Xeyr — limit 10000-dir",
+      "Bəli — 20000-lik limit daxilində tam azad ola bilər",
+      "Yalnız 2500 azaddır",
+      "Tam vergiyə cəlb olunur"
+    ],
+    "answer": 1,
+    "explain": "Şəhid olmuş şəxslərin ailə üzvlərinin maddi yardımı 20000 manatadək azad ola bilər."
+  },
+  {
+    "id": 177,
+    "diff": "cetin",
+    "q": "Hərbi əməliyyatlar nəticəsində əlil olan hərbi qulluqçuya maddi yardım 18000 manat (arayış lazım deyil — hərbi qulluqçu). Azadolma məntiqi?",
+    "options": [
+      "Yalnız 2500",
+      "Yalnız 50%",
+      "Xüsusi 20000-lik limit daxilində azad ola bilər",
+      "Tam vergiyə cəlb olunur"
+    ],
+    "answer": 2,
+    "explain": "Hərbi qulluqçular üçün 20000-lik maddi yardım azadolması var; arayış şərti əsasən mülki şəxslər üçündür."
+  },
+  {
+    "id": 178,
+    "diff": "cetin",
+    "q": "İllik muzdlu gəlir 28000 manatdır (əsas iş yeri). İllik sabit azadolma?",
+    "options": [
+      "Tətbiq olunmur — yalnız aylıq var",
+      "Yalnız 200 manat",
+      "28000-in hamısı azaddır",
+      "Hədd ödənirsə 2400 manat azad ola bilər"
+    ],
+    "answer": 3,
+    "explain": "İllik gəlir 30000-ə qədərdirsə 2400 manat azadolma mümkündür."
+  },
+  {
+    "id": 179,
+    "diff": "cetin",
+    "q": "İllik muzdlu gəlir 32000 manatdır. İllik 2400 manatlıq azadolma?",
+    "options": [
+      "Tətbiq olunmur — illik hədd aşılıb",
+      "Yalnız 200 manat",
+      "Tətbiq olunur",
+      "Yalnız 1200 manat"
+    ],
+    "answer": 0,
+    "explain": "İllik gəlir 30000-dən çox olduqda bu illik azadolma tətbiq olunmur."
+  },
+  {
+    "id": 180,
+    "diff": "cetin",
+    "q": "Hakimə ödənilən vəzifə maaşı azadolma istisnasına düşürmü?",
+    "options": [
+      "Xeyr — maaş da azaddır",
+      "Yalnız 50% azaddır",
+      "Bəli — vəzifə maaşı istisna olunub",
+      "Yalnız 400 manat güzəşt var"
+    ],
+    "answer": 2,
+    "explain": "Vəzifə və hərbi (xüsusi) rütbəyə görə maaşlar istisna olunub."
+  },
+  {
+    "id": 181,
+    "diff": "cetin",
+    "q": "Himayədə 20 yaşlı gündüz tələbə var. 18 yaş qaydası onu himayədən çıxarırmı?",
+    "options": [
+      "Xeyr — gündüz tələbə/şagird 23 yaşınadək ayrıca qayda ilə nəzərə alına bilər",
+      "Yalnız əyani magistratura",
+      "Yalnız 21 yaşa qədər",
+      "Bəli — 18-dən sonra heç kim himayədə olmur"
+    ],
+    "answer": 0,
+    "explain": "Uşaqlar 18, tələbə/şagirdlər 23 yaş qaydası ilə fərqlənir."
+  },
+  {
+    "id": 182,
+    "diff": "cetin",
+    "q": "Tam dövlət təminatında olan uşaq himayə sayına daxil edilirmi?",
+    "options": [
+      "Bəli — uşaq olduğu üçün",
+      "Yalnız əlil uşaqlar istisna",
+      "Yalnız 50 manat azaldılır",
+      "Xeyr — tam dövlət təminatında olanlar himayədə sayılmır"
+    ],
+    "answer": 3,
+    "explain": "Tam dövlət təminatında olanlar himayədə olanlara aid edilmir."
+  },
+  {
+    "id": 183,
+    "diff": "cetin",
+    "q": "Milli Qəhrəman (400) və 61–100% əlil, müharibə əlili deyil (200). Aylıq güzəşt?",
+    "options": [
+      "400 (ən böyüyü)",
+      "600",
+      "800",
+      "200"
+    ],
+    "answer": 0,
+    "explain": "Bir neçə kateqoriya güzəştindən yalnız ən böyüyü — 400."
+  },
+  {
+    "id": 184,
+    "diff": "cetin",
+    "q": "1941–1945 arxa cəbhə orden sahibini ilə müharibə veteranı eyni məbləğ qrupundadır mı?",
+    "options": [
+      "Hər ikisi 200",
+      "Bəli — hər ikisi 400 manatlıq qrupdadır",
+      "Xeyr — biri 100, digəri 400",
+      "Hər ikisi 800"
+    ],
+    "answer": 1,
+    "explain": "Hər ikisi 400 manatlıq kateqoriyadadır."
+  },
+  {
+    "id": 185,
+    "diff": "cetin",
+    "q": "Əlil uşağa baxan himayəçi ilə eyni uşağa baxan valideyn eyni vaxtda 200 manat güzəşt ala bilərmi?",
+    "options": [
+      "Yalnız uşağın özünə güzəşt var",
+      "Hər ikisinə 100 manat",
+      "Xeyr — valideynlərdən/baxıcılardan biri (öz istəyi ilə) nəzərdə tutulur",
+      "Bəli, hər ikisi"
+    ],
+    "answer": 2,
+    "explain": "Valideynlərdən biri (övladlığa götürən daxil) və ya arvad/ər/himayəçi/qəyyum — biri seçilir."
+  },
+  {
+    "id": 186,
+    "diff": "cetin",
+    "q": "Dövlət qulluqçusu həlak olub; dul arvad təkrar evlənib. 100 manat güzəşt?",
+    "options": [
+      "Qalır",
+      "800 manat olur",
+      "400 manata yüksəlir",
+      "Verilmir — təkrar nikah şərti pozulub"
+    ],
+    "answer": 3,
+    "explain": "Arvadlara/ərlərə güzəşt təkrar nikaha girməmiş olma şərti ilə verilir."
+  },
+  {
+    "id": 187,
+    "diff": "cetin",
+    "q": "Təlim-yoxlama toplanışına çağırılmış hərbi vəzifəli ilə Əfqanıstana göndərilmiş hərbi qulluqçu eyni güzəşt qrupundadır mı?",
+    "options": [
+      "Biri 200, digəri 100",
+      "Xeyr",
+      "Bəli — eyni 100 manatlıq kateqoriyada göstərilib",
+      "Biri 400, digəri 100"
+    ],
+    "answer": 2,
+    "explain": "Hər ikisi eyni bənddə 100 manatlıq qrupdadır."
+  },
+  {
+    "id": 188,
+    "diff": "cetin",
+    "q": "Sığorta hadisəsi üzrə zərər ödənişi ilə işəgötürənin könüllü tibbi sığorta haqqı eyni “hadisə ödənişi”dirmi?",
+    "options": [
+      "Bəli, eyni şeydir",
+      "Xeyr — biri hadisə üzrə zərərin əvəzi, digəri işəgötürənin ödədiyi sığorta haqqıdır; hər ikisi azad ola bilər, amma mahiyyət fərqlidir",
+      "Yalnız hadisə ödənişi azaddır",
+      "Yalnız haqq azaddır"
+    ],
+    "answer": 1,
+    "explain": "Hadisə üzrə ödəniş və işəgötürənin sığorta haqqı ayrı-ayrı azadolma elementləridir."
+  },
+  {
+    "id": 189,
+    "diff": "cetin",
+    "q": "KT subsidiya alan istehsalçı eyni zamanda satışdankənar gəlir də əldə edir. Hər ikisi azad ola bilərmi?",
+    "options": [
+      "Bəli — hər ikisi KT azadolması dairəsində göstərilib",
+      "Yalnız satışdankənar",
+      "Heç biri",
+      "Yalnız subsidiya"
+    ],
+    "answer": 0,
+    "explain": "İstehsal gəliri, satışdankənar gəlir və subsidiya eyni KT azadolması kontekstindədir."
+  },
+  {
+    "id": 190,
+    "diff": "cetin",
+    "q": "İdman mərcindən 400 manat uduş. Limit məntiqi ilə vergiyə cəlb?",
+    "options": [
+      "400 vergiyə cəlb olunur",
+      "Yalnız 50% azaddır",
+      "Tam azad deyil çünki mərcdir",
+      "Limit daxilindədirsə 0 ola bilər"
+    ],
+    "answer": 3,
+    "explain": "500 manatadək pul uduşu azad ola bilər; 400 < 500."
+  },
+  {
+    "id": 191,
+    "diff": "cetin",
+    "q": "Xidmət ixracı ilə məşğul FS-nin illik gəliri 60000 (xərclərsiz). Peşə 75%?",
+    "options": [
+      "Tətbiq olunmur — gəlir həddi aşılıb",
+      "Tətbiq olunur çünki ixracdır",
+      "Avtomatik 50%",
+      "Yalnız ixrac hissəsinə 75%"
+    ],
+    "answer": 0,
+    "explain": "Peşə güzəşti üçün illik gəlir 45000-ə qədər olmalıdır."
+  },
+  {
+    "id": 192,
+    "diff": "daha-cetin",
+    "q": "Diplomatik əməkdaşa aylıq əlavə ödənilir; eyni missiyada vətəndaş olmayan işçiyə əməkhaqqı ödənilir. Hər ikisi azadolma dairəsində ola bilərmi?",
+    "options": [
+      "Yalnız əməkhaqqı",
+      "Yalnız aylıq əlavə",
+      "Bəli — müxtəlif elementlər kimi hər ikisi azadolmada göstərilib",
+      "Heç biri"
+    ],
+    "answer": 2,
+    "explain": "Diplomatik əməkdaşlara müavinət/kompensasiya/əlavə və vətəndaş olmayan işçinin əməkhaqqı ayrı-ayrı azadolma hallarıdır."
+  },
+  {
+    "id": 193,
+    "diff": "daha-cetin",
+    "q": "Əsas iş yerində aylıq gəlir 2400 (200 manatlıq azadolma mümkündür), illik gəlir 29000 (2400 manatlıq illik azadolma mümkündür). Bu iki azadolma eyni “ən böyük güzəşt” qaydasına düşürmü?",
+    "options": [
+      "Xeyr — bunlar kateqoriya güzəştləri (800/400/200/100) deyil; ayrı azadolma mexanizmidir",
+      "Yalnız aylıq qalır",
+      "Yalnız illik qalır",
+      "Bəli — yalnız böyüyü qalır"
+    ],
+    "answer": 0,
+    "explain": "“Ən böyük güzəşt” qaydası 1-1/2/3/4 kateqoriyalarına aiddir; 1.6 azadolması ayrıdır."
+  },
+  {
+    "id": 194,
+    "diff": "daha-cetin",
+    "q": "Prokurorluq işçisi olmayan hərbi qulluqçuya mükafat ödənilir. Bu, prokurorluq işçiləri üçün nəzərdə tutulan azadolma məntiqinə oxşar şəkildə qiymətləndirilə bilərmi?",
+    "options": [
+      "Yalnız 50%",
+      "Yalnız rütbə maaşı azaddır",
+      "Xeyr — yalnız prokurorlara",
+      "Bəli — bənddə prokurorluq işçisi olmayan hərbi qulluqçular da ayrıca göstərilib"
+    ],
+    "answer": 3,
+    "explain": "Prokurorluq işçisi olmayan hərbi qulluqçular da eyni azadolma siyahısındadır (maaş istisnası ilə)."
+  },
+  {
+    "id": 195,
+    "diff": "daha-cetin",
+    "q": "Əlilliyi olan uşaq özü muzdlu işləyir. Güzəşt uşağa, yoxsa yalnız baxana verilir?",
+    "options": [
+      "Heç kimə",
+      "Yalnız baxana",
+      "Əlilliyi olan uşağın özü də 200 manatlıq kateqoriyada göstərilib; baxanlar ayrıca şərtdir",
+      "Yalnız 50 manat himayə"
+    ],
+    "answer": 2,
+    "explain": "Əlilliyi olan uşaqlar özləri 200 manatlıq qrupdadır; baxanlar isə ayrı şərtlərlə."
+  },
+  {
+    "id": 196,
+    "diff": "daha-cetin",
+    "q": "Himayədə 2 uşaq + tam dövlət təminatında olan qardaş. Azı 3 himayədar?",
+    "options": [
+      "Ödənir",
+      "Ödənmir — dövlət təminatında olan himayədə sayılmır",
+      "Avtomatik 50 manat",
+      "100 manat güzəşt"
+    ],
+    "answer": 1,
+    "explain": "Tam dövlət təminatında olanlar himayədə sayılmır → 2 < 3."
+  },
+  {
+    "id": 197,
+    "diff": "daha-cetin",
+    "q": "Sahibkarlıqda istifadə olunmuş avadanlıq satılıb. Daşınan əmlak azadolması?",
+    "options": [
+      "Yalnız 50% azaddır",
+      "Yalnız 3 ildən sonra azaddır",
+      "Tətbiq olunmur — sahibkarlıqda istifadə edilmiş əmlak istisnadır",
+      "Azaddır çünki daşınandır"
+    ],
+    "answer": 2,
+    "explain": "Sahibkarlıqda istifadə edilən/edilmiş əmlak istisna olunub."
+  },
+  {
+    "id": 198,
+    "diff": "daha-cetin",
+    "q": "Sığorta hadisəsi üzrə natura şəklində zərər ödənişi (pul yox) azadolmaya düşürmü?",
+    "options": [
+      "Xeyr — yalnız pul",
+      "Yalnız əmlak sığortasında",
+      "Yalnız 50%",
+      "Bəli — pul və ya natura şəklində ödənilmiş vəsait göstərilib"
+    ],
+    "answer": 3,
+    "explain": "Pul və ya natura şəklində ödənilmiş vəsait azaddır."
+  },
+  {
+    "id": 199,
+    "diff": "daha-cetin",
+    "q": "VM-dən sonra əlilliyi müəyyən edilmiş şəxsin kredit borcunun silinməsi ilə adi vergi borcunun silinməsi eyni azadolmadırmı?",
+    "options": [
+      "Xeyr — biri kredit borcu (müəyyən kateqoriyalar), digəri büdcəyə vergi borcunun qanuni silinməsidir",
+      "Yalnız vergi borcu azaddır",
+      "Bəli, eyni bənddir",
+      "Heç biri azad deyil"
+    ],
+    "answer": 0,
+    "explain": "Vergi borcu silinməsi və müharibə kateqoriyalarının kredit borcu silinməsi ayrı azadolmalardır."
+  },
+  {
+    "id": 200,
+    "diff": "daha-cetin",
+    "q": "Peşə siyahısında həm qiymətləndirmə, həm xidmət ixracı var. Eyni FS hər ikisindən gəlir götürür və cəm 40000-dir. Peşə 75% üçün əsas risk nədir?",
+    "options": [
+      "İki fəaliyyət olmaz",
+      "Yalnız ixrac azaddır",
+      "Gəlir həddi və (digər fəaliyyət varsa) peşə gəlirinin ümumi gəlirdə payı şərtləri",
+      "Avtomatik cərimə"
+    ],
+    "answer": 2,
+    "explain": "45000 həddi və digər fəaliyyət olduqda ≥50% peşə payı şərtləri əsasdır."
+  },
+  {
+    "id": 201,
+    "diff": "daha-cetin",
+    "q": "Güzəşt sənədi təqdim edilib, amma işçi əsas iş yerini dəyişib və sənədi yeni əsas işə verməyib. Köhnə (artıq əlavə) işdə güzəşt davam edirmi?",
+    "options": [
+      "Xeyr — güzəşt yalnız cari əsas iş yerində həyata keçirilir",
+      "Avtomatik vergi orqanı köçürür",
+      "Hər iki yerdə yarısı",
+      "Bəli — sənəd bir dəfə verilib"
+    ],
+    "answer": 0,
+    "explain": "Güzəştlər yalnız əsas iş yerində həyata keçirilir."
+  }
+];
+
+
+(function () {
+  "use strict";
+
+  var DIFF_LABEL = {
+    asan: "Asan",
+    orta: "Orta",
+    cetin: "Çətin",
+    "daha-cetin": "Daha çətin"
+  };
+  var LETTERS = ["A", "B", "C", "D"];
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  var els = {
+    start: $("screen-start"),
+    quiz: $("screen-quiz"),
+    result: $("screen-result"),
+    diff: $("diff-filter"),
+    count: $("count-filter"),
+    bankInfo: $("bank-info"),
+    btnStart: $("btn-start"),
+    btnExit: $("btn-exit"),
+    btnNext: $("btn-next"),
+    btnRestart: $("btn-restart"),
+    btnHome: $("btn-home"),
+    qProgress: $("q-progress"),
+    qDiff: $("q-diff"),
+    progressFill: $("progress-fill"),
+    liveScore: $("live-score"),
+    qRef: $("q-ref"),
+    qText: $("q-text"),
+    options: $("options"),
+    feedback: $("feedback"),
+    resultPercent: $("result-percent"),
+    resultSummary: $("result-summary"),
+    statCorrect: $("stat-correct"),
+    statWrong: $("stat-wrong"),
+    statTotal: $("stat-total")
+  };
+
+  var deck = [];
+  var index = 0;
+  var score = 0;
+  var answered = false;
+  var starting = false;
+
+  function showError(msg) {
+    var box = $("js-error");
+    if (box) {
+      box.textContent = msg;
+      box.style.display = "block";
+    } else {
+      alert(msg);
+    }
+  }
+
+  function showScreen(name) {
+    if (els.start) els.start.classList.remove("active");
+    if (els.quiz) els.quiz.classList.remove("active");
+    if (els.result) els.result.classList.remove("active");
+    if (els[name]) els[name].classList.add("active");
+    try {
+      window.scrollTo(0, 0);
+    } catch (e) {}
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    var i, j, t;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function filteredPool() {
+    if (typeof QUESTIONS === "undefined" || !QUESTIONS || !QUESTIONS.length) {
+      return [];
+    }
+    var d = els.diff ? els.diff.value : "all";
+    if (d === "all") return QUESTIONS.slice();
+    return QUESTIONS.filter(function (q) {
+      return q.diff === d;
+    });
+  }
+
+  function updateBankInfo() {
+    if (!els.bankInfo) return;
+    if (typeof QUESTIONS === "undefined") {
+      els.bankInfo.textContent = "Suallar yüklənmədi. Faylı Chrome ilə açın.";
+      return;
+    }
+    var pool = filteredPool();
+    var by = { asan: 0, orta: 0, cetin: 0, "daha-cetin": 0 };
+    QUESTIONS.forEach(function (q) {
+      if (by[q.diff] !== undefined) by[q.diff]++;
+    });
+    els.bankInfo.textContent =
+      "Seçilmiş: " +
+      pool.length +
+      " sual · Bank: " +
+      QUESTIONS.length +
+      " (Asan " +
+      by.asan +
+      ", Orta " +
+      by.orta +
+      ", Çətin " +
+      by.cetin +
+      ", Daha çətin " +
+      by["daha-cetin"] +
+      ")";
+  }
+
+  function startQuiz(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    if (starting) return;
+    starting = true;
+    try {
+      if (typeof QUESTIONS === "undefined" || !QUESTIONS.length) {
+        showError("Suallar yüklənməyib. Faylı Chrome və ya Safari ilə açın.");
+        starting = false;
+        return;
+      }
+      var pool = shuffle(filteredPool());
+      if (!pool.length) {
+        if (els.bankInfo) els.bankInfo.textContent = "Bu filtrə uyğun sual yoxdur.";
+        starting = false;
+        return;
+      }
+      var raw = els.count ? els.count.value : "20";
+      var n = raw === "all" ? pool.length : Math.min(Number(raw) || 20, pool.length);
+      deck = pool.slice(0, n);
+      index = 0;
+      score = 0;
+      answered = false;
+      if (els.liveScore) els.liveScore.textContent = "0";
+      showScreen("quiz");
+      renderQuestion();
+    } catch (err) {
+      showError("Xəta: " + (err && err.message ? err.message : String(err)));
+    }
+    starting = false;
+  }
+
+  function renderQuestion() {
+    answered = false;
+    if (els.btnNext) {
+      els.btnNext.disabled = true;
+      els.btnNext.textContent = index === deck.length - 1 ? "Nəticə" : "Növbəti";
+    }
+    if (els.feedback) {
+      els.feedback.className = "feedback hidden";
+      els.feedback.innerHTML = "";
+    }
+
+    var item = deck[index];
+    if (!item) return;
+
+    if (els.qProgress) els.qProgress.textContent = index + 1 + " / " + deck.length;
+    if (els.qDiff) {
+      els.qDiff.textContent = DIFF_LABEL[item.diff] || item.diff;
+      els.qDiff.className = "badge " + item.diff;
+    }
+    if (els.progressFill) {
+      els.progressFill.style.width = (index / deck.length) * 100 + "%";
+    }
+    if (els.qRef) {
+      els.qRef.textContent = "";
+      els.qRef.className = "q-ref hidden";
+    }
+    if (els.qText) els.qText.textContent = item.q;
+
+    if (!els.options) return;
+    els.options.innerHTML = "";
+    (item.options || []).forEach(function (text, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option";
+      btn.setAttribute("data-i", String(i));
+
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = LETTERS[i] || String(i + 1);
+
+      var label = document.createElement("span");
+      label.className = "label";
+      label.textContent = text;
+
+      btn.appendChild(letter);
+      btn.appendChild(label);
+      bindTap(btn, function () {
+        selectAnswer(i);
+      });
+      els.options.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(choice) {
+    if (answered) return;
+    answered = true;
+
+    var item = deck[index];
+    var buttons = els.options ? els.options.querySelectorAll(".option") : [];
+    var correct = item.answer;
+    var i;
+
+    for (i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (i === correct) buttons[i].classList.add("correct");
+      if (i === choice && choice !== correct) buttons[i].classList.add("wrong");
+      if (i === correct && choice !== correct) buttons[i].classList.add("missed");
+    }
+
+    var ok = choice === correct;
+    if (ok) score += 1;
+    if (els.liveScore) els.liveScore.textContent = String(score);
+
+    if (els.feedback) {
+      els.feedback.className = "feedback " + (ok ? "ok" : "bad");
+      if (ok) {
+        els.feedback.innerHTML = "<strong>Düzgün!</strong>" + (item.explain || "");
+      } else {
+        els.feedback.innerHTML =
+          "<strong>Səhv.</strong> Düzgün cavab: <b>" +
+          (LETTERS[correct] || "") +
+          ") " +
+          (item.options[correct] || "") +
+          "</b><br/><br/>" +
+          (item.explain || "");
+      }
+    }
+
+    if (els.btnNext) els.btnNext.disabled = false;
+    if (els.progressFill) {
+      els.progressFill.style.width = ((index + 1) / deck.length) * 100 + "%";
+    }
+  }
+
+  function next(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    if (!answered) return;
+    if (index >= deck.length - 1) {
+      finish();
+      return;
+    }
+    index += 1;
+    renderQuestion();
+  }
+
+  function finish() {
+    var total = deck.length;
+    var wrong = total - score;
+    var pct = total ? Math.round((score / total) * 100) : 0;
+    if (els.resultPercent) els.resultPercent.textContent = pct + "%";
+    if (els.resultSummary) {
+      els.resultSummary.textContent =
+        pct >= 80
+          ? "Əla nəticə!"
+          : pct >= 60
+            ? "Yaxşıdır, bir az daha məşq et."
+            : "Təkrar oxu və yenidən sınan.";
+    }
+    if (els.statCorrect) els.statCorrect.textContent = String(score);
+    if (els.statWrong) els.statWrong.textContent = String(wrong);
+    if (els.statTotal) els.statTotal.textContent = String(total);
+    showScreen("result");
+  }
+
+  function goHome(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    window.location.href = "index.html";
+  }
+
+  function bindTap(el, fn) {
+    if (!el) return;
+    var locked = false;
+    function run(e) {
+      if (locked) return;
+      locked = true;
+      try {
+        fn(e);
+      } finally {
+        setTimeout(function () {
+          locked = false;
+        }, 350);
+      }
+    }
+    el.addEventListener("click", run, false);
+    el.addEventListener(
+      "touchend",
+      function (e) {
+        e.preventDefault();
+        run(e);
+      },
+      false
+    );
+  }
+
+  function init() {
+    try {
+      if (typeof QUESTIONS === "undefined") {
+        showError("Suallar yüklənməyib. Faylı Chrome ilə açın (WhatsApp içindən açmayın).");
+      }
+      updateBankInfo();
+      bindTap(els.btnStart, startQuiz);
+      bindTap(els.btnNext, next);
+      bindTap(els.btnExit, goHome);
+      bindTap(els.btnRestart, startQuiz);
+      bindTap(els.btnHome, goHome);
+      if (els.diff) els.diff.addEventListener("change", updateBankInfo, false);
+      if (els.count) els.count.addEventListener("change", updateBankInfo, false);
+
+      // Global fallback for inline onclick
+      window.__startQuiz = startQuiz;
+      window.__nextQ = next;
+      window.__goHome = goHome;
+    } catch (err) {
+      showError("Başlanğıc xətası: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, false);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+</body>
+</html>
