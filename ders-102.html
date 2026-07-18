@@ -26,17 +26,8 @@
   --font: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
   font-family: var(--font);
   background: linear-gradient(180deg, var(--bg) 0%, #081510 100%);
@@ -82,26 +73,10 @@ body {
   display: grid;
   place-items: center;
   text-decoration: none;
-  transition: background 0.15s;
 }
 
-.back-btn:hover {
-  background: var(--surface-2);
-}
-
-.header-title {
-  flex: 1;
-}
-
-.header-title h1 {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.header-title p {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
+.header-title h1 { font-size: 1.1rem; font-weight: 700; }
+.header-title p { font-size: 0.8rem; color: var(--muted); }
 
 .hero {
   text-align: center;
@@ -119,21 +94,10 @@ body {
   padding: 6px 14px;
   border-radius: 20px;
   margin-bottom: 16px;
-  letter-spacing: 0.05em;
 }
 
-.hero h1 {
-  font-size: clamp(1.8rem, 5vw, 2.5rem);
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 1.05rem;
-  max-width: 600px;
-  margin: 0 auto;
-}
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; margin-bottom: 12px; }
+.hero p { color: var(--muted); font-size: 1.05rem; }
 
 .toc {
   background: #152f25;
@@ -143,24 +107,8 @@ body {
   margin-bottom: 40px;
 }
 
-.toc h2 {
-  font-size: 1.1rem;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.toc h2::before {
-  content: '📑';
-}
-
-.toc-list {
-  list-style: none;
-  display: grid;
-  gap: 8px;
-}
-
+.toc h2 { font-size: 1.1rem; margin-bottom: 16px; }
+.toc-list { list-style: none; display: grid; gap: 8px; }
 .toc-list a {
   display: flex;
   align-items: center;
@@ -171,17 +119,11 @@ body {
   color: var(--text);
   text-decoration: none;
   font-size: 0.95rem;
-  transition: background 0.15s, transform 0.15s;
+  transition: background 0.15s;
 }
-
-.toc-list a:hover {
-  background: rgba(62, 207, 142, 0.12);
-  transform: translateX(4px);
-}
-
+.toc-list a:hover { background: rgba(62, 207, 142, 0.12); }
 .toc-num {
-  width: 28px;
-  height: 28px;
+  width: 28px; height: 28px;
   background: var(--accent);
   color: #042015;
   border-radius: 8px;
@@ -189,13 +131,9 @@ body {
   place-items: center;
   font-weight: 700;
   font-size: 0.85rem;
-  flex-shrink: 0;
 }
 
-.section {
-  margin-bottom: 48px;
-}
-
+.section { margin-bottom: 48px; }
 .section-header {
   display: flex;
   align-items: center;
@@ -204,285 +142,65 @@ body {
   padding-bottom: 16px;
   border-bottom: 2px solid rgba(62, 207, 142, 0.3);
 }
-
 .section-icon {
-  width: 48px;
-  height: 48px;
+  width: 48px; height: 48px;
   border-radius: 14px;
   display: grid;
   place-items: center;
   font-size: 1.5rem;
-  flex-shrink: 0;
 }
-
 .section-icon.green { background: linear-gradient(135deg, #3ecf8e 0%, #2a9d68 100%); }
 .section-icon.blue { background: linear-gradient(135deg, #5b9cf0 0%, #3d6eb8 100%); }
 .section-icon.yellow { background: linear-gradient(135deg, #f0c14b 0%, #d4a437 100%); }
 .section-icon.purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); }
 .section-icon.red { background: linear-gradient(135deg, #ff6b6b 0%, #dc2626 100%); }
+.section-header h2 { font-size: 1.4rem; font-weight: 700; }
 
-.section-header h2 {
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.info-card {
-  background: #152f25;
-  border: 1px solid rgba(62, 207, 142, 0.15);
-  border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 16px;
-}
-
-.info-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 12px;
-  color: var(--accent);
-}
-
-.info-card p {
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.info-card p:last-child {
-  margin-bottom: 0;
-}
-
-/* Interactive Item Styles */
-.item-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+/* Tables */
+.table-wrapper {
+  overflow-x: auto;
   margin: 20px 0;
+  border-radius: var(--radius);
+  border: 1px solid rgba(62, 207, 142, 0.2);
 }
 
-.item {
-  background: #152f25;
-  border: 1px solid rgba(62, 207, 142, 0.15);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: border-color 0.2s;
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+thead { background: var(--surface); }
+th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
 }
+td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) { background: rgba(62, 207, 142, 0.03); }
 
-.item:hover {
-  border-color: rgba(62, 207, 142, 0.35);
-}
-
-.item.active {
-  border-color: var(--accent);
-}
-
-.item-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
-  cursor: pointer;
-  user-select: none;
-  transition: background 0.15s;
-}
-
-.item-header:hover {
-  background: rgba(62, 207, 142, 0.05);
-}
-
-.item-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-  background: rgba(62, 207, 142, 0.1);
-}
-
-.item-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.item-title {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-
-.item-subtitle {
+tr.clickable { cursor: pointer; transition: background 0.15s; }
+tr.clickable:hover { background: rgba(62, 207, 142, 0.08); }
+tr.clickable td:first-child { position: relative; padding-left: 28px; }
+tr.clickable td:first-child::before {
+  content: '💡';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
   font-size: 0.8rem;
-  color: var(--muted);
+  opacity: 0.6;
 }
 
-.item-badge {
+.badge {
+  display: inline-block;
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 700;
-  flex-shrink: 0;
 }
-
-.item-badge.full {
-  background: rgba(62, 207, 142, 0.15);
-  color: var(--accent);
-}
-
-.item-badge.limit {
-  background: rgba(91, 156, 240, 0.15);
-  color: var(--blue);
-}
-
-.item-badge.percent {
-  background: rgba(240, 193, 75, 0.15);
-  color: var(--warn);
-}
-
-.item-badge.time {
-  background: rgba(167, 139, 250, 0.15);
-  color: var(--purple);
-}
-
-.item-arrow {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  transition: transform 0.2s;
-  flex-shrink: 0;
-}
-
-.item.active .item-arrow {
-  transform: rotate(180deg);
-}
-
-.item-detail {
-  display: none;
-  padding: 0 16px 16px;
-  border-top: 1px solid rgba(62, 207, 142, 0.1);
-  animation: slideDown 0.2s ease;
-}
-
-.item.active .item-detail {
-  display: block;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.detail-section {
-  margin-top: 16px;
-}
-
-.detail-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 8px;
-}
-
-.detail-text {
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.example-box {
-  background: rgba(91, 156, 240, 0.08);
-  border-left: 3px solid var(--blue);
-  border-radius: 0 10px 10px 0;
-  padding: 14px 16px;
-  margin-top: 12px;
-}
-
-.example-box .label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--blue);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.example-box .label::before {
-  content: '💡';
-}
-
-.example-box p {
-  font-size: 0.88rem;
-  color: var(--text);
-  line-height: 1.5;
-}
-
-.calc-box {
-  background: rgba(62, 207, 142, 0.08);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-top: 12px;
-  font-family: monospace;
-  font-size: 0.85rem;
-}
-
-.calc-box .calc-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 4px 0;
-  border-bottom: 1px dashed rgba(255,255,255,0.1);
-}
-
-.calc-box .calc-row:last-child {
-  border-bottom: none;
-  font-weight: 700;
-  color: var(--accent);
-  padding-top: 8px;
-  margin-top: 4px;
-  border-top: 1px solid rgba(62, 207, 142, 0.3);
-}
-
-.highlight-box {
-  padding: 20px;
-  border-radius: var(--radius);
-  margin: 20px 0;
-}
-
-.highlight-box.tip {
-  background: rgba(62, 207, 142, 0.1);
-  border-left: 4px solid var(--accent);
-}
-
-.highlight-box.warning {
-  background: rgba(240, 193, 75, 0.1);
-  border-left: 4px solid var(--warn);
-}
-
-.highlight-box.important {
-  background: rgba(255, 107, 107, 0.1);
-  border-left: 4px solid var(--danger);
-}
-
-.highlight-box h4 {
-  font-size: 0.95rem;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.highlight-box p {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
+.badge-full { background: rgba(62, 207, 142, 0.15); color: var(--accent); }
+.badge-limit { background: rgba(91, 156, 240, 0.15); color: var(--blue); }
+.badge-percent { background: rgba(240, 193, 75, 0.15); color: var(--warn); }
+.badge-time { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
 
 .amount {
   display: inline-block;
@@ -494,14 +212,30 @@ body {
   font-family: monospace;
 }
 
-.styled-list {
-  list-style: none;
-  margin: 16px 0;
+.highlight-box {
+  padding: 20px;
+  border-radius: var(--radius);
+  margin: 20px 0;
 }
+.highlight-box.tip { background: rgba(62, 207, 142, 0.1); border-left: 4px solid var(--accent); }
+.highlight-box.warning { background: rgba(240, 193, 75, 0.1); border-left: 4px solid var(--warn); }
+.highlight-box.important { background: rgba(255, 107, 107, 0.1); border-left: 4px solid var(--danger); }
+.highlight-box h4 { font-size: 0.95rem; margin-bottom: 8px; }
+.highlight-box p { color: var(--muted); font-size: 0.9rem; }
 
+.info-card {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.15);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.info-card h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+.info-card p { color: var(--muted); margin-bottom: 12px; }
+
+.styled-list { list-style: none; margin: 16px 0; }
 .styled-list li {
-  padding: 10px 14px;
-  padding-left: 40px;
+  padding: 10px 14px 10px 40px;
   position: relative;
   background: rgba(62, 207, 142, 0.03);
   margin-bottom: 6px;
@@ -509,7 +243,6 @@ body {
   border-left: 3px solid var(--accent);
   font-size: 0.9rem;
 }
-
 .styled-list li::before {
   content: '✓';
   position: absolute;
@@ -525,16 +258,8 @@ body {
   text-align: center;
   margin-top: 48px;
 }
-
-.cta-section h3 {
-  font-size: 1.4rem;
-  margin-bottom: 12px;
-}
-
-.cta-section p {
-  color: var(--muted);
-  margin-bottom: 24px;
-}
+.cta-section h3 { font-size: 1.4rem; margin-bottom: 12px; }
+.cta-section p { color: var(--muted); margin-bottom: 24px; }
 
 .btn {
   display: inline-block;
@@ -543,19 +268,11 @@ body {
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.15s;
 }
-
-.btn:active {
-  transform: scale(0.98);
-}
-
 .btn-primary {
   background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
   color: #042015;
-  box-shadow: 0 4px 14px rgba(62, 207, 142, 0.35);
 }
-
 .btn-ghost {
   background: transparent;
   color: var(--muted);
@@ -563,41 +280,149 @@ body {
   margin-left: 12px;
 }
 
-footer {
-  text-align: center;
-  padding: 32px 16px;
-  color: var(--muted);
-  font-size: 0.85rem;
+footer { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 0.85rem; }
+footer a { color: var(--accent); text-decoration: none; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.modal-overlay.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-footer a {
+.modal {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.3);
+  border-radius: 20px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 20px;
+  border-bottom: 1px solid rgba(62, 207, 142, 0.15);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.modal-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  background: rgba(62, 207, 142, 0.15);
+  flex-shrink: 0;
+}
+
+.modal-title { flex: 1; }
+.modal-title h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.modal-title .madde { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-body { padding: 20px; }
+
+.modal-section { margin-bottom: 20px; }
+.modal-section:last-child { margin-bottom: 0; }
+
+.modal-label {
+  font-size: 0.7rem;
+  font-weight: 700;
   color: var(--accent);
-  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.modal-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.modal-detail {
+  background: rgba(255, 107, 107, 0.08);
+  border-left: 3px solid var(--danger);
+  padding: 12px 14px;
+  border-radius: 0 10px 10px 0;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #ffa8a8;
+}
+
+.example-box {
+  background: rgba(91, 156, 240, 0.08);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+}
+.example-box .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.example-box p { font-size: 0.88rem; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.example-box p:last-child { margin-bottom: 0; }
+
+.calc-box {
+  background: rgba(62, 207, 142, 0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+.calc-row:last-child {
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(62, 207, 142, 0.3);
 }
 
 @media (max-width: 600px) {
-  .item-header {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  
-  .item-badge {
-    order: 3;
-    margin-left: 54px;
-  }
-  
-  .cta-section {
-    padding: 24px 20px;
-  }
-  
-  .btn {
-    display: block;
-    margin: 8px 0;
-  }
-  
-  .btn-ghost {
-    margin-left: 0;
-  }
+  .table-wrapper { font-size: 0.8rem; }
+  th, td { padding: 10px 12px; }
+  .btn { display: block; margin: 8px 0; }
+  .btn-ghost { margin-left: 0; }
 }
   </style>
 </head>
@@ -607,7 +432,7 @@ footer a {
       <a href="index.html" class="back-btn">←</a>
       <div class="header-title">
         <h1>Maddə 102 — Dərs</h1>
-        <p>Hər bəndə toxunun - praktiki misal görün</p>
+        <p>Cədvəldə hər sıraya toxunun — praktiki misal görün</p>
       </div>
     </div>
   </header>
@@ -616,11 +441,11 @@ footer a {
     <section class="hero">
       <span class="hero-badge">VERGİ MƏCƏLLƏSİ</span>
       <h1>Maddə 102</h1>
-      <p>Gəlir vergisindən azadolmalar və güzəştlər — praktiki misallarla</p>
+      <p>Gəlir vergisindən azadolmalar və güzəştlər</p>
     </section>
 
     <nav class="toc">
-      <h2>Mündəricat</h2>
+      <h2>📑 Mündəricat</h2>
       <ul class="toc-list">
         <li><a href="#tamamen-azad"><span class="toc-num">1</span> Tamamilə azad gəlirlər</a></li>
         <li><a href="#limitli-azad"><span class="toc-num">2</span> Məbləğ limiti ilə azad gəlirlər</a></li>
@@ -631,924 +456,378 @@ footer a {
       </ul>
     </nav>
 
-    <!-- Section 1: Tamamilə Azad -->
+    <!-- Section 1 -->
     <section id="tamamen-azad" class="section">
       <div class="section-header">
         <div class="section-icon green">✓</div>
         <h2>Tamamilə Azad Gəlirlər</h2>
       </div>
 
-      <p style="color: var(--muted); margin-bottom: 20px;">
-        Bu gəlirlər <strong>heç bir limit olmadan</strong> tam azaddır. Hər birinin üzərinə toxunun:
-      </p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Gəlir növü</th><th>Maddə</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('aliment')">
+              <td><strong>Alimentlər</strong></td>
+              <td>102.1.5</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('pension')">
+              <td><strong>Dövlət pensiyaları</strong></td>
+              <td>102.1.4</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('muavinet')">
+              <td><strong>Dövlət müavinətləri</strong></td>
+              <td>102.1.4</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('aile-hediyye')">
+              <td><strong>Ailə üzvündən hədiyyə/miras</strong></td>
+              <td>102.1.3.2</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('kend')">
+              <td><strong>Kənd təsərrüfatı istehsalı gəliri</strong></td>
+              <td>102.1.11</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('senetkar')">
+              <td><strong>Sənətkarlıq gəlirləri</strong></td>
+              <td>102.1.12</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('dasinan')">
+              <td><strong>Daşınan maddi əmlak satışı</strong></td>
+              <td>102.1.7</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('sigortaodenis')">
+              <td><strong>Sığorta ödənişləri (zərər əvəzi)</strong></td>
+              <td>102.1.8</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('kompensasiya')">
+              <td><strong>Zərərin ödənilməsi kompensasiyası</strong></td>
+              <td>102.1.10</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('esya-mukafat')">
+              <td><strong>Yarışlarda əşya mükafatları</strong></td>
+              <td>102.1.15</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('torpaq-komp')">
+              <td><strong>Torpaq alınmasına görə kompensasiya</strong></td>
+              <td>102.1.18</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('vergi-silinme')">
+              <td><strong>Vergi borcunun silinməsindən gəlir</strong></td>
+              <td>102.1.25</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('ictimai-is')">
+              <td><strong>İctimai işlərə cəlb edilənlərin gəliri</strong></td>
+              <td>102.1.33</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('lotereya-agent')">
+              <td><strong>Lotereya bileti satışı agent xidməti</strong></td>
+              <td>102.1.36</td>
+              <td><span class="badge badge-full">Tam azad</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <div class="item-list">
-        <!-- Alimentlər -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">💰</div>
-            <div class="item-content">
-              <div class="item-title">Alimentlər</div>
-              <div class="item-subtitle">Maddə 102.1.5</div>
-            </div>
-            <span class="item-badge full">Tam azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Boşanmış valideyndən uşaq üçün alınan alimentlər tam şəkildə vergidən azaddır. Məbləğdən asılı olmayaraq heç bir vergi tutulmur.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Leyla xanım keçmiş ərindən hər ay 800₼ aliment alır.</p>
-              <p><strong>Nəticə:</strong> 800₼-ın hamısı vergidən azaddır. Leyla xanımın bu gəlirdən vergi ödəməsinə ehtiyac yoxdur.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dövlət pensiyaları -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">👴</div>
-            <div class="item-content">
-              <div class="item-title">Dövlət pensiyaları</div>
-              <div class="item-subtitle">Maddə 102.1.4</div>
-            </div>
-            <span class="item-badge full">Tam azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                DSMF tərəfindən ödənilən bütün növ dövlət pensiyaları (yaşa görə, əlilliyə görə, ailə başçısını itirməyə görə) vergidən tam azaddır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Əli bəy 65 yaşında təqaüdə çıxıb, aylıq 450₼ pensiya alır.</p>
-              <p><strong>Nəticə:</strong> 450₼ pensiya tam azaddır. Əli bəydən heç bir vergi tutulmur.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dövlət müavinətləri -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🏛️</div>
-            <div class="item-content">
-              <div class="item-title">Dövlət müavinətləri</div>
-              <div class="item-subtitle">Maddə 102.1.4</div>
-            </div>
-            <span class="item-badge full">Tam azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Dövlət müavinətləri vergidən azaddır. <strong>Lakin diqqət:</strong> əmək qabiliyyətinin müvəqqəti itirilməsinə görə müavinət bu azadolmaya <u>daxil deyil</u>.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Günel xanım uşaq doğuşuna görə birdəfəlik müavinət alıb - 250₼.</p>
-              <p><strong>Nəticə:</strong> Bu dövlət müavinəti tam azaddır.</p>
-              <p style="margin-top: 10px; color: var(--warn);"><strong>⚠️ İstisna:</strong> Əgər Günel xanım xəstəlik vərəqəsinə görə müavinət alsa, bu vergiyə cəlb olunur!</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Ailə üzvündən hədiyyə/miras -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">👨‍👩‍👧</div>
-            <div class="item-content">
-              <div class="item-title">Ailə üzvündən hədiyyə və miras</div>
-              <div class="item-subtitle">Maddə 102.1.3.2</div>
-            </div>
-            <span class="item-badge full">Tam azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Ailə üzvlərindən (valideyn, övlad, ər/arvad, qardaş/bacı və s.) alınan hədiyyə, maddi yardım və miraslar <strong>tam dəyəri ilə</strong> vergidən azaddır - heç bir limit yoxdur.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Rəşad atasından miras olaraq 150,000₼ dəyərində mənzil alıb.</p>
-              <p><strong>Nəticə:</strong> Ata ailə üzvü olduğu üçün 150,000₼-ın hamısı vergidən azaddır. Heç bir limit tətbiq olunmur.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kənd təsərrüfatı -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🌾</div>
-            <div class="item-content">
-              <div class="item-title">Kənd təsərrüfatı gəlirləri</div>
-              <div class="item-subtitle">Maddə 102.1.11</div>
-            </div>
-            <span class="item-badge full">Tam azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Bilavasitə kənd təsərrüfatı məhsullarının istehsalından (o cümlədən sənaye üsulu ilə) alınan gəlirlər tam azaddır. Subsidiyalar da daxildir.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Fermer Məmməd bəy il ərzində 80,000₼ məbləğində pomidor satıb.</p>
-              <p><strong>Nəticə:</strong> 80,000₼-ın hamısı vergidən azaddır. Kənd təsərrüfatı istehsalçılarına gəlir vergisi tətbiq olunmur.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sənətkarlıq -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🎨</div>
-            <div class="item-content">
-              <div class="item-title">Sənətkarlıq gəlirləri</div>
-              <div class="item-subtitle">Maddə 102.1.12</div>
-            </div>
-            <span class="item-badge full">Tam azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Misgərlik, qalayçılıq, saxsı məmulatları, xalq musiqi alətləri, oyuncaqlar, suvenirlər, bədii tikmə, ağac materiallardan məişət alətləri hazırlamaq və s. sahələrdə fəaliyyət göstərən fiziki şəxslərin gəliri tam azaddır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Usta Vaqif tar və kamanlar hazırlayır, il ərzində 25,000₼ gəlir əldə edib.</p>
-              <p><strong>Nəticə:</strong> Xalq musiqi alətləri istehsalı sənətkarlığa aid olduğu üçün 25,000₼ tam azaddır.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Yarışlarda əşya mükafatları -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🏆</div>
-            <div class="item-content">
-              <div class="item-title">Yarışlarda əşya mükafatları</div>
-              <div class="item-subtitle">Maddə 102.1.15</div>
-            </div>
-            <span class="item-badge full">Tam azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Yarış və müsabiqələrdə <strong>əşya şəklində</strong> alınan mükafatların tam dəyəri vergidən azaddır. <strong>Diqqət:</strong> pul mükafatları üçün limit var!
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Nigar xanım rəsm müsabiqəsində 1-ci yer tutub və mükafat olaraq 15,000₼ dəyərində avtomobil qazanıb.</p>
-              <p><strong>Nəticə:</strong> Mükafat əşya (avtomobil) şəklində olduğu üçün 15,000₼ tam azaddır.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Zərərin ödənilməsi -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">⚖️</div>
-            <div class="item-content">
-              <div class="item-title">Zərərin ödənilməsi kompensasiyaları</div>
-              <div class="item-subtitle">Maddə 102.1.10</div>
-            </div>
-            <span class="item-badge full">Tam azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Dəymiş zərərlərin ödənilməsi ilə bağlı alınan kompensasiya ödənişləri tam vergidən azaddır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Kamran bəyin avtomobilinə zərər vurulub, məhkəmə qərarı ilə 8,000₼ kompensasiya alıb.</p>
-              <p><strong>Nəticə:</strong> 8,000₼ kompensasiya tam vergidən azaddır.</p>
-            </div>
-          </div>
-        </div>
+      <div class="highlight-box warning">
+        <h4>⚠️ Diqqət: Müvəqqəti əmək qabiliyyəti itkisi</h4>
+        <p><strong>Xəstəlik vərəqəsinə görə müavinət</strong> (əmək qabiliyyətinin müvəqqəti itirilməsi) bu azadolmadan <u>istisnadır</u> — vergiyə cəlb olunur!</p>
       </div>
     </section>
 
-    <!-- Section 2: Limitli Azad -->
+    <!-- Section 2 -->
     <section id="limitli-azad" class="section">
       <div class="section-header">
         <div class="section-icon blue">📊</div>
         <h2>Məbləğ Limiti ilə Azad Gəlirlər</h2>
       </div>
 
-      <p style="color: var(--muted); margin-bottom: 20px;">
-        Bu gəlirlər yalnız <strong>müəyyən məbləğə qədər</strong> azaddır:
-      </p>
-
-      <div class="item-list">
-        <!-- Hədiyyələr -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🎁</div>
-            <div class="item-content">
-              <div class="item-title">Hədiyyələr (ailə üzvündən başqa)</div>
-              <div class="item-subtitle">Maddə 102.1.3.1</div>
-            </div>
-            <span class="item-badge limit">2,500₼/il</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Ailə üzvündən <u>başqa</u> şəxslərdən alınan hədiyyələrin il ərzində yalnız 2,500₼-a qədər olan hissəsi vergidən azaddır. Aşan hissə gəlir vergisindən tutulur.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Samir dostundan 4,000₼ dəyərində hədiyyə alıb.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Hədiyyə dəyəri:</span><span>4,000₼</span></div>
-                <div class="calc-row"><span>Azad hissə:</span><span>2,500₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan:</span><span>1,500₼</span></div>
-              </div>
-              <p style="margin-top: 10px;">Samir 1,500₼-dan gəlir vergisi ödəməlidir.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Miraslar -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">📜</div>
-            <div class="item-content">
-              <div class="item-title">Miraslar (ailə üzvündən başqa)</div>
-              <div class="item-subtitle">Maddə 102.1.3.1</div>
-            </div>
-            <span class="item-badge limit">20,000₼/il</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Ailə üzvü olmayan şəxsdən alınan mirasların 20,000₼-a qədər olan hissəsi vergidən azaddır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Əminə uzaq qohumundan 50,000₼ miras alıb (qohum ailə üzvü siyahısına daxil deyil).</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Miras dəyəri:</span><span>50,000₼</span></div>
-                <div class="calc-row"><span>Azad hissə:</span><span>20,000₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan:</span><span>30,000₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Müalicə yardımı -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🏥</div>
-            <div class="item-content">
-              <div class="item-title">Müalicə üçün maddi yardım</div>
-              <div class="item-subtitle">Maddə 102.1.3.1</div>
-            </div>
-            <span class="item-badge limit">10K/50K₼</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                <strong>Ölkə daxili müalicə:</strong> 10,000₼-a qədər azad<br>
-                <strong>Xaricdə müalicə:</strong> 50,000₼-a qədər azad<br><br>
-                <em>Şərt:</em> Məbləğin təyinatı üzrə istifadə edildiyini təsdiq edən sənəd təqdim edilməlidir.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Nigar xanıma xaricdə əməliyyat üçün 70,000₼ maddi yardım verilib.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Maddi yardım:</span><span>70,000₼</span></div>
-                <div class="calc-row"><span>Azad (xaricdə müalicə):</span><span>50,000₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan:</span><span>20,000₼</span></div>
-              </div>
-              <p style="margin-top: 10px; color: var(--warn);">⚠️ Müalicə sənədləri təqdim edilməlidir!</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lotereya uduşları -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🎰</div>
-            <div class="item-content">
-              <div class="item-title">Lotereya və mərc uduşları</div>
-              <div class="item-subtitle">Maddə 102.1.26</div>
-            </div>
-            <span class="item-badge limit">500₼</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Lotereya və idman mərc oyunlarından pul şəklində əldə edilən uduşların yalnız 500₼-a qədər olan hissəsi vergidən azaddır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Fuad lotereyadan 3,000₼ udub.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Uduş:</span><span>3,000₼</span></div>
-                <div class="calc-row"><span>Azad hissə:</span><span>500₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan:</span><span>2,500₼</span></div>
-              </div>
-              <p style="margin-top: 10px;">Fuad 2,500₼-dan gəlir vergisi ödəməlidir.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bank depoziti -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🏦</div>
-            <div class="item-content">
-              <div class="item-title">Bank depoziti faiz gəliri</div>
-              <div class="item-subtitle">Maddə 102.1.22-3</div>
-            </div>
-            <span class="item-badge limit">200₼/ay/bank</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                <strong>Manat</strong> depozitlər üzrə aylıq faiz gəlirinin hər bir bankda 200₼-a qədər olan hissəsi azaddır. Limit <u>hər bank üçün ayrıca</u> tətbiq olunur.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Səbinə 2 bankda depozit saxlayır. A bankından aylıq 350₼, B bankından 150₼ faiz alır.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>A bankı faizi:</span><span>350₼</span></div>
-                <div class="calc-row"><span>A bankı azad:</span><span>200₼</span></div>
-                <div class="calc-row"><span>A bankı vergili:</span><span>150₼</span></div>
-                <div class="calc-row"><span>B bankı faizi:</span><span>150₼</span></div>
-                <div class="calc-row"><span>B bankı azad:</span><span>150₼</span></div>
-                <div class="calc-row"><span>B bankı vergili:</span><span>0₼</span></div>
-                <div class="calc-row"><span>Cəmi vergiyə cəlb olunan:</span><span>150₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Əsas iş yeri güzəşti -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">💼</div>
-            <div class="item-content">
-              <div class="item-title">Əsas iş yeri gəlir güzəşti</div>
-              <div class="item-subtitle">Maddə 102.1.6</div>
-            </div>
-            <span class="item-badge limit">200₼/ay</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Əsas iş yerində aylıq gəlir 2,500₼-a qədər olduqda, 200₼ vergidən azad tutulur. Bu güzəşt yalnız <strong>əsas iş yerində</strong> tətbiq olunur.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Rüfət əsas iş yerindən aylıq 2,000₼ əmək haqqı alır.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Əmək haqqı:</span><span>2,000₼</span></div>
-                <div class="calc-row"><span>Güzəşt (102.1.6):</span><span>-200₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan baza:</span><span>1,800₼</span></div>
-              </div>
-              <p style="margin-top: 10px; color: var(--muted);">Qeyd: Əmək haqqı 2,500₼-dan çox olsaydı, bu güzəşt tətbiq olunmazdı.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Yarış mükafatları (pul) -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🥇</div>
-            <div class="item-content">
-              <div class="item-title">Yarış pul mükafatları</div>
-              <div class="item-subtitle">Maddə 102.1.15</div>
-            </div>
-            <span class="item-badge limit">200-50K₼</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                <strong>Beynəlxalq yarış</strong> (idman istisna): 4,000₼-a qədər azad<br>
-                <strong>Respublika yarışı</strong> (idman istisna): 200₼-a qədər azad<br>
-                <strong>İdman yarışları</strong> (ölkədaxili): 50,000₼-a qədər azad<br>
-                <strong>Beynəlxalq idman</strong>: Tam azad
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Aytac respublika şeir müsabiqəsində 1,000₼ pul mükafatı qazanıb.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Pul mükafatı:</span><span>1,000₼</span></div>
-                <div class="calc-row"><span>Azad (respublika səviyyəsi):</span><span>200₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan:</span><span>800₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Gəlir növü</th><th>Limit</th><th>Maddə</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('hediyye')">
+              <td><strong>Hədiyyələr</strong> (ailə üzvündən başqa)</td>
+              <td><span class="amount">2,500₼</span>/il</td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('tehsil-yardim')">
+              <td><strong>Təhsil üçün maddi yardım</strong></td>
+              <td><span class="amount">2,500₼</span>/il</td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('miras')">
+              <td><strong>Miraslar</strong> (ailə üzvündən başqa)</td>
+              <td><span class="amount">20,000₼</span>/il</td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('mualice-olke')">
+              <td><strong>Ölkə daxili müalicə yardımı</strong></td>
+              <td><span class="amount">10,000₼</span></td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('mualice-xarici')">
+              <td><strong>Xaricdə müalicə yardımı</strong></td>
+              <td><span class="amount">50,000₼</span></td>
+              <td>102.1.3.1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('sehid-yardim')">
+              <td><strong>Şəhid ailələrinə maddi yardım</strong></td>
+              <td><span class="amount">20,000₼</span></td>
+              <td>102.1.3.3</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('herbi-elil-yardim')">
+              <td><strong>Hərbi əlillərə maddi yardım</strong></td>
+              <td><span class="amount">20,000₼</span></td>
+              <td>102.1.3.4</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('lotereya')">
+              <td><strong>Lotereya/mərc pul uduşları</strong></td>
+              <td><span class="amount">500₼</span></td>
+              <td>102.1.26</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('yarislar')">
+              <td><strong>Yarış pul mükafatları</strong></td>
+              <td><span class="amount">200-50K₼</span></td>
+              <td>102.1.15</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('depozit')">
+              <td><strong>Bank depoziti faizi</strong> (manat)</td>
+              <td><span class="amount">200₼</span>/ay/bank</td>
+              <td>102.1.22-3</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('esas-is')">
+              <td><strong>Əsas iş yeri güzəşti</strong></td>
+              <td><span class="amount">200₼</span>/ay</td>
+              <td>102.1.6</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Section 3: Faizlə Azad -->
+    <!-- Section 3 -->
     <section id="faizle-azad" class="section">
       <div class="section-header">
         <div class="section-icon yellow">%</div>
         <h2>Faizlə (Qismən) Azad Gəlirlər</h2>
       </div>
 
-      <p style="color: var(--muted); margin-bottom: 20px;">
-        Bu gəlirlərin yalnız <strong>müəyyən faizi</strong> vergidən azaddır:
-      </p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Gəlir növü</th><th>Azad faiz</th><th>Şərt</th><th>Maddə</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('mikro')">
+              <td><strong>Mikro sahibkar gəliri</strong></td>
+              <td><span class="badge badge-percent">75%</span></td>
+              <td>≥3 işçi, DSSM borcu yox</td>
+              <td>102.1.30</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('it-dizayn')">
+              <td><strong>IT, dizayn, tərcümə və s.</strong></td>
+              <td><span class="badge badge-percent">75%</span></td>
+              <td>Gəlir ≤45,000₼/il</td>
+              <td>102.1.30-1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('investisiya')">
+              <td><strong>İnvestisiya təşviqi sənədli</strong></td>
+              <td><span class="badge badge-percent">50%</span></td>
+              <td>7 il müddətinə</td>
+              <td>102.1.23</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('pay-satis')">
+              <td><strong>3+ il saxlanmış pay/səhm satışı</strong></td>
+              <td><span class="badge badge-percent">50%</span></td>
+              <td>Min. 3 il mülkiyyət</td>
+              <td>102.1.27</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('idxal-evez')">
+              <td><strong>İdxalı əvəz edən qida istehsalı</strong></td>
+              <td><span class="badge badge-percent">50%</span></td>
+              <td>7 il müddətinə</td>
+              <td>102.1.37</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('film')">
+              <td><strong>Film istehsalı/dublyajı</strong></td>
+              <td><span class="badge badge-percent">90%</span></td>
+              <td>2025-2030</td>
+              <td>102.1.43</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <div class="item-list">
-        <!-- Mikro sahibkar -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🏪</div>
-            <div class="item-content">
-              <div class="item-title">Mikro sahibkar gəliri</div>
-              <div class="item-subtitle">Maddə 102.1.30</div>
-            </div>
-            <span class="item-badge percent">75% azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Mikro sahibkarlıq subyekti olan fərdi sahibkarların gəlirinin 75%-i azaddır.<br><br>
-                <strong>Şərtlər:</strong><br>
-                • Orta aylıq işçi sayı ≥3 nəfər<br>
-                • DSSM borcu olmamalı<br>
-                • Əmtəəsiz əməliyyatlara şamil edilmir
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Tural fərdi sahibkardır, 4 işçisi var, il ərzində 60,000₼ gəlir əldə edib.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Ümumi gəlir:</span><span>60,000₼</span></div>
-                <div class="calc-row"><span>Azad hissə (75%):</span><span>45,000₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan (25%):</span><span>15,000₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- IT və xidmət sahələri -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">💻</div>
-            <div class="item-content">
-              <div class="item-title">IT, dizayn, tərcümə və s.</div>
-              <div class="item-subtitle">Maddə 102.1.30-1</div>
-            </div>
-            <span class="item-badge percent">75% azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Aşağıdakı sahələrdə fəaliyyət göstərənlərin illik gəliri ≤45,000₼ olduqda, gəlirin 75%-i azaddır:
-              </div>
-            </div>
-            <ul class="styled-list">
-              <li>Proqram təminatı işlənməsi</li>
-              <li>Dizayn və dekorasiya</li>
-              <li>Tərcümə xidməti</li>
-              <li>Reklam xidməti</li>
-              <li>Hüquq, audit, mühasibat məsləhəti</li>
-              <li>Jurnalistika</li>
-              <li>Kuryer/çatdırılma</li>
-              <li>Turizm bələdçiliyi</li>
-            </ul>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Freelancer proqramçı Elvin il ərzində 40,000₼ qazanıb.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Ümumi gəlir:</span><span>40,000₼</span></div>
-                <div class="calc-row"><span>Azad hissə (75%):</span><span>30,000₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan:</span><span>10,000₼</span></div>
-              </div>
-            </div>
-            <div class="highlight-box important" style="margin-top: 16px;">
-              <h4>🚫 Məhdudiyyət</h4>
-              <p>İşdən çıxıb 1 il ərzində köhnə işəgötürənə eyni xidmətləri göstərən şəxslərə bu güzəşt tətbiq <u>olunmur</u>.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pay/səhm satışı -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">📈</div>
-            <div class="item-content">
-              <div class="item-title">3+ il saxlanmış pay/səhm satışı</div>
-              <div class="item-subtitle">Maddə 102.1.27</div>
-            </div>
-            <span class="item-badge percent">50% azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Vergi ödəyicisinin azı 3 il ərzində mülkiyyətində olan iştirak payının və ya səhmin təqdim edilməsindən əldə olunan gəlirin 50%-i azaddır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Nicat 4 il əvvəl 10,000₼-a aldığı şirkət payını 30,000₼-a satıb.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Satış qiyməti:</span><span>30,000₼</span></div>
-                <div class="calc-row"><span>Alış qiyməti:</span><span>10,000₼</span></div>
-                <div class="calc-row"><span>Gəlir:</span><span>20,000₼</span></div>
-                <div class="calc-row"><span>Azad hissə (50%):</span><span>10,000₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan:</span><span>10,000₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Film istehsalı -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🎬</div>
-            <div class="item-content">
-              <div class="item-title">Film istehsalı və dublyajı</div>
-              <div class="item-subtitle">Maddə 102.1.43</div>
-            </div>
-            <span class="item-badge percent">90% azad</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Film istehsalı və dublyajı ilə məşğul olan fiziki şəxslərin və prodüserlərin gəlirinin 90%-i azaddır. Bu güzəşt 2025-2030-cu illər üçün etibarlıdır (5 il).
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Rejissor Anar il ərzində film istehsalından 100,000₼ gəlir əldə edib.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Ümumi gəlir:</span><span>100,000₼</span></div>
-                <div class="calc-row"><span>Azad hissə (90%):</span><span>90,000₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan:</span><span>10,000₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="info-card">
+        <h3>102.1.30-1: Xüsusi fəaliyyət sahələri siyahısı</h3>
+        <ul class="styled-list">
+          <li>Proqram təminatının işlənməsi</li>
+          <li>Layihə-dizayn və dekorasiya</li>
+          <li>Tərcümə xidməti</li>
+          <li>Reklam xidməti</li>
+          <li>Araşdırma və tədqiqat</li>
+          <li>Elm, təhsil, mədəniyyət, idman</li>
+          <li>Hüquq, audit, mühasibat məsləhəti</li>
+          <li>Jurnalistika</li>
+          <li>Qiymətləndirmə fəaliyyəti</li>
+          <li>Kuryer/çatdırılma (avtoyük istisna)</li>
+          <li>Turizm bələdçiliyi</li>
+          <li>Xidmətlərin ixracı</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Section 4: Müddətli Azadolmalar -->
+    <!-- Section 4 -->
     <section id="muddeti-azadolma" class="section">
       <div class="section-header">
         <div class="section-icon purple">⏱️</div>
         <h2>Müddətli Azadolmalar</h2>
       </div>
 
-      <p style="color: var(--muted); margin-bottom: 20px;">
-        Bu azadolmalar <strong>müəyyən müddət</strong> üçün etibarlıdır:
-      </p>
-
-      <div class="item-list">
-        <!-- Texnologiyalar parkı -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🏢</div>
-            <div class="item-content">
-              <div class="item-title">Texnologiyalar parkı rezidenti</div>
-              <div class="item-subtitle">Maddə 102.1.21</div>
-            </div>
-            <span class="item-badge time">10 il</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Texnologiyalar parkının rezidenti olan fiziki şəxslərin parkdakı fəaliyyətdən əldə etdikləri gəlir qeydiyyat ilindən başlayaraq 10 il müddətinə azaddır. Proqram təminatı işləyənlərə parkdan kənar fəaliyyətə də şamil edilir.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Startap sahibi Orxan 2024-cü ildə Texnologiyalar Parkında qeydiyyatdan keçib.</p>
-              <p><strong>Nəticə:</strong> Orxanın parkdakı fəaliyyətdən gəliri 2034-cü ilə qədər (10 il) vergidən azad olacaq.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Startap -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🚀</div>
-            <div class="item-content">
-              <div class="item-title">Startap gəliri</div>
-              <div class="item-subtitle">Maddə 102.1.31</div>
-            </div>
-            <span class="item-badge time">3 il</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                "Startap" şəhadətnaməsi almış mikro/kiçik fərdi sahibkarların innovasiya fəaliyyətindən gəliri şəhadətnamə tarixindən 3 il müddətinə azaddır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Lalə 2025-ci ilin martında "Startap" şəhadətnaməsi alıb.</p>
-              <p><strong>Nəticə:</strong> 2025-2028-ci illər ərzində Lalənin innovasiya gəliri tam vergidən azaddır.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Media subyektləri -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">📰</div>
-            <div class="item-content">
-              <div class="item-title">Media subyektləri gəliri</div>
-              <div class="item-subtitle">Maddə 102.1.39</div>
-            </div>
-            <span class="item-badge time">6 il (2023-dən)</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Media subyektlərinin (audiovizual media istisna olmaqla) fəaliyyətdən gəlirləri (reklam gəliri daxil) 2023-cü ildən 6 il müddətinə (2028-ə qədər) azaddır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Onlayn xəbər portalı sahibi Zaur 2025-ci ildə 50,000₼ gəlir əldə edib.</p>
-              <p><strong>Nəticə:</strong> Portal audiovizual media olmadığı üçün 50,000₼ tam azaddır (2028-ə qədər).</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 18+ ay depozit -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">💵</div>
-            <div class="item-content">
-              <div class="item-title">18+ ay bank depoziti faizi</div>
-              <div class="item-subtitle">Maddə 102.1.22-4</div>
-            </div>
-            <span class="item-badge time">3 il müddətinə</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Depozit 18 ay və daha artıq müddətə yerləşdirildikdə və vaxtından tez çıxarılmadıqda, faiz gəlirinin <strong>tam hissəsi</strong> vergidən azaddır. Bu qayda 3 il müddətinə qüvvədədir.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Könül 30,000₼ məbləği 24 aylıq depozitə qoyub, aylıq 400₼ faiz alır.</p>
-              <p><strong>Nəticə:</strong> Depozit müddəti 18 aydan çox olduğu üçün 400₼-ın hamısı vergidən azaddır (standart 200₼ limit tətbiq edilmir).</p>
-            </div>
-          </div>
-        </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Gəlir növü</th><th>Müddət</th><th>Başlanğıc</th><th>Maddə</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('texnopark')">
+              <td><strong>Texnologiyalar parkı rezidenti</strong></td>
+              <td><span class="badge badge-time">10 il</span></td>
+              <td>Qeydiyyat ilindən</td>
+              <td>102.1.21</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('startap')">
+              <td><strong>Startap gəliri</strong></td>
+              <td><span class="badge badge-time">3 il</span></td>
+              <td>Şəhadətnamə tarixindən</td>
+              <td>102.1.31</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('media')">
+              <td><strong>Media subyektləri gəliri</strong></td>
+              <td><span class="badge badge-time">6 il</span></td>
+              <td>2023-cü ildən</td>
+              <td>102.1.39</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('birja')">
+              <td><strong>Birja səhm/istiqraz gəlirləri</strong></td>
+              <td><span class="badge badge-time">5 il</span></td>
+              <td>2023 fevraldan</td>
+              <td>102.1.22-2</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('depozit18')">
+              <td><strong>18+ ay depozit faizi</strong></td>
+              <td><span class="badge badge-time">3 il</span></td>
+              <td>Tam azad</td>
+              <td>102.1.22-4</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('kend-dividend')">
+              <td><strong>Kənd təsərrüfatı dividendləri</strong></td>
+              <td><span class="badge badge-time">4 il</span></td>
+              <td>2023-cü ildən</td>
+              <td>102.1.11-1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('royalti')">
+              <td><strong>Teatr/muzey/film royalti</strong></td>
+              <td><span class="badge badge-time">5 il</span></td>
+              <td>2025-ci ildən</td>
+              <td>102.1.42</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Section 5: Aylıq Güzəştlər -->
+    <!-- Section 5 -->
     <section id="ayliq-guzestler" class="section">
       <div class="section-header">
         <div class="section-icon red">👤</div>
         <h2>Aylıq Güzəştlər (Muzdlu İş)</h2>
       </div>
 
-      <p style="color: var(--muted); margin-bottom: 20px;">
-        Xüsusi statusu olan şəxslərin <strong>əmək haqqı vergisi bazası</strong> azaldılır:
-      </p>
-
-      <div class="item-list">
-        <!-- Şəhid ailələri -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🎖️</div>
-            <div class="item-content">
-              <div class="item-title">Şəhid ailə üzvləri</div>
-              <div class="item-subtitle">Maddə 102.1-1</div>
-            </div>
-            <span class="item-badge limit">800₼/ay</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Şəhid statusu almış şəxslərin valideynlərinin, dul arvadlarının (ərlərinin) və övladlarının aylıq vergi tutulmalı gəliri 800₼ azaldılır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Şəhid anası Gülnarə xanım aylıq 1,500₼ əmək haqqı alır.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Əmək haqqı:</span><span>1,500₼</span></div>
-                <div class="calc-row"><span>Güzəşt (şəhid ailəsi):</span><span>-800₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan baza:</span><span>700₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Qəhrəmanlar -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">⭐</div>
-            <div class="item-content">
-              <div class="item-title">Qəhrəmanlar və müharibə əlilləri</div>
-              <div class="item-subtitle">Maddə 102.2</div>
-            </div>
-            <span class="item-badge limit">400₼/ay</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Aşağıdakı şəxslərin aylıq gəliri 400₼ azaldılır:
-              </div>
-            </div>
-            <ul class="styled-list">
-              <li>Vətən Müharibəsi Qəhrəmanları</li>
-              <li>Milli Qəhrəmanlar</li>
-              <li>Sovet İttifaqı Qəhrəmanları</li>
-              <li>Müharibə əlilliyi olan şəxslər</li>
-              <li>Döyüşçü dul arvadları/övladları</li>
-              <li>Müharibə veteranları</li>
-              <li>Çernobıl qəzası zərərçəkənləri</li>
-            </ul>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Müharibə veteranı Vüqar bəy aylıq 2,000₼ maaş alır.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Əmək haqqı:</span><span>2,000₼</span></div>
-                <div class="calc-row"><span>Güzəşt (veteran):</span><span>-400₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan baza:</span><span>1,600₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Əlillər -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">♿</div>
-            <div class="item-content">
-              <div class="item-title">Əlillər (61-100%)</div>
-              <div class="item-subtitle">Maddə 102.3</div>
-            </div>
-            <span class="item-badge limit">200₼/ay</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Orqanizmin funksiyalarının 61-100% pozulmasına görə əlilliyi müəyyən edilmiş şəxslərin (müharibə əlilliyi istisna), əlil uşağa baxan valideynin gəliri 200₼ azaldılır.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> 70% əlilliyi olan Cavid aylıq 1,200₼ maaş alır.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Əmək haqqı:</span><span>1,200₼</span></div>
-                <div class="calc-row"><span>Güzəşt (əlillik):</span><span>-200₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan baza:</span><span>1,000₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Köçkünlər -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">🏠</div>
-            <div class="item-content">
-              <div class="item-title">Məcburi köçkünlər</div>
-              <div class="item-subtitle">Maddə 102.4.5</div>
-            </div>
-            <span class="item-badge limit">100₼/ay</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Məcburi köçkünlərin və onlara bərabər tutulan şəxslərin aylıq gəliri 100₼ azaldılır.<br><br>
-                <strong>İstisna:</strong> Mənzil əldə edərək daimi məskunlaşmış şəxslərə şamil edilmir.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Məcburi köçkün Səidə aylıq 900₼ maaş alır və hələ daimi mənzil almayıb.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Əmək haqqı:</span><span>900₼</span></div>
-                <div class="calc-row"><span>Güzəşt (köçkün):</span><span>-100₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan baza:</span><span>800₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3+ himayəli -->
-        <div class="item" onclick="toggleItem(this)">
-          <div class="item-header">
-            <div class="item-icon">👨‍👩‍👧‍👦</div>
-            <div class="item-content">
-              <div class="item-title">3+ nəfər himayədə olan</div>
-              <div class="item-subtitle">Maddə 102.5</div>
-            </div>
-            <span class="item-badge limit">50₼/ay</span>
-            <div class="item-arrow">▼</div>
-          </div>
-          <div class="item-detail">
-            <div class="detail-section">
-              <div class="detail-label">İzah</div>
-              <div class="detail-text">
-                Himayəsində azı 3 nəfər (o cümlədən 23 yaşadək tələbə/şagird) olan ər və ya arvaddan birinin gəliri 50₼ azaldılır.<br><br>
-                <strong>Himayədə olanlara aid deyil:</strong> pensiya/təqaüd/işsizlik ödənişi alan şəxslər (uşaqlar istisna) və tam dövlət təminatında olanlar.
-              </div>
-            </div>
-            <div class="example-box">
-              <div class="label">Praktiki misal</div>
-              <p><strong>Vəziyyət:</strong> Elşad 4 uşağa baxır, aylıq 1,800₼ maaş alır.</p>
-              <div class="calc-box">
-                <div class="calc-row"><span>Əmək haqqı:</span><span>1,800₼</span></div>
-                <div class="calc-row"><span>Güzəşt (3+ himayəli):</span><span>-50₼</span></div>
-                <div class="calc-row"><span>Vergiyə cəlb olunan baza:</span><span>1,750₼</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Kateqoriya</th><th>Güzəşt</th><th>Maddə</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('sehid-aile')">
+              <td><strong>Şəhid ailə üzvləri</strong></td>
+              <td><span class="amount">800₼</span>/ay</td>
+              <td>102.1-1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('qehreman')">
+              <td><strong>Qəhrəmanlar</strong> (Vətən Müharibəsi, Milli, SSRİ)</td>
+              <td><span class="amount">400₼</span>/ay</td>
+              <td>102.2.1-2</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('muharibe-elil')">
+              <td><strong>Müharibə əlilləri</strong></td>
+              <td><span class="amount">400₼</span>/ay</td>
+              <td>102.2.4</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('doyuscu-aile')">
+              <td><strong>Döyüşçü dul arvadları/övladları</strong></td>
+              <td><span class="amount">400₼</span>/ay</td>
+              <td>102.2.5</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('veteran')">
+              <td><strong>Müharibə veteranları</strong></td>
+              <td><span class="amount">400₼</span>/ay</td>
+              <td>102.2.7</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('elil')">
+              <td><strong>Əlillər (61-100%)</strong></td>
+              <td><span class="amount">200₼</span>/ay</td>
+              <td>102.3</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('elil-usaq')">
+              <td><strong>Əlil uşağa baxan valideyn</strong></td>
+              <td><span class="amount">200₼</span>/ay</td>
+              <td>102.3</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('kockun')">
+              <td><strong>Məcburi köçkünlər</strong></td>
+              <td><span class="amount">100₼</span>/ay</td>
+              <td>102.4.5</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('himaye')">
+              <td><strong>3+ nəfər himayədə olan</strong></td>
+              <td><span class="amount">50₼</span>/ay</td>
+              <td>102.5</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="highlight-box important">
-        <h4>🚫 Vacib qayda!</h4>
-        <p>102.1-1, 102.2, 102.3 və 102.4 maddələri üzrə bir neçə güzəştə hüquq varsa, yalnız <strong>məbləğcə ən böyük olan biri</strong> verilir. Güzəştlər <u>toplanmır</u>!</p>
+        <h4>🚫 Vacib: Güzəştlər toplanmır!</h4>
+        <p>102.1-1, 102.2, 102.3 və 102.4 üzrə bir neçə hüquq varsa, yalnız <strong>ən böyük məbləğli biri</strong> verilir (102.7).</p>
       </div>
 
       <div class="highlight-box tip">
-        <h4>💡 Yalnız əsas iş yeri</h4>
-        <p>Bu güzəştlər yalnız <strong>əsas iş yerində</strong> tətbiq edilir. Əlavə iş yerlərində güzəşt verilmir.</p>
+        <h4>💼 Yalnız əsas iş yerində</h4>
+        <p>Bu güzəştlər <strong>yalnız əsas iş yerində</strong> tətbiq olunur (102.8).</p>
       </div>
     </section>
 
-    <!-- Section 6: Xüsusi Qaydalar -->
+    <!-- Section 6 -->
     <section id="xususi-qaydalar" class="section">
       <div class="section-header">
         <div class="section-icon blue">⚖️</div>
@@ -1557,25 +836,29 @@ footer a {
 
       <div class="info-card">
         <h3>📋 Sənəd təqdim etmə (102.8)</h3>
-        <p>Güzəşt hüququ müvafiq sənədlər təqdim edildikdən sonra tətbiq olunur. Lakin status əmək müqaviləsindən əvvəl varsa, güzəşt müqavilə tarixindən hesablanır.</p>
+        <p>Güzəşt müvafiq sənədlər təqdim edildikdən sonra tətbiq olunur. Status əmək müqaviləsindən əvvəl varsa, güzəşt müqavilə tarixindən hesablanır.</p>
       </div>
 
       <div class="info-card">
-        <h3>👨‍👩‍👧‍👦 Himayədə olanlar (102.6)</h3>
-        <p><strong>Himayədə olanlara aid deyil:</strong></p>
+        <h3>🚫 Freelancer məhdudiyyəti (102.9)</h3>
+        <p>İşdən çıxıb <strong>1 il ərzində</strong> köhnə işəgötürənə eyni xidmətləri göstərən freelancer-lərə 102.1.30-1 güzəşti <u>tətbiq edilmir</u>.</p>
+        <p style="margin-top:10px;">Həmçinin güzəştli fəaliyyətlərin illik gəlirdə xüsusi çəkisi <strong>50%-dən az olmamalıdır</strong>.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>👨‍👩‍👧 Himayədə olanlara aid deyil (102.6)</h3>
         <ul class="styled-list">
-          <li>Pensiya, təqaüd, işsizlik ödənişi alan şəxslər (uşaqlar istisna)</li>
-          <li>Tam dövlət təminatında olan şəxslər</li>
+          <li>Pensiya, təqaüd, işsizlik ödənişi alanlar (uşaqlar istisna)</li>
+          <li>Tam dövlət təminatında olanlar</li>
         </ul>
       </div>
 
       <div class="info-card">
-        <h3>💼 Freelancer məhdudiyyəti (102.9)</h3>
-        <p>102.1.30-1 sahələrində işdən çıxıb 1 il ərzində köhnə işəgötürənə eyni xidmətləri göstərən freelancer-lərə güzəşt tətbiq <u>olunmur</u>.</p>
+        <h3>💼 Mikro sahibkardan çıxış (102.1.30)</h3>
+        <p>Mikro statusdan çıxdıqda əvvəlki <strong>3 ilin vergisinin 75%-i</strong> gələcək öhdəlikdən çıxılır. Əmtəəsiz əməliyyatlara güzəşt tətbiq edilmir.</p>
       </div>
     </section>
 
-    <!-- CTA -->
     <section class="cta-section">
       <h3>Biliklərini yoxla!</h3>
       <p>Maddə 102 haqqında öyrəndiklərini imtahanda sına</p>
@@ -1585,25 +868,665 @@ footer a {
   </div>
 
   <footer>
-    <p>Vergi Məcəlləsi öyrənmə platforması</p>
     <p><a href="index.html">Əsas səhifə</a></p>
   </footer>
 
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-icon" id="modal-icon">💡</div>
+        <div class="modal-title">
+          <h3 id="modal-title">Başlıq</h3>
+          <div class="madde" id="modal-madde">Maddə</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
   <script>
-    function toggleItem(el) {
-      const wasActive = el.classList.contains('active');
-      
-      // Close all items in same section
-      const section = el.closest('.item-list');
-      section.querySelectorAll('.item').forEach(item => {
-        item.classList.remove('active');
-      });
-      
-      // Toggle clicked item
-      if (!wasActive) {
-        el.classList.add('active');
-      }
+const DATA = {
+  'aliment': {
+    icon: '💰',
+    title: 'Alimentlər',
+    madde: 'Maddə 102.1.5',
+    izah: 'Boşanmış valideyndən uşaq saxlanması üçün alınan alimentlər tam şəkildə gəlir vergisindən azaddır.',
+    misal: {
+      veziyyet: 'Leyla xanım keçmiş ərindən hər ay 800₼ aliment alır.',
+      neticə: '800₼-ın hamısı vergidən azaddır. Leyla xanımın bu gəlirdən vergi ödəməsinə ehtiyac yoxdur.'
     }
+  },
+  'pension': {
+    icon: '👴',
+    title: 'Dövlət pensiyaları',
+    madde: 'Maddə 102.1.4',
+    izah: 'DSMF tərəfindən ödənilən bütün növ dövlət pensiyaları (yaşa görə, əlilliyə görə, ailə başçısını itirməyə görə) vergidən tam azaddır.',
+    misal: {
+      veziyyet: 'Əli bəy 65 yaşında təqaüdə çıxıb, aylıq 450₼ pensiya alır.',
+      neticə: '450₼ pensiya tam azaddır.'
+    }
+  },
+  'muavinet': {
+    icon: '🏛️',
+    title: 'Dövlət müavinətləri',
+    madde: 'Maddə 102.1.4',
+    izah: 'Dövlət müavinətləri, əvəzsiz dövlət köçürmələri, dövlət təqaüdləri, ixtisar təminatları vergidən azaddır.',
+    detail: '⚠️ İSTİSNA: Əmək qabiliyyətinin MÜVƏQQƏTİ itirilməsinə görə müavinət (xəstəlik vərəqəsi) bu azadolmaya daxil DEYİL — vergiyə cəlb olunur!',
+    misal: {
+      veziyyet: 'Günel xanım uşaq doğuşuna görə birdəfəlik dövlət müavinəti alıb - 250₼.',
+      neticə: 'Bu dövlət müavinəti tam azaddır. Lakin xəstəlik vərəqəsinə görə müavinət vergiyə cəlb olunur.'
+    }
+  },
+  'aile-hediyye': {
+    icon: '👨‍👩‍👧',
+    title: 'Ailə üzvündən hədiyyə/miras',
+    madde: 'Maddə 102.1.3.2',
+    izah: 'Ailə üzvlərindən (valideyn, övlad, ər/arvad, qardaş/bacı, baba/nənə və s.) alınan hədiyyə, maddi yardım və miraslar HEÇ BİR LİMİT OLMADAN tam azaddır.',
+    misal: {
+      veziyyet: 'Rəşad atasından miras olaraq 150,000₼ dəyərində mənzil alıb.',
+      neticə: 'Ata ailə üzvü olduğu üçün 150,000₼-ın hamısı vergidən azaddır.'
+    }
+  },
+  'kend': {
+    icon: '🌾',
+    title: 'Kənd təsərrüfatı istehsalı',
+    madde: 'Maddə 102.1.11',
+    izah: 'BİLAVASİTƏ kənd təsərrüfatı məhsullarının istehsalından (o cümlədən sənaye üsulu ilə) alınan gəlirlər, satışdankənar gəlirlər və dövlət subsidiyaları tam azaddır.',
+    misal: {
+      veziyyet: 'Fermer Məmməd bəy il ərzində 80,000₼ məbləğində pomidor satıb.',
+      neticə: '80,000₼-ın hamısı vergidən azaddır.'
+    }
+  },
+  'senetkar': {
+    icon: '🎨',
+    title: 'Sənətkarlıq gəlirləri',
+    madde: 'Maddə 102.1.12',
+    izah: 'Misgərlik, qalayçılıq, saxsı məmulatları, təsərrüfat müxəlləfatı, bağçılıq-bostançılıq alətləri, xalq musiqi alətləri, oyuncaqlar, suvenirlər, qamışdan/qarğıdan məişət əşyaları, keramika, bədii tikmə, ağacdan məişət alətləri hazırlayanların gəliri tam azaddır.',
+    misal: {
+      veziyyet: 'Usta Vaqif tar və kamanlar hazırlayır, il ərzində 25,000₼ qazanıb.',
+      neticə: 'Xalq musiqi alətləri sənətkarlığa aid olduğu üçün 25,000₼ tam azaddır.'
+    }
+  },
+  'dasinan': {
+    icon: '📦',
+    title: 'Daşınan maddi əmlak satışı',
+    madde: 'Maddə 102.1.7',
+    izah: 'Daşınan maddi əmlakın satışından gəlir azaddır.',
+    detail: '⚠️ İSTİSNA: Qiymətli daşlar/metallar, incəsənət əsərləri, əntiq əşyalar, sahibkarlıqda istifadə edilən əmlak və nağdsız hesablaşma qanununun 3.5-ci maddəsindəki mallar BU AZADOLMAYA DAXİL DEYİL.',
+    misal: {
+      veziyyet: 'Kamran köhnə mebelini 2,000₼-a satıb.',
+      neticə: 'Mebel daşınan maddi əmlak olduğu və istisna kateqoriyasına aid olmadığı üçün azaddır.'
+    }
+  },
+  'sigortaodenis': {
+    icon: '🛡️',
+    title: 'Sığorta ödənişləri',
+    madde: 'Maddə 102.1.8',
+    izah: 'Sığorta hadisəsi baş verdikdə zərərin əvəzini ödəmək üçün alınan vəsait, işəgötürənin ödədiyi icbari və könüllü tibbi sığorta haqları azaddır. 3+ il müddətli həyat yığım sığortası və pensiya sığortası üzrə müqavilə qüvvəyə mindikdən 3 il sonra ödənilən məbləğlər də azaddır.',
+    misal: {
+      veziyyet: 'Nigarın avtomobili qəzaya düşüb, sığorta şirkəti 15,000₼ ödəyib.',
+      neticə: 'Zərər əvəzi olduğu üçün 15,000₼ tam azaddır.'
+    }
+  },
+  'kompensasiya': {
+    icon: '⚖️',
+    title: 'Zərərin ödənilməsi kompensasiyası',
+    madde: 'Maddə 102.1.10',
+    izah: 'Dəymiş zərərlərin ödənilməsi ilə bağlı alınan kompensasiya ödənişləri tam vergidən azaddır.',
+    misal: {
+      veziyyet: 'Kamranın mülkünə zərər vurulub, məhkəmə 8,000₼ kompensasiya təyin edib.',
+      neticə: '8,000₼ kompensasiya tam vergidən azaddır.'
+    }
+  },
+  'esya-mukafat': {
+    icon: '🏆',
+    title: 'Yarışlarda əşya mükafatları',
+    madde: 'Maddə 102.1.15',
+    izah: 'Yarış və müsabiqələrdə ƏŞYA ŞƏKLİNDƏ alınan mükafatların TAM DƏYƏRİ vergidən azaddır. Pul mükafatları üçün isə limit var.',
+    misal: {
+      veziyyet: 'Nigar rəsm müsabiqəsində 1-ci yer tutub və 15,000₼ dəyərində avtomobil qazanıb.',
+      neticə: 'Mükafat əşya şəklində olduğu üçün 15,000₼ tam azaddır.'
+    }
+  },
+  'torpaq-komp': {
+    icon: '🏗️',
+    title: 'Torpaq alınmasına görə kompensasiya',
+    madde: 'Maddə 102.1.18',
+    izah: '"Torpaqların dövlət ehtiyacları üçün alınması haqqında" Qanuna əsasən fiziki şəxslərə ödənilən kompensasiya tam azaddır.',
+    misal: {
+      veziyyet: 'Əlinin torpağı yol tikintisi üçün dövlət tərəfindən alınıb, 100,000₼ kompensasiya verilib.',
+      neticə: '100,000₼ tam vergidən azaddır.'
+    }
+  },
+  'vergi-silinme': {
+    icon: '📝',
+    title: 'Vergi borcunun silinməsi',
+    madde: 'Maddə 102.1.25',
+    izah: 'Qanuna uyğun olaraq dövlət büdcəsinə olan vergi borclarının silinməsindən əldə olunan gəlir azaddır.',
+    misal: {
+      veziyyet: 'Fəridin 5,000₼ vergi borcu amnistiya ilə silinib.',
+      neticə: 'Bu "gəlir" vergiyə cəlb olunmur.'
+    }
+  },
+  'ictimai-is': {
+    icon: '👷',
+    title: 'İctimai işlərə cəlb edilənlər',
+    madde: 'Maddə 102.1.33',
+    izah: '"Məşğulluq haqqında" Qanuna uyğun olaraq haqqı ödənilən ictimai işlərə cəlb edilən işçilərin bu fəaliyyətdən gəlirləri azaddır.',
+    misal: {
+      veziyyet: 'İşsiz Samir dövlətin ictimai iş proqramına cəlb olunub, aylıq 300₼ alır.',
+      neticə: '300₼ tam vergidən azaddır.'
+    }
+  },
+  'lotereya-agent': {
+    icon: '🎫',
+    title: 'Lotereya bileti satışı agent xidməti',
+    madde: 'Maddə 102.1.36',
+    izah: 'Lotereya biletlərinin bütün mərhələlərdə agent qaydasında satışı üzrə xidmət gəlirləri tam azaddır.',
+    misal: {
+      veziyyet: 'Mağaza sahibi lotereya biletləri satışından agent kimi 500₼ komisyon alır.',
+      neticə: '500₼ tam azaddır.'
+    }
+  },
+  'hediyye': {
+    icon: '🎁',
+    title: 'Hədiyyələr (ailə üzvündən başqa)',
+    madde: 'Maddə 102.1.3.1',
+    izah: 'Ailə üzvündən BAŞQA şəxslərdən alınan hədiyyələrin il ərzində yalnız 2,500₼-a qədər olan hissəsi vergidən azaddır.',
+    misal: {
+      veziyyet: 'Samir dostundan 4,000₼ dəyərində hədiyyə alıb.',
+      hesab: [
+        ['Hədiyyə dəyəri:', '4,000₼'],
+        ['Azad hissə:', '2,500₼'],
+        ['Vergiyə cəlb olunan:', '1,500₼']
+      ]
+    }
+  },
+  'tehsil-yardim': {
+    icon: '🎓',
+    title: 'Təhsil üçün maddi yardım',
+    madde: 'Maddə 102.1.3.1',
+    izah: 'Təhsil haqlarını ödəmək üçün maddi yardım və birdəfəlik müavinətin 2,500₼-a qədər hissəsi azaddır.',
+    detail: '⚠️ ŞƏRT: Məbləğin təyinatı üzrə ödənildiyini təsdiq edən sənədlər təqdim edilməlidir!',
+    misal: {
+      veziyyet: 'Aynura universitetdə oxumaq üçün 3,000₼ maddi yardım verilib.',
+      hesab: [
+        ['Maddi yardım:', '3,000₼'],
+        ['Azad hissə:', '2,500₼'],
+        ['Vergiyə cəlb olunan:', '500₼']
+      ]
+    }
+  },
+  'miras': {
+    icon: '📜',
+    title: 'Miraslar (ailə üzvündən başqa)',
+    madde: 'Maddə 102.1.3.1',
+    izah: 'Ailə üzvü OLMAYAN şəxsdən alınan mirasların 20,000₼-a qədər olan hissəsi vergidən azaddır.',
+    misal: {
+      veziyyet: 'Əminə uzaq qohumundan (ailə üzvü siyahısında yox) 50,000₼ miras alıb.',
+      hesab: [
+        ['Miras dəyəri:', '50,000₼'],
+        ['Azad hissə:', '20,000₼'],
+        ['Vergiyə cəlb olunan:', '30,000₼']
+      ]
+    }
+  },
+  'mualice-olke': {
+    icon: '🏥',
+    title: 'Ölkə daxili müalicə yardımı',
+    madde: 'Maddə 102.1.3.1',
+    izah: 'Ölkə daxilində müalicə haqlarını (o cümlədən cərrahiyyə əməliyyatı) ödəmək üçün maddi yardımın 10,000₼-a qədər hissəsi azaddır.',
+    detail: '⚠️ ŞƏRT: Məbləğin müalicəyə ödənildiyini təsdiq edən sənədlər təqdim edilməlidir!',
+    misal: {
+      veziyyet: 'Elçinə ürək əməliyyatı üçün 15,000₼ yardım edilib.',
+      hesab: [
+        ['Maddi yardım:', '15,000₼'],
+        ['Azad (ölkədaxili müalicə):', '10,000₼'],
+        ['Vergiyə cəlb olunan:', '5,000₼']
+      ]
+    }
+  },
+  'mualice-xarici': {
+    icon: '✈️',
+    title: 'Xaricdə müalicə yardımı',
+    madde: 'Maddə 102.1.3.1',
+    izah: 'Xaricdə müalicə haqlarını (o cümlədən cərrahiyyə əməliyyatı) ödəmək üçün maddi yardımın 50,000₼-a qədər hissəsi azaddır.',
+    detail: '⚠️ ŞƏRT: Məbləğin xaricdə müalicəyə ödənildiyini təsdiq edən sənədlər təqdim edilməlidir!',
+    misal: {
+      veziyyet: 'Nigarə Türkiyədə müalicə üçün 70,000₼ yardım edilib.',
+      hesab: [
+        ['Maddi yardım:', '70,000₼'],
+        ['Azad (xaricdə müalicə):', '50,000₼'],
+        ['Vergiyə cəlb olunan:', '20,000₼']
+      ]
+    }
+  },
+  'sehid-yardim': {
+    icon: '🎖️',
+    title: 'Şəhid ailələrinə maddi yardım',
+    madde: 'Maddə 102.1.3.3',
+    izah: 'Şəhid olmuş şəxslərin ailə üzvlərinin əldə etdiyi maddi yardımın 20,000₼-a qədər olan hissəsi vergidən azaddır.',
+    misal: {
+      veziyyet: 'Şəhid anası Gülnarə xanıma 25,000₼ maddi yardım edilib.',
+      hesab: [
+        ['Maddi yardım:', '25,000₼'],
+        ['Azad hissə:', '20,000₼'],
+        ['Vergiyə cəlb olunan:', '5,000₼']
+      ]
+    }
+  },
+  'herbi-elil-yardim': {
+    icon: '⭐',
+    title: 'Hərbi əlillərə maddi yardım',
+    madde: 'Maddə 102.1.3.4',
+    izah: 'AR-ın azadlığı, suverenliyi və ərazi bütövlüyü uğrunda hərbi əməliyyatlar nəticəsində əlilliyi müəyyən edilmiş hərbi qulluqçu və mülki şəxslərin aldığı maddi yardımın 20,000₼-a qədər hissəsi azaddır.',
+    detail: '⚠️ MÜLKİ ŞƏXSLƏR ÜÇÜN: Müvafiq orqandan şəxsin hərbi əməliyyatlar nəticəsində əlilliyi müəyyən edildiyini təsdiq edən arayış tələb olunur.',
+    misal: {
+      veziyyet: 'Vətən müharibəsində yaralanan Elşənə 30,000₼ maddi yardım edilib.',
+      hesab: [
+        ['Maddi yardım:', '30,000₼'],
+        ['Azad hissə:', '20,000₼'],
+        ['Vergiyə cəlb olunan:', '10,000₼']
+      ]
+    }
+  },
+  'lotereya': {
+    icon: '🎰',
+    title: 'Lotereya/mərc pul uduşları',
+    madde: 'Maddə 102.1.26',
+    izah: 'Lotereya təşkilatçısının lotereyalarından və idman mərc oyunları operatorunun idman mərc oyunlarından PUL ŞƏKLİNDƏ əldə edilən uduşların yalnız 500₼-a qədər hissəsi azaddır.',
+    misal: {
+      veziyyet: 'Fuad lotereyadan 3,000₼ udub.',
+      hesab: [
+        ['Uduş:', '3,000₼'],
+        ['Azad hissə:', '500₼'],
+        ['Vergiyə cəlb olunan:', '2,500₼']
+      ]
+    }
+  },
+  'yarislar': {
+    icon: '🥇',
+    title: 'Yarış pul mükafatları',
+    madde: 'Maddə 102.1.15',
+    izah: '<strong>Beynəlxalq yarış</strong> (idman istisna): 4,000₼-a qədər azad<br><strong>Respublika yarışı</strong> (idman istisna): 200₼-a qədər azad<br><strong>Ölkədaxili idman yarışları</strong>: 50,000₼-a qədər azad<br><strong>Beynəlxalq idman yarışları</strong>: TAM azad',
+    misal: {
+      veziyyet: 'Aytac respublika şeir müsabiqəsində 1,000₼ pul mükafatı alıb.',
+      hesab: [
+        ['Pul mükafatı:', '1,000₼'],
+        ['Azad (respublika səviyyəsi):', '200₼'],
+        ['Vergiyə cəlb olunan:', '800₼']
+      ]
+    }
+  },
+  'depozit': {
+    icon: '🏦',
+    title: 'Bank depoziti faiz gəliri',
+    madde: 'Maddə 102.1.22-3',
+    izah: 'Yerli bank və xarici bankın AR-dakı filialında MİLLİ VALYUTADA (manat) olan depozitlər üzrə aylıq faiz gəlirinin HƏR BİR BANKDA 200₼-a qədər hissəsi azaddır.',
+    detail: '⚠️ DİQQƏT: Xarici valyuta (USD, EUR) depozitlərinə bu güzəşt tətbiq OLUNMUR!',
+    misal: {
+      veziyyet: 'Səbinə 2 bankda manat depoziti saxlayır: A bankından aylıq 350₼, B bankından 150₼ faiz alır.',
+      hesab: [
+        ['A bankı faizi:', '350₼'],
+        ['A bankı azad:', '200₼'],
+        ['A bankı vergili:', '150₼'],
+        ['B bankı faizi:', '150₼'],
+        ['B bankı azad:', '150₼'],
+        ['Cəmi vergiyə cəlb olunan:', '150₼']
+      ]
+    }
+  },
+  'esas-is': {
+    icon: '💼',
+    title: 'Əsas iş yeri güzəşti',
+    madde: 'Maddə 102.1.6',
+    izah: 'Fiziki şəxsin ƏSAS İŞ YERİNDƏ aylıq gəliri 2,500₼-a qədər olduqda 200₼, illik gəliri 30,000₼-a qədər olduqda 2,400₼ vergidən azaddır.',
+    misal: {
+      veziyyet: 'Rüfət əsas iş yerindən aylıq 2,000₼ əmək haqqı alır.',
+      hesab: [
+        ['Əmək haqqı:', '2,000₼'],
+        ['Güzəşt (≤2500₼ olduğu üçün):', '-200₼'],
+        ['Vergiyə cəlb olunan baza:', '1,800₼']
+      ]
+    }
+  },
+  'mikro': {
+    icon: '🏪',
+    title: 'Mikro sahibkar gəliri',
+    madde: 'Maddə 102.1.30',
+    izah: 'Mikro sahibkarlıq subyekti olan fərdi sahibkarların gəlirinin 75%-i azaddır.',
+    detail: '⚠️ ŞƏRTLƏR: Orta aylıq işçi sayı ≥3 nəfər olmalı, DSSM borcu olmamalı, əmtəəsiz əməliyyatlara şamil edilmir. Orta işçi sayı = il ərzində işçi sayının cəmi / 12.',
+    misal: {
+      veziyyet: 'Tural fərdi sahibkardır, 4 işçisi var, DSSM borcu yoxdur, il ərzində 60,000₼ gəlir əldə edib.',
+      hesab: [
+        ['Ümumi gəlir:', '60,000₼'],
+        ['Azad hissə (75%):', '45,000₼'],
+        ['Vergiyə cəlb olunan (25%):', '15,000₼']
+      ]
+    }
+  },
+  'it-dizayn': {
+    icon: '💻',
+    title: 'IT, dizayn, tərcümə və s.',
+    madde: 'Maddə 102.1.30-1',
+    izah: 'Xüsusi fəaliyyət sahələrində (proqramçı, dizayner, tərcüməçi, jurnalist, mühasib və s.) çalışan fiziki şəxslərin illik gəliri ≤45,000₼ olduqda gəlirin 75%-i azaddır.',
+    detail: '⚠️ MƏHDUDLAŞDIRICI QAYDALAR:<br>1) İşdən çıxıb 1 il ərzində köhnə işəgötürənə eyni xidmət göstərənlərə tətbiq edilmir.<br>2) Güzəştli fəaliyyətlərin illik gəlirdə payı ≥50% olmalıdır.',
+    misal: {
+      veziyyet: 'Freelancer proqramçı Elvin il ərzində 40,000₼ qazanıb.',
+      hesab: [
+        ['Ümumi gəlir:', '40,000₼'],
+        ['Azad hissə (75%):', '30,000₼'],
+        ['Vergiyə cəlb olunan (25%):', '10,000₼']
+      ]
+    }
+  },
+  'investisiya': {
+    icon: '📈',
+    title: 'İnvestisiya təşviqi sənədli sahibkar',
+    madde: 'Maddə 102.1.23',
+    izah: 'İnvestisiya təşviqi sənədini almış fərdi sahibkar həmin sənədi aldığı tarixdən əldə etdiyi gəlirin 50%-i 7 il müddətinə azaddır.',
+    misal: {
+      veziyyet: 'Orxan 2024-cü ildə investisiya təşviqi sənədi alıb, il ərzində 100,000₼ gəlir əldə edib.',
+      hesab: [
+        ['Ümumi gəlir:', '100,000₼'],
+        ['Azad hissə (50%):', '50,000₼'],
+        ['Vergiyə cəlb olunan:', '50,000₼']
+      ]
+    }
+  },
+  'pay-satis': {
+    icon: '📊',
+    title: '3+ il saxlanmış pay/səhm satışı',
+    madde: 'Maddə 102.1.27',
+    izah: 'Vergi ödəyicisinin AZI 3 İL ərzində mülkiyyətində olan iştirak payının və ya səhmin satışından əldə olunan gəlirin 50%-i azaddır.',
+    misal: {
+      veziyyet: 'Nicat 4 il əvvəl 10,000₼-a aldığı şirkət payını 30,000₼-a satıb.',
+      hesab: [
+        ['Satış qiyməti:', '30,000₼'],
+        ['Alış qiyməti:', '10,000₼'],
+        ['Gəlir:', '20,000₼'],
+        ['Azad hissə (50%):', '10,000₼'],
+        ['Vergiyə cəlb olunan:', '10,000₼']
+      ]
+    }
+  },
+  'idxal-evez': {
+    icon: '🍞',
+    title: 'İdxalı əvəz edən qida istehsalı',
+    madde: 'Maddə 102.1.37',
+    izah: 'Müvafiq orqanın təsdiq etdiyi siyahıdakı idxal mallarını əvəz edən qida məhsulları istehsalçılarının gəlirinin 50%-i siyahı təsdiq edilən ildən 7 il müddətinə azaddır.',
+    misal: {
+      veziyyet: 'Fermer Zakir siyahıdakı pendir növü istehsal edir, il ərzində 80,000₼ gəlir əldə edib.',
+      hesab: [
+        ['Ümumi gəlir:', '80,000₼'],
+        ['Azad hissə (50%):', '40,000₼'],
+        ['Vergiyə cəlb olunan:', '40,000₼']
+      ]
+    }
+  },
+  'film': {
+    icon: '🎬',
+    title: 'Film istehsalı/dublyajı',
+    madde: 'Maddə 102.1.43',
+    izah: 'Film istehsalı və dublyajı fəaliyyətini həyata keçirən fiziki şəxslərin və prodüserlərin gəlirinin 90%-i 2025-ci il yanvarın 1-dən 5 il müddətinə (2030-a qədər) azaddır.',
+    misal: {
+      veziyyet: 'Rejissor Anar 2025-ci ildə film istehsalından 100,000₼ gəlir əldə edib.',
+      hesab: [
+        ['Ümumi gəlir:', '100,000₼'],
+        ['Azad hissə (90%):', '90,000₼'],
+        ['Vergiyə cəlb olunan (10%):', '10,000₼']
+      ]
+    }
+  },
+  'texnopark': {
+    icon: '🏢',
+    title: 'Texnologiyalar parkı rezidenti',
+    madde: 'Maddə 102.1.21',
+    izah: 'Texnologiyalar parkı rezidenti olan fiziki şəxslərin parkdakı fəaliyyətdən gəliri qeydiyyat ilindən 10 il müddətinə TAM azaddır (əmək haqqı vergisi istisna). Proqram təminatı işləyənlərə parkdan kənar fəaliyyətə də şamil edilir.',
+    misal: {
+      veziyyet: 'Startap sahibi Orxan 2024-cü ildə Texnologiyalar Parkında qeydiyyatdan keçib.',
+      neticə: 'Orxanın parkdakı fəaliyyətdən gəliri 2034-cü ilə qədər (10 il) vergidən tam azaddır.'
+    }
+  },
+  'startap': {
+    icon: '🚀',
+    title: 'Startap gəliri',
+    madde: 'Maddə 102.1.31',
+    izah: 'Mikro və ya kiçik sahibkarlıq subyekti olan fərdi sahibkar startapların "Startap" şəhadətnaməsi aldığı tarixdən innovasiya fəaliyyətindən gəliri 3 il müddətinə TAM azaddır.',
+    misal: {
+      veziyyet: 'Lalə 2025-ci ilin martında "Startap" şəhadətnaməsi alıb.',
+      neticə: '2025-2028-ci illər ərzində Lalənin innovasiya gəliri tam vergidən azaddır.'
+    }
+  },
+  'media': {
+    icon: '📰',
+    title: 'Media subyektləri gəliri',
+    madde: 'Maddə 102.1.39',
+    izah: 'Media subyektlərinin (AUDİOVİZUAL MEDİA İSTİSNA) öz fəaliyyətlərindən gəlirləri (reklam gəlirləri daxil) 2023-cü ildən 6 il müddətinə (2028-ə qədər) TAM azaddır.',
+    misal: {
+      veziyyet: 'Onlayn xəbər portalı sahibi Zaur 2025-ci ildə 50,000₼ gəlir əldə edib.',
+      neticə: 'Portal audiovizual media olmadığı üçün 50,000₼ tam azaddır (2028-ə qədər).'
+    }
+  },
+  'birja': {
+    icon: '📈',
+    title: 'Birja səhm/istiqraz gəlirləri',
+    madde: 'Maddə 102.1.22-2',
+    izah: '2023-cü il fevralın 1-dən 5 il müddətində (2028-ə qədər) rezident hüquqi şəxslərin kütləvi təklif edilmiş və tənzimlənən bazarda ticarətə buraxılmış səhm/istiqrazları üzrə dividend, diskont və faiz gəlirləri TAM azaddır.',
+    misal: {
+      veziyyet: 'İnvestor Cavid Bakı Fond Birjasında qeydə alınmış şirkətin səhmlərindən 10,000₼ dividend alıb.',
+      neticə: '2028-ə qədər bu dividend gəliri tam azaddır.'
+    }
+  },
+  'depozit18': {
+    icon: '💵',
+    title: '18+ ay depozit faizi',
+    madde: 'Maddə 102.1.22-4',
+    izah: 'Yerli bank və xarici bankın AR-dakı filialında MİLLİ VALYUTADA depozit 18 ay və daha artıq müddətə yerləşdirildikdə və vaxtından tez çıxarılmadıqda faiz gəlirinin TAM HİSSƏSİ 3 il müddətinə azaddır.',
+    detail: '⚠️ DİQQƏT: 200₼/ay limiti bu halda tətbiq OLUNMUR — tam faiz azaddır!',
+    misal: {
+      veziyyet: 'Könül 30,000₼ məbləği 24 aylıq depozitə qoyub, aylıq 400₼ faiz alır.',
+      neticə: 'Depozit müddəti 18 aydan çox olduğu üçün 400₼-ın HAMİSI vergidən azaddır (200₼ limit tətbiq edilmir).'
+    }
+  },
+  'kend-dividend': {
+    icon: '🌾',
+    title: 'Kənd təsərrüfatı dividendləri',
+    madde: 'Maddə 102.1.11-1',
+    izah: 'Kənd təsərrüfatı məhsulları istehsalı ilə məşğul olan (o cümlədən sənaye üsulu ilə) rezident hüquqi şəxslərin iştirakçıları olan fiziki şəxslərin bu sahə üzrə dividend gəlirləri 2023-cü ildən 4 il müddətinə (2026-ya qədər) azaddır.',
+    misal: {
+      veziyyet: 'Əhməd kənd təsərrüfatı şirkətinin səhmdarıdır, 2025-ci ildə 5,000₼ dividend alıb.',
+      neticə: '2026-ya qədər bu dividend tam azaddır.'
+    }
+  },
+  'royalti': {
+    icon: '🎭',
+    title: 'Teatr/muzey/film royalti',
+    madde: 'Maddə 102.1.42',
+    izah: 'AR-da teatr, muzey, simfonik orkestr, film istehsalı/yayımı/dublyajı fəaliyyətinə aid qeyri-maddi aktivlər üzərində müəllif hüquqlarından istifadəyə görə royalti gəlirləri 2025-ci ildən 5 il müddətinə (2030-a qədər) TAM azaddır.',
+    misal: {
+      veziyyet: 'Dramaturq Eldar teatr pyesindən royalti olaraq ildə 8,000₼ alır.',
+      neticə: '2025-2030 arası bu royalti tam vergidən azaddır.'
+    }
+  },
+  'sehid-aile': {
+    icon: '🎖️',
+    title: 'Şəhid ailə üzvləri güzəşti',
+    madde: 'Maddə 102.1-1',
+    izah: 'Şəhid statusu almış şəxslərin VALİDEYNLƏRİNİN, DUL ARVADLARININ (ƏRLƏRİNİN) və ÖVLADLARININ hər hansı muzdlu işdən vergi tutulmalı olan AYLIK gəliri 800₼ məbləğində AZALDILIR.',
+    misal: {
+      veziyyet: 'Şəhid anası Gülnarə xanım aylıq 1,500₼ əmək haqqı alır.',
+      hesab: [
+        ['Əmək haqqı:', '1,500₼'],
+        ['Güzəşt (şəhid ailəsi):', '-800₼'],
+        ['Vergiyə cəlb olunan baza:', '700₼']
+      ]
+    }
+  },
+  'qehreman': {
+    icon: '⭐',
+    title: 'Qəhrəmanlar güzəşti',
+    madde: 'Maddə 102.2.1-2',
+    izah: 'Vətən Müharibəsi Qəhrəmanlarının, Milli Qəhrəmanların, Sovet İttifaqı və Sosialist Əməyi Qəhrəmanlarının aylıq gəliri 400₼ azaldılır.',
+    misal: {
+      veziyyet: 'Milli Qəhrəman Vüqar bəy aylıq 2,000₼ maaş alır.',
+      hesab: [
+        ['Əmək haqqı:', '2,000₼'],
+        ['Güzəşt (Qəhrəman):', '-400₼'],
+        ['Vergiyə cəlb olunan baza:', '1,600₼']
+      ]
+    }
+  },
+  'muharibe-elil': {
+    icon: '🎗️',
+    title: 'Müharibə əlilləri güzəşti',
+    madde: 'Maddə 102.2.4',
+    izah: 'Müharibə ilə əlaqədar əlilliyi olan şəxslərin aylıq gəliri 400₼ azaldılır.',
+    misal: {
+      veziyyet: 'Müharibə əlili Rəşad aylıq 1,800₼ maaş alır.',
+      hesab: [
+        ['Əmək haqqı:', '1,800₼'],
+        ['Güzəşt (müharibə əlili):', '-400₼'],
+        ['Vergiyə cəlb olunan baza:', '1,400₼']
+      ]
+    }
+  },
+  'doyuscu-aile': {
+    icon: '👨‍👩‍👧',
+    title: 'Döyüşçü dul arvadları/övladları',
+    madde: 'Maddə 102.2.5',
+    izah: 'Həlak olmuş, yaxud sonralar vəfat etmiş döyüşçülərin (ŞƏHİD STATUSU ALANLAR İSTİSNA) dul arvadlarının (ərlərinin) və övladlarının aylıq gəliri 400₼ azaldılır.',
+    misal: {
+      veziyyet: 'Döyüşçü dul arvadı Aynur aylıq 1,200₼ maaş alır.',
+      hesab: [
+        ['Əmək haqqı:', '1,200₼'],
+        ['Güzəşt:', '-400₼'],
+        ['Vergiyə cəlb olunan baza:', '800₼']
+      ]
+    }
+  },
+  'veteran': {
+    icon: '🎖️',
+    title: 'Müharibə veteranları',
+    madde: 'Maddə 102.2.7',
+    izah: 'Qanunvericiliklə müəyyən edilmiş qaydada müharibə veteranı adı almış şəxslərin aylıq gəliri 400₼ azaldılır.',
+    misal: {
+      veziyyet: 'Veteran Ələkbər bəy aylıq 1,600₼ maaş alır.',
+      hesab: [
+        ['Əmək haqqı:', '1,600₼'],
+        ['Güzəşt (veteran):', '-400₼'],
+        ['Vergiyə cəlb olunan baza:', '1,200₼']
+      ]
+    }
+  },
+  'elil': {
+    icon: '♿',
+    title: 'Əlillər (61-100%)',
+    madde: 'Maddə 102.3',
+    izah: 'Orqanizmin funksiyalarının 61-100% pozulmasına görə əlilliyi müəyyən edilmiş şəxslərin (MÜHARİBƏ ƏLİLLƏRİ İSTİSNA), əlilliyi olan uşaqların aylıq gəliri 200₼ azaldılır.',
+    misal: {
+      veziyyet: '70% əlilliyi olan Cavid aylıq 1,200₼ maaş alır.',
+      hesab: [
+        ['Əmək haqqı:', '1,200₼'],
+        ['Güzəşt (əlillik):', '-200₼'],
+        ['Vergiyə cəlb olunan baza:', '1,000₼']
+      ]
+    }
+  },
+  'elil-usaq': {
+    icon: '👨‍👧',
+    title: 'Əlil uşağa baxan valideyn',
+    madde: 'Maddə 102.3',
+    izah: 'Daimi qulluq tələb edən əlilliyi olan uşağa və ya 81-100% əlillik olan şəxsə baxan və onunla birlikdə yaşayan VALİDEYNLƏRDƏN BİRİNİN, arvadın (ərin), himayəçinin və ya qəyyumun aylıq gəliri 200₼ azaldılır.',
+    misal: {
+      veziyyet: 'Əlil uşağına baxan Günay xanım aylıq 1,500₼ maaş alır.',
+      hesab: [
+        ['Əmək haqqı:', '1,500₼'],
+        ['Güzəşt:', '-200₼'],
+        ['Vergiyə cəlb olunan baza:', '1,300₼']
+      ]
+    }
+  },
+  'kockun': {
+    icon: '🏠',
+    title: 'Məcburi köçkünlər',
+    madde: 'Maddə 102.4.5',
+    izah: 'Məcburi köçkünlərin və onlara bərabər tutulan şəxslərin aylıq gəliri 100₼ azaldılır.',
+    detail: '⚠️ İSTİSNA: Mənzil qanunvericiliyinə və ya mülki hüquqi əqdlərə əsasən ayrıca mənzil sahəsi əldə etməsi nəticəsində DAİMİ MƏSKUNLAŞMIŞ şəxslərə şamil EDİLMİR.',
+    misal: {
+      veziyyet: 'Məcburi köçkün Səidə (daimi mənzil almayıb) aylıq 900₼ maaş alır.',
+      hesab: [
+        ['Əmək haqqı:', '900₼'],
+        ['Güzəşt (köçkün):', '-100₼'],
+        ['Vergiyə cəlb olunan baza:', '800₼']
+      ]
+    }
+  },
+  'himaye': {
+    icon: '👨‍👩‍👧‍👦',
+    title: '3+ nəfər himayədə olan',
+    madde: 'Maddə 102.5',
+    izah: 'Qohumluq dərəcəsindən asılı olmayaraq himayəsində AZI 3 NƏFƏR (o cümlədən 23 yaşadək tələbə/şagird) olan ər və ya arvaddan BİRİNİN aylıq gəliri 50₼ azaldılır.',
+    detail: '⚠️ HİMAYƏDƏ OLANLARA AİD DEYİL: Təqaüd, pensiya və ya işsizlik ödənişi alanlar (uşaqlar istisna), tam dövlət təminatında olanlar.',
+    misal: {
+      veziyyet: 'Elşadın himayəsində 4 uşaq var, aylıq 1,800₼ maaş alır.',
+      hesab: [
+        ['Əmək haqqı:', '1,800₼'],
+        ['Güzəşt (3+ himayəli):', '-50₼'],
+        ['Vergiyə cəlb olunan baza:', '1,750₼']
+      ]
+    }
+  }
+};
+
+function openModal(key) {
+  const d = DATA[key];
+  if (!d) return;
+  
+  document.getElementById('modal-icon').textContent = d.icon;
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-madde').textContent = d.madde;
+  
+  let html = '<div class="modal-section"><div class="modal-label">İzah</div><div class="modal-text">' + d.izah + '</div>';
+  if (d.detail) {
+    html += '<div class="modal-detail">' + d.detail + '</div>';
+  }
+  html += '</div>';
+  
+  if (d.misal) {
+    html += '<div class="modal-section"><div class="example-box"><div class="label">💡 Praktiki misal</div>';
+    if (d.misal.veziyyet) {
+      html += '<p><strong>Vəziyyət:</strong> ' + d.misal.veziyyet + '</p>';
+    }
+    if (d.misal.hesab) {
+      html += '<div class="calc-box">';
+      d.misal.hesab.forEach((row, i) => {
+        html += '<div class="calc-row"><span>' + row[0] + '</span><span>' + row[1] + '</span></div>';
+      });
+      html += '</div>';
+    }
+    if (d.misal.neticə) {
+      html += '<p style="margin-top:10px;"><strong>Nəticə:</strong> ' + d.misal.neticə + '</p>';
+    }
+    html += '</div></div>';
+  }
+  
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
   </script>
 </body>
 </html>
