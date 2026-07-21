@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Maddə 114 — Dərs | Amortizasiya Ayırmaları</title>
+  <style>
+:root {
+  --bg: #0c1f18;
+  --bg-2: #143528;
+  --surface: #1a4333;
+  --surface-2: #21543f;
+  --text: #f2f7f4;
+  --muted: #a8c4b6;
+  --accent: #3ecf8e;
+  --accent-dim: #2a9d68;
+  --danger: #ff6b6b;
+  --warn: #f0c14b;
+  --blue: #5b9cf0;
+  --purple: #a78bfa;
+  --radius: 16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: linear-gradient(180deg, var(--bg) 0%, #081510 100%);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--safe-b) + 40px);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(12, 31, 24, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  margin: -20px -16px 24px;
+  border-bottom: 1px solid rgba(62, 207, 142, 0.2);
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 196, 182, 0.3);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.header-title h1 { font-size: 1.1rem; font-weight: 700; }
+.header-title p { font-size: 0.8rem; color: var(--muted); }
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse 100% 70% at 50% 0%, #1e5c44 0%, transparent 60%);
+  margin: -24px -16px 32px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; margin-bottom: 12px; }
+.hero p { color: var(--muted); font-size: 1.05rem; }
+
+.toc {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 40px;
+}
+
+.toc h2 { font-size: 1.1rem; margin-bottom: 16px; }
+.toc-list { list-style: none; display: grid; gap: 8px; }
+.toc-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(62, 207, 142, 0.05);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+.toc-list a:hover { background: rgba(62, 207, 142, 0.12); }
+.toc-num {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  color: #042015;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.section { margin-bottom: 48px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
+}
+.section-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+.section-icon.green { background: linear-gradient(135deg, #3ecf8e 0%, #2a9d68 100%); }
+.section-icon.blue { background: linear-gradient(135deg, #5b9cf0 0%, #3d6eb8 100%); }
+.section-icon.yellow { background: linear-gradient(135deg, #f0c14b 0%, #d4a437 100%); }
+.section-icon.purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); }
+.section-icon.red { background: linear-gradient(135deg, #ff6b6b 0%, #dc2626 100%); }
+.section-header h2 { font-size: 1.4rem; font-weight: 700; }
+
+.table-wrapper {
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  border: 1px solid rgba(62, 207, 142, 0.2);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+thead { background: var(--surface); }
+th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
+}
+td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) { background: rgba(62, 207, 142, 0.03); }
+
+tr.clickable { cursor: pointer; transition: background 0.15s; }
+tr.clickable:hover { background: rgba(62, 207, 142, 0.08); }
+tr.clickable td:first-child { position: relative; padding-left: 28px; }
+tr.clickable td:first-child::before {
+  content: '💡';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badge-full { background: rgba(62, 207, 142, 0.15); color: var(--accent); }
+.badge-limit { background: rgba(91, 156, 240, 0.15); color: var(--blue); }
+.badge-percent { background: rgba(240, 193, 75, 0.15); color: var(--warn); }
+.badge-time { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+.badge-red { background: rgba(255, 107, 107, 0.15); color: var(--danger); }
+
+.amount {
+  display: inline-block;
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.highlight-box {
+  padding: 20px;
+  border-radius: var(--radius);
+  margin: 20px 0;
+}
+.highlight-box.tip { background: rgba(62, 207, 142, 0.1); border-left: 4px solid var(--accent); }
+.highlight-box.warning { background: rgba(240, 193, 75, 0.1); border-left: 4px solid var(--warn); }
+.highlight-box.important { background: rgba(255, 107, 107, 0.1); border-left: 4px solid var(--danger); }
+.highlight-box h4 { font-size: 0.95rem; margin-bottom: 8px; }
+.highlight-box p { color: var(--muted); font-size: 0.9rem; }
+
+.info-card {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.15);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.info-card h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+.info-card p { color: var(--muted); margin-bottom: 12px; }
+
+.formula-box {
+  background: rgba(91, 156, 240, 0.1);
+  border: 1px solid rgba(91, 156, 240, 0.3);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+}
+.formula-box .formula {
+  font-family: monospace;
+  font-size: 1.1rem;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+.formula-box .desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.styled-list { list-style: none; margin: 16px 0; }
+.styled-list li {
+  padding: 10px 14px 10px 40px;
+  position: relative;
+  background: rgba(62, 207, 142, 0.03);
+  margin-bottom: 6px;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+}
+.styled-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 14px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.styled-list.cross li::before { content: '✗'; color: var(--danger); }
+.styled-list.cross li { border-left-color: var(--danger); }
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.comparison-card {
+  background: #152f25;
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid rgba(62, 207, 142, 0.15);
+}
+.comparison-card h4 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.comparison-card ul { list-style: none; font-size: 0.85rem; color: var(--muted); }
+.comparison-card li { padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+.comparison-card li:last-child { border-bottom: none; }
+
+.cta-section {
+  background: linear-gradient(135deg, #1e5c44 0%, #143528 100%);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-top: 48px;
+}
+.cta-section h3 { font-size: 1.4rem; margin-bottom: 12px; }
+.cta-section p { color: var(--muted); margin-bottom: 24px; }
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #042015;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(168, 196, 182, 0.35);
+  margin-left: 12px;
+}
+
+footer { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 0.85rem; }
+footer a { color: var(--accent); text-decoration: none; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.modal-overlay.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.3);
+  border-radius: 20px;
+  max-width: 550px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 20px;
+  border-bottom: 1px solid rgba(62, 207, 142, 0.15);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.modal-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  background: rgba(62, 207, 142, 0.15);
+  flex-shrink: 0;
+}
+
+.modal-title { flex: 1; }
+.modal-title h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.modal-title .madde { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-body { padding: 20px; }
+
+.modal-section { margin-bottom: 20px; }
+.modal-section:last-child { margin-bottom: 0; }
+
+.modal-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.modal-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.modal-detail {
+  background: rgba(255, 107, 107, 0.08);
+  border-left: 3px solid var(--danger);
+  padding: 12px 14px;
+  border-radius: 0 10px 10px 0;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #ffa8a8;
+}
+
+.example-box {
+  background: rgba(91, 156, 240, 0.08);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+}
+.example-box .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.example-box p { font-size: 0.88rem; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.example-box p:last-child { margin-bottom: 0; }
+
+.calc-box {
+  background: rgba(62, 207, 142, 0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+.calc-row:last-child {
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(62, 207, 142, 0.3);
+}
+
+@media (max-width: 600px) {
+  .table-wrapper { font-size: 0.8rem; }
+  th, td { padding: 10px 12px; }
+  .btn { display: block; margin: 8px 0; }
+  .btn-ghost { margin-left: 0; }
+  .comparison-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="back-btn">←</a>
+      <div class="header-title">
+        <h1>Maddə 114 — Dərs</h1>
+        <p>Cədvəldə hər sıraya toxunun — praktiki hesablama görün</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <span class="hero-badge">VERGİ MƏCƏLLƏSİ</span>
+      <h1>Maddə 114</h1>
+      <p>Amortizasiya ayırmaları və gəlirdən çıxılan məbləğlər</p>
+    </section>
+
+    <nav class="toc">
+      <h2>📑 Mündəricat</h2>
+      <ul class="toc-list">
+        <li><a href="#metodlar"><span class="toc-num">1</span> Amortizasiya metodları</a></li>
+        <li><a href="#amort-olunmayan"><span class="toc-num">2</span> Amortizasiya olunmayan aktivlər</a></li>
+        <li><a href="#azalan-qaliq"><span class="toc-num">3</span> Azalan qalıq dəyəri metodu</a></li>
+        <li><a href="#duz-xett"><span class="toc-num">4</span> Düz xətt metodu</a></li>
+        <li><a href="#mikro-kicik"><span class="toc-num">5</span> Mikro və kiçik sahibkarlıq</a></li>
+        <li><a href="#teqdim-qaydalar"><span class="toc-num">6</span> Satış və silinmə qaydaları</a></li>
+        <li><a href="#xususi-hallar"><span class="toc-num">7</span> Xüsusi hallar</a></li>
+      </ul>
+    </nav>
+
+    <!-- Section 1: Metodlar -->
+    <section id="metodlar" class="section">
+      <div class="section-header">
+        <div class="section-icon green">📊</div>
+        <h2>Amortizasiya Metodları</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>🎯 Əsas prinsip</h3>
+        <p>Amortizasiya — əsas vəsaitlərin dəyərinin onların istifadə müddəti ərzində xərclərə silinməsidir. Bu, vergi bazasını azaldır və vergini optimallaşdırır.</p>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="comparison-card">
+          <h4>📉 Azalan Qalıq Metodu</h4>
+          <ul>
+            <li><strong>Əsas qayda:</strong> Əksər vergi ödəyiciləri</li>
+            <li><strong>Hesablama:</strong> Qalıq dəyər × Norma %</li>
+            <li><strong>Xüsusiyyət:</strong> Hər il azalan məbləğ</li>
+            <li><strong>Üstünlük:</strong> İlk illərdə daha çox çıxılır</li>
+          </ul>
+        </div>
+        <div class="comparison-card">
+          <h4>📏 Düz Xətt Metodu</h4>
+          <ul>
+            <li><strong>Tətbiq:</strong> Üfüqi monitorinq + QMA</li>
+            <li><strong>Hesablama:</strong> İlkin dəyər / İstifadə ili</li>
+            <li><strong>Xüsusiyyət:</strong> Hər il eyni məbləğ</li>
+            <li><strong>Üstünlük:</strong> Sadə və proqnozlaşdırılan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>💡 Vacib məqam</h4>
+        <p><strong>Qeyri-maddi aktivlər</strong> (patent, lisenziya, ticarət nişanı) həmişə <strong>düz xətt metodu</strong> ilə amortizasiya olunur — azalan qalıq metodundan istisnadır!</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Amortizasiya olunmayanlar -->
+    <section id="amort-olunmayan" class="section">
+      <div class="section-header">
+        <div class="section-icon red">🚫</div>
+        <h2>Amortizasiya Olunmayan Aktivlər</h2>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Aktiv növü</th><th>Maddə</th><th>Səbəb</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('torpaq')">
+              <td><strong>Torpaq</strong></td>
+              <td>114.2</td>
+              <td><span class="badge badge-red">Köhnəlmir</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('incesenet')">
+              <td><strong>İncəsənət əsərləri</strong></td>
+              <td>114.2</td>
+              <td><span class="badge badge-red">Köhnəlmir</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('abide')">
+              <td><strong>Tarixi və memarlıq abidələri</strong></td>
+              <td>114.2</td>
+              <td><span class="badge badge-red">Köhnəlmir</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('tedris')">
+              <td><strong>Tədris avadanlıqları, eksponatlar</strong></td>
+              <td>114.2.1</td>
+              <td><span class="badge badge-red">Xüsusi</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('mehsuldar')">
+              <td><strong>Məhsuldar heyvanlar</strong></td>
+              <td>114.2.2</td>
+              <td><span class="badge badge-red">Xüsusi</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('heyvanxana')">
+              <td><strong>Heyvanxana eksponatları</strong></td>
+              <td>114.2.3</td>
+              <td><span class="badge badge-red">Xüsusi</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('coxillik')">
+              <td><strong>İstismar vaxtı çatmayan çoxillik əkmələr</strong></td>
+              <td>114.2.4</td>
+              <td><span class="badge badge-red">Hazır deyil</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('kitabxana')">
+              <td><strong>Kitabxana, kinofondlar, muzey</strong></td>
+              <td>114.2.5</td>
+              <td><span class="badge badge-red">Xüsusi</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('tam-amort')">
+              <td><strong>Tam amortizasiya olunmuş aktivlər</strong></td>
+              <td>114.2.6</td>
+              <td><span class="badge badge-red">Sıfır qalıq</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('konservasiya')">
+              <td><strong>Konservasiya edilmiş vəsaitlər</strong></td>
+              <td>114.2.7</td>
+              <td><span class="badge badge-red">İstifadə yox</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('yol')">
+              <td><strong>Ümumi istifadədə olan yollar</strong></td>
+              <td>114.2.8</td>
+              <td><span class="badge badge-red">Ümumi</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('anbar')">
+              <td><strong>Anbarda olan (istismara verilməyən)</strong></td>
+              <td>114.2.10</td>
+              <td><span class="badge badge-red">İstismar yox</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box warning">
+        <h4>⚠️ İş heyvanları vs Məhsuldar heyvanlar</h4>
+        <p><strong>İş heyvanları</strong> (at, eşşək, öküz — yük daşıyan) → <strong>Amortizasiya olunur</strong> (20%)<br>
+        <strong>Məhsuldar heyvanlar</strong> (inək, qoyun, keçi — süd/yun verən) → <strong>Amortizasiya OLUNMUR</strong></p>
+      </div>
+    </section>
+
+    <!-- Section 3: Azalan qalıq metodu -->
+    <section id="azalan-qaliq" class="section">
+      <div class="section-header">
+        <div class="section-icon blue">📉</div>
+        <h2>Azalan Qalıq Dəyəri Metodu</h2>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula">Amortizasiya = Qalıq Dəyəri × Norma %</div>
+        <div class="desc">Hər il vergi ilinin sonuna qalıq dəyərə norma tətbiq olunur</div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Aktiv kateqoriyası</th><th>Maddə</th><th>Maks. norma</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('bina')">
+              <td><strong>Binalar, tikililər, qurğular</strong></td>
+              <td>114.3.1</td>
+              <td><span class="amount">7%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('masin')">
+              <td><strong>Maşın və avadanlıqlar</strong></td>
+              <td>114.3.2</td>
+              <td><span class="amount">20%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('komputer')">
+              <td><strong>Hesablama texnikası (kompüter)</strong></td>
+              <td>114.3.2-1</td>
+              <td><span class="amount">25%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('neqliyyat')">
+              <td><strong>Nəqliyyat vasitələri</strong></td>
+              <td>114.3.3</td>
+              <td><span class="amount">25%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('is-heyvan')">
+              <td><strong>İş heyvanları</strong></td>
+              <td>114.3.4</td>
+              <td><span class="amount">20%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('geoloji')">
+              <td><strong>Geoloji-kəşfiyyat xərcləri</strong></td>
+              <td>114.3.5</td>
+              <td><span class="amount">25%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('qma-muddet')">
+              <td><strong>QMA (müddəti məlum olmayan)</strong></td>
+              <td>114.3.6</td>
+              <td><span class="amount">10%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('diger')">
+              <td><strong>Digər əsas vəsaitlər</strong></td>
+              <td>114.3.7</td>
+              <td><span class="amount">20%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>📝 Əzbərləmə üçün</h4>
+        <p><strong>7%</strong> — Binalar | <strong>20%</strong> — Maşın, iş heyvanı, digər | <strong>25%</strong> — Kompüter, nəqliyyat, geoloji | <strong>10%</strong> — QMA (müddətsiz)</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🏢 Tikililər ayrılıqda hesablanır</h3>
+        <p>Binalar, tikililər və qurğular üzrə amortizasiya <strong>hər tikili üzrə ayrılıqda</strong> aparılır, qrup halında deyil. Digər aktivlər isə kateqoriya üzrə birlikdə hesablana bilər.</p>
+      </div>
+    </section>
+
+    <!-- Section 4: Düz xətt metodu -->
+    <section id="duz-xett" class="section">
+      <div class="section-header">
+        <div class="section-icon purple">📏</div>
+        <h2>Düz Xətt Metodu</h2>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula">İllik Amortizasiya = İlkin Dəyər / İstifadə Müddəti (il)</div>
+        <div class="desc">Hər il eyni məbləğ gəlirdən çıxılır</div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Aktiv kateqoriyası</th><th>Maddə</th><th>İstifadə müddəti</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('duz-bina')">
+              <td><strong>Binalar, tikililər, qurğular</strong></td>
+              <td>114.3-1.1</td>
+              <td><span class="amount">44 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-masin')">
+              <td><strong>Maşın və avadanlıqlar</strong></td>
+              <td>114.3-1.2</td>
+              <td><span class="amount">14 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-komp')">
+              <td><strong>Hesablama texnikası</strong></td>
+              <td>114.3-1.3</td>
+              <td><span class="amount">11 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-hava')">
+              <td><strong>Hava, dəmiryol, su nəqliyyatı</strong></td>
+              <td>114.3-1.4</td>
+              <td><span class="amount">29 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-idman')">
+              <td><strong>İdman nəqliyyat vasitələri</strong></td>
+              <td>114.3-1.5</td>
+              <td><span class="amount">9 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-xidmet')">
+              <td><strong>Xidməti nəqliyyat vasitələri</strong></td>
+              <td>114.3-1.6</td>
+              <td><span class="amount">19 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-avto')">
+              <td><strong>Avtonəqliyyat vasitələri</strong></td>
+              <td>114.3-1.7</td>
+              <td><span class="amount">14 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-is')">
+              <td><strong>İş heyvanları</strong></td>
+              <td>114.3-1.8</td>
+              <td><span class="amount">14 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-geo')">
+              <td><strong>Geoloji-kəşfiyyat xərcləri</strong></td>
+              <td>114.3-1.9</td>
+              <td><span class="amount">11 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-qma')">
+              <td><strong>QMA (müddəti məlum olmayan)</strong></td>
+              <td>114.3-1.10</td>
+              <td><span class="amount">10 il</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('duz-diger')">
+              <td><strong>Digər əsas vəsaitlər</strong></td>
+              <td>114.3-1.11</td>
+              <td><span class="amount">14 il</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box warning">
+        <h4>⚠️ QMA müddəti məlum olanda</h4>
+        <p>Əgər qeyri-maddi aktivin istifadə müddəti məlumdursa (məsələn, 5 illik lisenziya), o zaman həmin müddətə mütənasib amortizasiya olunur: 100% / 5 il = hər il 20%.</p>
+      </div>
+    </section>
+
+    <!-- Section 5: Mikro və kiçik -->
+    <section id="mikro-kicik" class="section">
+      <div class="section-header">
+        <div class="section-icon yellow">🚀</div>
+        <h2>Mikro və Kiçik Sahibkarlıq Güzəştləri</h2>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="comparison-card">
+          <h4>🔵 Mikro sahibkarlıq</h4>
+          <ul>
+            <li><strong>Əmsal:</strong> <span class="amount">×2</span></li>
+            <li>Bina 7% × 2 = <strong>14%</strong></li>
+            <li>Maşın 20% × 2 = <strong>40%</strong></li>
+            <li>Nəqliyyat 25% × 2 = <strong>50%</strong></li>
+          </ul>
+        </div>
+        <div class="comparison-card">
+          <h4>🟢 Kiçik sahibkarlıq</h4>
+          <ul>
+            <li><strong>Əmsal:</strong> <span class="amount">×1.5</span></li>
+            <li>Bina 7% × 1.5 = <strong>10.5%</strong></li>
+            <li>Maşın 20% × 1.5 = <strong>30%</strong></li>
+            <li>Nəqliyyat 25% × 1.5 = <strong>37.5%</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>💡 Praktiki fayda</h4>
+        <p>Bu əmsallar sayəsində mikro və kiçik sahibkarlar aktivlərini daha tez amortizasiya edərək vergini azaldır, investisiyalarını tez geri qaytarır.</p>
+      </div>
+    </section>
+
+    <!-- Section 6: Satış və silinmə -->
+    <section id="teqdim-qaydalar" class="section">
+      <div class="section-header">
+        <div class="section-icon green">💰</div>
+        <h2>Satış və Silinmə Qaydaları</h2>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Hal</th><th>Nəticə</th><th>Maddə</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('satis-qazanc')">
+              <td><strong>Satış qiyməti > Qalıq dəyəri</strong></td>
+              <td><span class="badge badge-percent">Fərq → GƏLİRƏ</span></td>
+              <td>114.7</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('satis-zeror')">
+              <td><strong>Satış qiyməti < Qalıq dəyəri</strong></td>
+              <td><span class="badge badge-full">Fərq → ÇIXILIR</span></td>
+              <td>114.9</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('qaliq-500')">
+              <td><strong>Qalıq dəyəri < 500₼</strong></td>
+              <td><span class="badge badge-full">Tam çıxılır</span></td>
+              <td>114.8</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('qaliq-5faiz')">
+              <td><strong>Qalıq dəyəri < İlkin dəyərin 5%</strong></td>
+              <td><span class="badge badge-full">Tam çıxılır</span></td>
+              <td>114.8</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula">Qalıq < 500₼ VƏ YA Qalıq < İlkin × 5%</div>
+        <div class="desc">Bu şərtlərdən biri ödənilirsə, qalıq dəyər tam gəlirdən çıxılır</div>
+      </div>
+    </section>
+
+    <!-- Section 7: Xüsusi hallar -->
+    <section id="xususi-hallar" class="section">
+      <div class="section-header">
+        <div class="section-icon purple">⚙️</div>
+        <h2>Xüsusi Hallar</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>🏛️ Dövlət büdcəsi investisiyaları (114.10)</h3>
+        <p>Dövlət büdcəsinin investisiya xərclərindən dövlət müəssisələrinə ayrılmış vəsaitlər hesabına alınan aktivlər üzrə hesablanmış amortizasiyanın yalnız <span class="amount">40%</span>-i gəlirdən çıxılır.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>📈 Yenidən qiymətləndirmə (114.6)</h3>
+        <p>Əsas vəsaitlərin yenidən qiymətləndirilməsindən yaranan artım (müsbət fərq) amortizasiya hesablanması məqsədləri üçün <strong>ilkin dəyərə əlavə olunmur</strong>.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🔄 Aşağı norma tətbiqi (114.4)</h3>
+        <p>Əgər vergi ödəyicisi müəyyən edilmiş normadan aşağı norma tətbiq edibsə, yaranan fərqi <strong>növbəti illərdə əlavə edə bilər</strong>.</p>
+      </div>
+
+      <div class="highlight-box important">
+        <h4>🔴 Üfüqi monitorinq (114.11)</h4>
+        <p>Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri düz xətt və ya azalan qalıq metodundan birini <strong>seçə bilər</strong>. Seçilmiş metod <strong>3 il dəyişdirilmir</strong>. Aprel ayının 15-dək vergi orqanına məlumat verilməlidir.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h3>📝 İmtahana hazırsan?</h3>
+      <p>Öyrəndiklərini test et — Maddə 114 üzrə 50 sual</p>
+      <a href="imtahan-114.html" class="btn btn-primary">İmtahana keç</a>
+      <a href="index.html" class="btn btn-ghost">Əsas səhifə</a>
+    </section>
+  </div>
+
+  <footer>
+    <p>Vergi Məcəlləsi — Maddə 114 Dərs Vəsaiti</p>
+    <p><a href="index.html">Əsas səhifəyə qayıt</a></p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-icon" id="modal-icon">📊</div>
+        <div class="modal-title">
+          <h3 id="modal-title">Başlıq</h3>
+          <p class="madde" id="modal-madde">Maddə 114.X</p>
+        </div>
+        <button class="modal-close" onclick="closeModal(event)">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+const DATA = {
+  // Amortizasiya olunmayanlar
+  'torpaq': {
+    icon: '🌍',
+    title: 'Torpaq',
+    madde: 'Maddə 114.2',
+    izah: 'Torpaq amortizasiya olunmayan aktivlər sırasındadır. Torpaq köhnəlməyə, aşınmaya məruz qalmır, əksinə, zamanla dəyəri arta bilər.',
+    misal: {
+      veziyyet: 'Şirkət 500,000₼ dəyərində torpaq sahəsi alıb. Bu torpaq üzrə amortizasiya hesablana bilərmi?',
+      neticə: 'Xeyr. Torpaq vergi məqsədləri üçün amortizasiya olunmur. 500,000₼ balansda qalır, xərcə silinmir.'
+    },
+    detail: 'Torpağın yaxşılaşdırılmasına çəkilən xərclər (hasarlar, drenaj və s.) isə kapitallaşdırılır və 7% ilə amortizasiya olunur.'
+  },
+  'incesenet': {
+    icon: '🎨',
+    title: 'İncəsənət əsərləri',
+    madde: 'Maddə 114.2',
+    izah: 'Rəsm əsərləri, heykəllər, qədim artefaktlar və digər incəsənət əsərləri amortizasiya olunmur. Bu aktivlər köhnəlmir, əksinə zamanla dəyəri artır.',
+    misal: {
+      veziyyet: 'Şirkət ofisini bəzəmək üçün 25,000₼-lıq rəsm əsəri alıb.',
+      neticə: 'Bu əsər amortizasiya olunmur. 25,000₼ balansda qalır və xərcə silinmir.'
+    }
+  },
+  'abide': {
+    icon: '🏛️',
+    title: 'Tarixi və memarlıq abidələri',
+    madde: 'Maddə 114.2',
+    izah: 'Nadir tarixi və memarlıq abidələri olan binalar və qurğular amortizasiya olunmur. Bu xüsusi dəyərli obyektlərdir.',
+    misal: {
+      veziyyet: 'Şirkət tarixi bina alıb ki, ofis kimi istifadə etsin. Bina mədəni irs siyahısındadır.',
+      neticə: 'Bu bina amortizasiya olunmur. Lakin əgər tarixi bina deyilsə, adi qaydada 7% amortizasiya olunardı.'
+    }
+  },
+  'tedris': {
+    icon: '🔬',
+    title: 'Tədris avadanlıqları və eksponatlar',
+    madde: 'Maddə 114.2.1',
+    izah: 'Elmi-tədqiqat, tədris və təcrübə məqsədi üçün kabinetlərdə və laboratoriyalarda istifadə edilən avadanlıqlar, eksponatlar, nümunələr, modellər, maketlər amortizasiya olunmur.',
+    misal: {
+      veziyyet: 'Universitetin kimya laboratoriyasında 30,000₼ dəyərində avadanlıq var.',
+      neticə: 'Bu avadanlıqlar tədris məqsədi üçün olduğundan amortizasiya olunmur.'
+    },
+    detail: 'Bu qayda təhsil müəssisələrinin daha uzun müddət avadanlıqları balansda saxlamasına imkan yaradır.'
+  },
+  'mehsuldar': {
+    icon: '🐄',
+    title: 'Məhsuldar heyvanlar',
+    madde: 'Maddə 114.2.2',
+    izah: 'Damazlıq inəklər, camışlar, madyanlar, dəvələr, marallar, donuzlar, qoyunlar, keçilər, döllük buğalar və digər məhsuldar heyvanlar amortizasiya olunmur.',
+    misal: {
+      veziyyet: 'Fermer 20 baş damazlıq inək alıb, cəmi dəyəri 60,000₼.',
+      neticə: 'Bu inəklər məhsuldar heyvanlardır, amortizasiya olunmur.'
+    },
+    detail: 'DİQQƏT: İş heyvanları (at, öküz, eşşək - yük daşıyan) FƏRQLIDIR - onlar 20% ilə amortizasiya olunur!'
+  },
+  'heyvanxana': {
+    icon: '🦁',
+    title: 'Heyvanxana eksponatları',
+    madde: 'Maddə 114.2.3',
+    izah: 'Heyvanxanalarda və digər analoji müəssisələrdə olan heyvanat aləminin eksponatları amortizasiya olunmur.',
+    misal: {
+      veziyyet: 'Heyvanxana 150,000₼ dəyərində nadir heyvanlar alıb.',
+      neticə: 'Bu heyvanlar eksponat statusunda olduğundan amortizasiya olunmur.'
+    }
+  },
+  'coxillik': {
+    icon: '🌱',
+    title: 'İstismar vaxtı çatmayan çoxillik əkmələr',
+    madde: 'Maddə 114.2.4',
+    izah: 'Hələ məhsul verməyə başlamamış çoxillik əkmələr (meyvə ağacları, üzümlüklər və s.) amortizasiya olunmur.',
+    misal: {
+      veziyyet: 'Fermer 2 il əvvəl alma bağı salıb, ağaclar hələ məhsul vermir.',
+      neticə: 'Ağaclar məhsul verənə qədər amortizasiya olunmur. Məhsul verməyə başlayandan sonra amortizasiya başlaya bilər.'
+    }
+  },
+  'kitabxana': {
+    icon: '📚',
+    title: 'Kitabxana, kinofondlar, muzey',
+    madde: 'Maddə 114.2.5',
+    izah: 'Kitabxana fondları, kinofondlar (video, audio, foto), səhnə rekvizitləri, muzey sərvətləri (eksponatları) amortizasiya olunmur.',
+    misal: {
+      veziyyet: 'Muzey 80,000₼ dəyərində tarixi eksponatlar kolleksiyası almışdır.',
+      neticə: 'Bu kolleksiya amortizasiya olunmur, balansda tam dəyərlə qalır.'
+    }
+  },
+  'tam-amort': {
+    icon: '✅',
+    title: 'Tam amortizasiya olunmuş aktivlər',
+    madde: 'Maddə 114.2.6',
+    izah: 'Tam amortizasiya olunmuş əsas vəsaitlər, onlar istismara yararlı olduğu hallarda belə, artıq amortizasiya olunmur.',
+    misal: {
+      veziyyet: 'Şirkətin avadanlığı 5 il ərzində tam amortizasiya olunub, lakin hələ də işləyir.',
+      neticə: 'Avadanlıq işləsə də, əlavə amortizasiya hesablanmır. Qalıq dəyər sıfırdır.'
+    }
+  },
+  'konservasiya': {
+    icon: '🔒',
+    title: 'Konservasiya edilmiş vəsaitlər',
+    madde: 'Maddə 114.2.7',
+    izah: 'Konservasiya edilmiş (müvəqqəti istismardan çıxarılmış) əsas vəsaitlər amortizasiya olunmur.',
+    misal: {
+      veziyyet: 'Zavod müvəqqəti olaraq bir xətti bağlayıb, avadanlıqlar konservasiya edilib.',
+      neticə: 'Konservasiya müddətində bu avadanlıqlar üzrə amortizasiya hesablanmır.'
+    }
+  },
+  'yol': {
+    icon: '🛣️',
+    title: 'Ümumi istifadədə olan yollar',
+    madde: 'Maddə 114.2.8',
+    izah: 'Ümumi istifadədə olan avtomobil yolları amortizasiya olunmur.',
+    misal: {
+      veziyyet: 'Bələdiyyə 2 milyon manata yol çəkib.',
+      neticə: 'Bu yol ümumi istifadədə olduğundan amortizasiya olunmur.'
+    }
+  },
+  'anbar': {
+    icon: '📦',
+    title: 'Anbarda olan aktivlər',
+    madde: 'Maddə 114.2.10',
+    izah: 'İstismara verilməmiş, anbarda saxlanılan əsas vəsaitlər amortizasiya olunmur. Amortizasiya yalnız aktiv istismara verildikdən sonra başlayır.',
+    misal: {
+      veziyyet: 'Şirkət 100,000₼-lıq avadanlıq alıb, lakin hələ quraşdırılmayıb, anbardadır.',
+      neticə: 'Avadanlıq istismara verilənə qədər amortizasiya hesablanmır. İstismara verildiyi aydan amortizasiya başlayır.'
+    }
+  },
+
+  // Azalan qalıq normalari
+  'bina': {
+    icon: '🏢',
+    title: 'Binalar, tikililər, qurğular',
+    madde: 'Maddə 114.3.1',
+    izah: 'Torpaqların yaxşılaşdırılması üzrə kapitallaşdırılmış xərclər, binalar, tikililər və qurğular maksimum 7% ilə amortizasiya olunur. Hər tikili AYRILIQDA hesablanır.',
+    misal: {
+      veziyyet: 'Şirkətin 2 binası var: A binası (qalıq 200,000₼), B binası (qalıq 150,000₼).',
+      neticə: 'A binası: 200,000 × 7% = 14,000₼\nB binası: 150,000 × 7% = 10,500₼\nCəmi: 24,500₼',
+      hesab: [
+        ['Bina A qalıq dəyəri', '200,000₼'],
+        ['Bina A amort. (7%)', '14,000₼'],
+        ['Bina B qalıq dəyəri', '150,000₼'],
+        ['Bina B amort. (7%)', '10,500₼'],
+        ['CƏMİ AMORTİZASİYA', '24,500₼']
+      ]
+    }
+  },
+  'masin': {
+    icon: '⚙️',
+    title: 'Maşın və avadanlıqlar',
+    madde: 'Maddə 114.3.2',
+    izah: 'Maşınlar və avadanlıqlar maksimum 20% ilə amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin istehsal avadanlıqlarının qalıq dəyəri 80,000₼-dır.',
+      neticə: '80,000 × 20% = 16,000₼ amortizasiya ayırması',
+      hesab: [
+        ['Qalıq dəyəri', '80,000₼'],
+        ['Amortizasiya norması', '20%'],
+        ['İLLİK AMORTİZASİYA', '16,000₼']
+      ]
+    }
+  },
+  'komputer': {
+    icon: '💻',
+    title: 'Hesablama texnikası',
+    madde: 'Maddə 114.3.2-1',
+    izah: 'Yüksək texnologiyalar məhsulu olan hesablama texnikası (kompüterlər, serverlər) maksimum 25% ilə amortizasiya olunur.',
+    misal: {
+      veziyyet: 'IT şirkəti 50,000₼ dəyərində serverlər alıb.',
+      neticə: '1-ci il: 50,000 × 25% = 12,500₼\n2-ci il: 37,500 × 25% = 9,375₼',
+      hesab: [
+        ['İlkin dəyər', '50,000₼'],
+        ['1-ci il amort. (25%)', '12,500₼'],
+        ['1-ci il sonuna qalıq', '37,500₼'],
+        ['2-ci il amort. (25%)', '9,375₼'],
+        ['2-ci il sonuna qalıq', '28,125₼']
+      ]
+    },
+    detail: 'Kompüterlər adi avadanlıqlardan (20%) fərqli olaraq daha yüksək norma ilə amortizasiya olunur!'
+  },
+  'neqliyyat': {
+    icon: '🚗',
+    title: 'Nəqliyyat vasitələri',
+    madde: 'Maddə 114.3.3',
+    izah: 'Nəqliyyat vasitələri maksimum 25% ilə amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkət 120,000₼ dəyərində avtomobil alıb.',
+      neticə: '1-ci il: 120,000 × 25% = 30,000₼\nQalıq: 90,000₼',
+      hesab: [
+        ['İlkin dəyər', '120,000₼'],
+        ['Amortizasiya (25%)', '30,000₼'],
+        ['İL SONUNA QALIQ', '90,000₼']
+      ]
+    }
+  },
+  'is-heyvan': {
+    icon: '🐴',
+    title: 'İş heyvanları',
+    madde: 'Maddə 114.3.4',
+    izah: 'İş heyvanları (at, öküz, eşşək, qatır - yük daşıyan) maksimum 20% ilə amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Fermer 5 baş iş atı alıb, cəmi 15,000₼.',
+      neticə: '15,000 × 20% = 3,000₼ illik amortizasiya',
+      hesab: [
+        ['İş atlarının dəyəri', '15,000₼'],
+        ['Amortizasiya (20%)', '3,000₼'],
+        ['İL SONUNA QALIQ', '12,000₼']
+      ]
+    },
+    detail: 'DİQQƏT: İş heyvanları (yük daşıyan) amortizasiya OLUNUR, məhsuldar heyvanlar (süd/yun verən) OLUNMUR!'
+  },
+  'geoloji': {
+    icon: '⛏️',
+    title: 'Geoloji-kəşfiyyat xərcləri',
+    madde: 'Maddə 114.3.5',
+    izah: 'Geoloji-kəşfiyyat işlərinə və təbii ehtiyatların hasilatına hazırlıq işlərinə çəkilən xərclər maksimum 25% ilə amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Neft şirkəti kəşfiyyat işlərinə 400,000₼ xərcləyib.',
+      neticə: '400,000 × 25% = 100,000₼ illik amortizasiya',
+      hesab: [
+        ['Kəşfiyyat xərcləri', '400,000₼'],
+        ['Amortizasiya (25%)', '100,000₼'],
+        ['İL SONUNA QALIQ', '300,000₼']
+      ]
+    }
+  },
+  'qma-muddet': {
+    icon: '📜',
+    title: 'QMA (müddəti məlum olmayan)',
+    madde: 'Maddə 114.3.6',
+    izah: 'İstifadə müddəti məlum olmayan qeyri-maddi aktivlər (ticarət nişanı, qudvil) maksimum 10% ilə amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkət 200,000₼ dəyərində ticarət nişanı alıb. İstifadə müddəti qeyri-məhduddur.',
+      neticə: '200,000 × 10% = 20,000₼ illik amortizasiya',
+      hesab: [
+        ['Ticarət nişanı dəyəri', '200,000₼'],
+        ['Amortizasiya (10%)', '20,000₼'],
+        ['İL SONUNA QALIQ', '180,000₼']
+      ]
+    },
+    detail: 'Əgər QMA-nın müddəti məlumdursa (məs. 5 illik lisenziya), onda hər il 20% (100%/5) amortizasiya olunur!'
+  },
+  'diger': {
+    icon: '📦',
+    title: 'Digər əsas vəsaitlər',
+    madde: 'Maddə 114.3.7',
+    izah: 'Yuxarıdakı kateqoriyalara aid olmayan digər əsas vəsaitlər maksimum 20% ilə amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin ofis mebeli (40,000₼) var ki, heç bir xüsusi kateqoriyaya aid deyil.',
+      neticə: '40,000 × 20% = 8,000₼ illik amortizasiya'
+    }
+  },
+
+  // Düz xətt metodu
+  'duz-bina': {
+    icon: '🏢',
+    title: 'Binalar (düz xətt)',
+    madde: 'Maddə 114.3-1.1',
+    izah: 'Düz xətt metodu ilə binalar, tikililər və qurğular 44 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin 880,000₼ dəyərində binası var.',
+      neticə: '880,000 / 44 il = 20,000₼ hər il',
+      hesab: [
+        ['İlkin dəyər', '880,000₼'],
+        ['İstifadə müddəti', '44 il'],
+        ['İLLİK AMORTİZASİYA', '20,000₼']
+      ]
+    }
+  },
+  'duz-masin': {
+    icon: '⚙️',
+    title: 'Maşınlar (düz xətt)',
+    madde: 'Maddə 114.3-1.2',
+    izah: 'Düz xətt metodu ilə maşın və avadanlıqlar 14 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin 140,000₼ dəyərində avadanlığı var.',
+      neticə: '140,000 / 14 il = 10,000₼ hər il'
+    }
+  },
+  'duz-komp': {
+    icon: '💻',
+    title: 'Kompüter (düz xətt)',
+    madde: 'Maddə 114.3-1.3',
+    izah: 'Düz xətt metodu ilə hesablama texnikası 11 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin 55,000₼ dəyərində server avadanlığı var.',
+      neticə: '55,000 / 11 il = 5,000₼ hər il'
+    }
+  },
+  'duz-hava': {
+    icon: '✈️',
+    title: 'Hava, dəmiryol, su nəqliyyatı',
+    madde: 'Maddə 114.3-1.4',
+    izah: 'Düz xətt metodu ilə hava, dəmiryol və su nəqliyyatı vasitələri 29 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin 2,900,000₼ dəyərində təyyarəsi var.',
+      neticə: '2,900,000 / 29 il = 100,000₼ hər il'
+    }
+  },
+  'duz-idman': {
+    icon: '🏎️',
+    title: 'İdman nəqliyyat vasitələri',
+    madde: 'Maddə 114.3-1.5',
+    izah: 'İstehsalat, idman maşınları, motosikletləri, velosipedləri düz xətt metodu ilə 9 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'İdman klubu 90,000₼ dəyərində idman motosikletləri alıb.',
+      neticə: '90,000 / 9 il = 10,000₼ hər il'
+    }
+  },
+  'duz-xidmet': {
+    icon: '🚐',
+    title: 'Xidməti nəqliyyat vasitələri',
+    madde: 'Maddə 114.3-1.6',
+    izah: 'Düz xətt metodu ilə xidməti nəqliyyat vasitələri 19 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin 190,000₼ dəyərində xidməti avtobusları var.',
+      neticə: '190,000 / 19 il = 10,000₼ hər il'
+    }
+  },
+  'duz-avto': {
+    icon: '🚗',
+    title: 'Avtonəqliyyat vasitələri',
+    madde: 'Maddə 114.3-1.7',
+    izah: 'Düz xətt metodu ilə avtonəqliyyat vasitələri 14 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin 140,000₼ dəyərində avtomobilləri var.',
+      neticə: '140,000 / 14 il = 10,000₼ hər il'
+    }
+  },
+  'duz-is': {
+    icon: '🐴',
+    title: 'İş heyvanları (düz xətt)',
+    madde: 'Maddə 114.3-1.8',
+    izah: 'Düz xətt metodu ilə iş heyvanları 14 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Fermerin 28,000₼ dəyərində iş atları var.',
+      neticə: '28,000 / 14 il = 2,000₼ hər il'
+    }
+  },
+  'duz-geo': {
+    icon: '⛏️',
+    title: 'Geoloji-kəşfiyyat (düz xətt)',
+    madde: 'Maddə 114.3-1.9',
+    izah: 'Düz xətt metodu ilə geoloji-kəşfiyyat xərcləri 11 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Neft şirkəti kəşfiyyata 220,000₼ xərcləyib.',
+      neticə: '220,000 / 11 il = 20,000₼ hər il'
+    }
+  },
+  'duz-qma': {
+    icon: '📜',
+    title: 'QMA (düz xətt)',
+    madde: 'Maddə 114.3-1.10',
+    izah: 'İstifadə müddəti məlum olmayan qeyri-maddi aktivlər düz xətt metodu ilə 10 il ərzində amortizasiya olunur. Müddəti məlum olanlar isə həmin müddətə görə.',
+    misal: {
+      veziyyet: 'Şirkət 100,000₼ dəyərində ticarət nişanı alıb (müddəti qeyri-məhdud).',
+      neticə: '100,000 / 10 il = 10,000₼ hər il'
+    },
+    detail: '5 illik lisenziya olsa: 100,000 / 5 il = 20,000₼ hər il'
+  },
+  'duz-diger': {
+    icon: '📦',
+    title: 'Digər vəsaitlər (düz xətt)',
+    madde: 'Maddə 114.3-1.11',
+    izah: 'Digər əsas vəsaitlər düz xətt metodu ilə 14 il ərzində amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkətin 70,000₼ dəyərində ofis mebeli var.',
+      neticə: '70,000 / 14 il = 5,000₼ hər il'
+    }
+  },
+
+  // Satış və silinmə
+  'satis-qazanc': {
+    icon: '📈',
+    title: 'Satışdan qazanc',
+    madde: 'Maddə 114.7',
+    izah: 'Əsas vəsaitin satış qiyməti qalıq dəyərindən artıq olduqda, fərq GƏLİRƏ daxil edilir və vergiyə cəlb olunur.',
+    misal: {
+      veziyyet: 'Şirkət qalıq dəyəri 30,000₼ olan avadanlığı 45,000₼-a satıb.',
+      neticə: 'Fərq: 45,000 - 30,000 = 15,000₼ gəlirə daxil edilir.',
+      hesab: [
+        ['Satış qiyməti', '45,000₼'],
+        ['Qalıq dəyəri', '30,000₼'],
+        ['GƏLİRƏ DAXİL', '15,000₼']
+      ]
+    }
+  },
+  'satis-zeror': {
+    icon: '📉',
+    title: 'Satışdan zərər',
+    madde: 'Maddə 114.9',
+    izah: 'Əsas vəsaitin satış qiyməti qalıq dəyərindən az olduqda, fərq gəlirdən ÇIXILIR.',
+    misal: {
+      veziyyet: 'Şirkət qalıq dəyəri 50,000₼ olan avadanlığı köhnəldiyi üçün 35,000₼-a satıb.',
+      neticə: 'Fərq: 50,000 - 35,000 = 15,000₼ gəlirdən çıxılır.',
+      hesab: [
+        ['Qalıq dəyəri', '50,000₼'],
+        ['Satış qiyməti', '35,000₼'],
+        ['GƏLİRDƏN ÇIXILIR', '15,000₼']
+      ]
+    }
+  },
+  'qaliq-500': {
+    icon: '💵',
+    title: 'Qalıq < 500₼',
+    madde: 'Maddə 114.8',
+    izah: 'Azalan qalıq metodu ilə ilin sonuna əsas vəsaitin qalıq dəyəri 500 manatdan az olduqda, qalıq dəyərinin məbləği tam olaraq gəlirdən çıxılır.',
+    misal: {
+      veziyyet: 'İlin sonuna avadanlığın qalıq dəyəri 380₼-dır.',
+      neticə: '380₼ < 500₼ olduğundan, 380₼ tam olaraq gəlirdən çıxılır, aktiv silinir.',
+      hesab: [
+        ['Qalıq dəyəri', '380₼'],
+        ['Hədd', '500₼'],
+        ['GƏLİRDƏN ÇIXILIR', '380₼']
+      ]
+    }
+  },
+  'qaliq-5faiz': {
+    icon: '📊',
+    title: 'Qalıq < İlkin dəyərin 5%',
+    madde: 'Maddə 114.8',
+    izah: 'Qalıq dəyər 500₼-dan çox olsa belə, əgər ilkin dəyərin 5%-dən azdırsa, tam olaraq gəlirdən çıxılır.',
+    misal: {
+      veziyyet: 'Avadanlığın ilkin dəyəri 20,000₼, qalıq dəyəri 850₼.',
+      neticə: '20,000 × 5% = 1,000₼. Qalıq 850₼ < 1,000₼ olduğundan, 850₼ tam çıxılır.',
+      hesab: [
+        ['İlkin dəyər', '20,000₼'],
+        ['5% hədd', '1,000₼'],
+        ['Qalıq dəyəri', '850₼'],
+        ['GƏLİRDƏN ÇIXILIR', '850₼']
+      ]
+    },
+    detail: 'Şərt: Qalıq < 500₼ VƏ YA Qalıq < İlkin × 5%. Bu şərtlərdən BİRİ ödənirsə, tam çıxılır.'
+  }
+};
+
+function openModal(key) {
+  const data = DATA[key];
+  if (!data) return;
+
+  document.getElementById('modal-icon').textContent = data.icon;
+  document.getElementById('modal-title').textContent = data.title;
+  document.getElementById('modal-madde').textContent = data.madde;
+
+  let bodyHTML = `
+    <div class="modal-section">
+      <p class="modal-label">İzah</p>
+      <p class="modal-text">${data.izah}</p>
+      ${data.detail ? `<div class="modal-detail">⚠️ ${data.detail}</div>` : ''}
+    </div>
+  `;
+
+  if (data.misal) {
+    bodyHTML += `
+      <div class="modal-section">
+        <div class="example-box">
+          <p class="label">📝 PRATİKİ MİSAL</p>
+          <p><strong>Vəziyyət:</strong> ${data.misal.veziyyet}</p>
+          <p><strong>Nəticə:</strong> ${data.misal.neticə}</p>
+          ${data.misal.hesab ? `
+            <div class="calc-box">
+              ${data.misal.hesab.map(row => `
+                <div class="calc-row">
+                  <span>${row[0]}</span>
+                  <span>${row[1]}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('modal-body').innerHTML = bodyHTML;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal({target: {classList: {contains: () => true}}});
+});
+  </script>
+</body>
+</html>
