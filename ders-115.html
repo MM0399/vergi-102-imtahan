@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Maddə 115 — Dərs | Təmir Xərcləri</title>
+  <style>
+:root {
+  --bg: #0c1f18;
+  --bg-2: #143528;
+  --surface: #1a4333;
+  --surface-2: #21543f;
+  --text: #f2f7f4;
+  --muted: #a8c4b6;
+  --accent: #3ecf8e;
+  --accent-dim: #2a9d68;
+  --danger: #ff6b6b;
+  --warn: #f0c14b;
+  --blue: #5b9cf0;
+  --purple: #a78bfa;
+  --radius: 16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: linear-gradient(180deg, var(--bg) 0%, #081510 100%);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--safe-b) + 40px);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(12, 31, 24, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  margin: -20px -16px 24px;
+  border-bottom: 1px solid rgba(62, 207, 142, 0.2);
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 196, 182, 0.3);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.header-title h1 { font-size: 1.1rem; font-weight: 700; }
+.header-title p { font-size: 0.8rem; color: var(--muted); }
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse 100% 70% at 50% 0%, #1e5c44 0%, transparent 60%);
+  margin: -24px -16px 32px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; margin-bottom: 12px; }
+.hero p { color: var(--muted); font-size: 1.05rem; }
+
+.toc {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 40px;
+}
+
+.toc h2 { font-size: 1.1rem; margin-bottom: 16px; }
+.toc-list { list-style: none; display: grid; gap: 8px; }
+.toc-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(62, 207, 142, 0.05);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+.toc-list a:hover { background: rgba(62, 207, 142, 0.12); }
+.toc-num {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  color: #042015;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.section { margin-bottom: 48px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
+}
+.section-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+.section-icon.green { background: linear-gradient(135deg, #3ecf8e 0%, #2a9d68 100%); }
+.section-icon.blue { background: linear-gradient(135deg, #5b9cf0 0%, #3d6eb8 100%); }
+.section-icon.yellow { background: linear-gradient(135deg, #f0c14b 0%, #d4a437 100%); }
+.section-icon.purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); }
+.section-icon.red { background: linear-gradient(135deg, #ff6b6b 0%, #dc2626 100%); }
+.section-header h2 { font-size: 1.4rem; font-weight: 700; }
+
+.table-wrapper {
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  border: 1px solid rgba(62, 207, 142, 0.2);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+thead { background: var(--surface); }
+th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
+}
+td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) { background: rgba(62, 207, 142, 0.03); }
+
+tr.clickable { cursor: pointer; transition: background 0.15s; }
+tr.clickable:hover { background: rgba(62, 207, 142, 0.08); }
+tr.clickable td:first-child { position: relative; padding-left: 28px; }
+tr.clickable td:first-child::before {
+  content: '💡';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badge-full { background: rgba(62, 207, 142, 0.15); color: var(--accent); }
+.badge-limit { background: rgba(91, 156, 240, 0.15); color: var(--blue); }
+.badge-percent { background: rgba(240, 193, 75, 0.15); color: var(--warn); }
+.badge-time { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+.badge-red { background: rgba(255, 107, 107, 0.15); color: var(--danger); }
+
+.amount {
+  display: inline-block;
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.highlight-box {
+  padding: 20px;
+  border-radius: var(--radius);
+  margin: 20px 0;
+}
+.highlight-box.tip { background: rgba(62, 207, 142, 0.1); border-left: 4px solid var(--accent); }
+.highlight-box.warning { background: rgba(240, 193, 75, 0.1); border-left: 4px solid var(--warn); }
+.highlight-box.important { background: rgba(255, 107, 107, 0.1); border-left: 4px solid var(--danger); }
+.highlight-box h4 { font-size: 0.95rem; margin-bottom: 8px; }
+.highlight-box p { color: var(--muted); font-size: 0.9rem; }
+
+.info-card {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.15);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.info-card h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+.info-card p { color: var(--muted); margin-bottom: 12px; }
+
+.formula-box {
+  background: rgba(91, 156, 240, 0.1);
+  border: 1px solid rgba(91, 156, 240, 0.3);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+}
+.formula-box .formula {
+  font-family: monospace;
+  font-size: 1.1rem;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+.formula-box .desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.styled-list { list-style: none; margin: 16px 0; }
+.styled-list li {
+  padding: 10px 14px 10px 40px;
+  position: relative;
+  background: rgba(62, 207, 142, 0.03);
+  margin-bottom: 6px;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+}
+.styled-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 14px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.styled-list.cross li::before { content: '✗'; color: var(--danger); }
+.styled-list.cross li { border-left-color: var(--danger); }
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.comparison-card {
+  background: #152f25;
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid rgba(62, 207, 142, 0.15);
+}
+.comparison-card h4 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.comparison-card ul { list-style: none; font-size: 0.85rem; color: var(--muted); }
+.comparison-card li { padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+.comparison-card li:last-child { border-bottom: none; }
+
+.cta-section {
+  background: linear-gradient(135deg, #1e5c44 0%, #143528 100%);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-top: 48px;
+}
+.cta-section h3 { font-size: 1.4rem; margin-bottom: 12px; }
+.cta-section p { color: var(--muted); margin-bottom: 24px; }
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #042015;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(168, 196, 182, 0.35);
+  margin-left: 12px;
+}
+
+footer { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 0.85rem; }
+footer a { color: var(--accent); text-decoration: none; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.modal-overlay.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.3);
+  border-radius: 20px;
+  max-width: 550px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 20px;
+  border-bottom: 1px solid rgba(62, 207, 142, 0.15);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.modal-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  background: rgba(62, 207, 142, 0.15);
+  flex-shrink: 0;
+}
+
+.modal-title { flex: 1; }
+.modal-title h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.modal-title .madde { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-body { padding: 20px; }
+
+.modal-section { margin-bottom: 20px; }
+.modal-section:last-child { margin-bottom: 0; }
+
+.modal-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.modal-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.modal-detail {
+  background: rgba(255, 107, 107, 0.08);
+  border-left: 3px solid var(--danger);
+  padding: 12px 14px;
+  border-radius: 0 10px 10px 0;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #ffa8a8;
+}
+
+.example-box {
+  background: rgba(91, 156, 240, 0.08);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+}
+.example-box .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.example-box p { font-size: 0.88rem; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.example-box p:last-child { margin-bottom: 0; }
+
+.calc-box {
+  background: rgba(62, 207, 142, 0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+.calc-row:last-child {
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(62, 207, 142, 0.3);
+}
+
+@media (max-width: 600px) {
+  .table-wrapper { font-size: 0.8rem; }
+  th, td { padding: 10px 12px; }
+  .btn { display: block; margin: 8px 0; }
+  .btn-ghost { margin-left: 0; }
+  .comparison-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="back-btn">←</a>
+      <div class="header-title">
+        <h1>Maddə 115 — Dərs</h1>
+        <p>Cədvəldə hər sıraya toxunun — praktiki hesablama görün</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <span class="hero-badge">VERGİ MƏCƏLLƏSİ</span>
+      <h1>Maddə 115</h1>
+      <p>Təmirlə bağlı xərclərin gəlirdən çıxılması</p>
+    </section>
+
+    <nav class="toc">
+      <h2>📑 Mündəricat</h2>
+      <ul class="toc-list">
+        <li><a href="#esas-qaydalar"><span class="toc-num">1</span> Əsas qaydalar və həddlər</a></li>
+        <li><a href="#kateqoriyalar"><span class="toc-num">2</span> Aktiv kateqoriyaları üzrə həddlər</a></li>
+        <li><a href="#artiq-xerc"><span class="toc-num">3</span> Artıq xərclərin uçotu</a></li>
+        <li><a href="#icare"><span class="toc-num">4</span> İcarəyə götürülmüş aktivlər</a></li>
+        <li><a href="#amort-olunmayan"><span class="toc-num">5</span> Amortizasiya olunmayan aktivlər</a></li>
+        <li><a href="#ufuqi"><span class="toc-num">6</span> Üfüqi monitorinq qaydaları</a></li>
+        <li><a href="#xususi-hallar"><span class="toc-num">7</span> Xüsusi hallar</a></li>
+      </ul>
+    </nav>
+
+    <!-- Section 1: Əsas qaydalar -->
+    <section id="esas-qaydalar" class="section">
+      <div class="section-header">
+        <div class="section-icon green">🔧</div>
+        <h2>Əsas Qaydalar və Həddlər</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>🎯 Əsas prinsip</h3>
+        <p>Təmir xərcləri gəlirdən çıxılır, lakin <strong>məhdud həddlər</strong> daxilində. Hədd əsas vəsaitlərin <strong>əvvəlki ilin sonuna qalıq dəyərinin</strong> müəyyən faizi kimi müəyyən edilir.</p>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula">Təmir xərci həddi = Əvvəlki ilin sonuna qalıq dəyər × Faiz norması</div>
+        <div class="desc">Faktiki xərc həddən az olduqda — faktiki məbləğ çıxılır. Həddən çox olduqda — yalnız hədd çıxılır.</div>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>💡 Vacib məqam</h4>
+        <p>Təmir xərci həddi <strong>əvvəlki ilin sonuna</strong> qalıq dəyərinə əsasən hesablanır, cari ilin deyil! Bu o deməkdir ki, yeni alınan aktivlər üzrə həmin il təmir xərci çıxılmaya bilər.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Kateqoriyalar -->
+    <section id="kateqoriyalar" class="section">
+      <div class="section-header">
+        <div class="section-icon blue">📊</div>
+        <h2>Aktiv Kateqoriyaları üzrə Həddlər</h2>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Aktiv kateqoriyası</th><th>Maddə</th><th>Təmir həddi</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('bina')">
+              <td><strong>Binalar, tikililər, qurğular</strong></td>
+              <td>114.3.1</td>
+              <td><span class="amount">2%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('masin')">
+              <td><strong>Maşın və avadanlıqlar</strong></td>
+              <td>114.3.2</td>
+              <td><span class="amount">5%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('komputer')">
+              <td><strong>Hesablama texnikası</strong></td>
+              <td>114.3.2-1</td>
+              <td><span class="amount">5%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('neqliyyat')">
+              <td><strong>Nəqliyyat (yük avto istisna)</strong></td>
+              <td>114.3.3</td>
+              <td><span class="amount">5%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('yuk-avto')">
+              <td><strong>Yük avtomobilləri</strong></td>
+              <td>114.3.3</td>
+              <td><span class="amount">8%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('diger')">
+              <td><strong>Digər əsas vəsaitlər</strong></td>
+              <td>114.3.7</td>
+              <td><span class="amount">3%</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('amort-yox')">
+              <td><strong>Amortizasiya olunmayan aktivlər</strong></td>
+              <td>—</td>
+              <td><span class="badge badge-red">0%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>📝 Əzbərləmə üçün</h4>
+        <p><strong>2%</strong> — Binalar | <strong>3%</strong> — Digər | <strong>5%</strong> — Maşın, kompüter, minik avto | <strong>8%</strong> — Yük avtomobilləri | <strong>0%</strong> — Amortizasiya olunmayanlar</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Artıq xərclərin uçotu -->
+    <section id="artiq-xerc" class="section">
+      <div class="section-header">
+        <div class="section-icon yellow">💰</div>
+        <h2>Artıq Xərclərin Uçotu</h2>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="comparison-card">
+          <h4>📈 Faktiki < Hədd</h4>
+          <ul>
+            <li><strong>Nəticə:</strong> Faktiki məbləğ çıxılır</li>
+            <li><strong>Fərq:</strong> Növbəti il(lər)in həddinə əlavə edilir</li>
+            <li><strong>Misal:</strong> Hədd 10,000₼, faktiki 7,000₼ → 7,000₼ çıxılır, 3,000₼ növbəti ilə keçir</li>
+          </ul>
+        </div>
+        <div class="comparison-card">
+          <h4>📉 Faktiki > Hədd</h4>
+          <ul>
+            <li><strong>Nəticə:</strong> Yalnız hədd çıxılır</li>
+            <li><strong>Artıq:</strong> Qalıq dəyərə əlavə edilir</li>
+            <li><strong>Misal:</strong> Hədd 10,000₼, faktiki 15,000₼ → 10,000₼ çıxılır, 5,000₼ qalığa əlavə</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Hal</th><th>Nəticə</th><th>Maddə</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('faktiki-az')">
+              <td><strong>Faktiki xərc < Hədd</strong></td>
+              <td><span class="badge badge-full">Fərq növbəti ilə keçir</span></td>
+              <td>115.1</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('faktiki-cox')">
+              <td><strong>Faktiki xərc > Hədd</strong></td>
+              <td><span class="badge badge-percent">Artıq → Qalıq dəyərə</span></td>
+              <td>115.2</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('qaliq-sifir')">
+              <td><strong>Qalıq dəyəri = 0</strong></td>
+              <td><span class="badge badge-time">Təmir → Qalıq dəyərə</span></td>
+              <td>115.7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box warning">
+        <h4>⚠️ Diqqət!</h4>
+        <p>Məhdudlaşdırmadan artıq olan xərclər <strong>itirilmir</strong>! Onlar cari ilin sonuna əsas vəsaitin qalıq dəyərinin artmasına aid edilir və <strong>növbəti illərdə amortizasiya olunur</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Section 4: İcarə -->
+    <section id="icare" class="section">
+      <div class="section-header">
+        <div class="section-icon purple">🏠</div>
+        <h2>İcarəyə Götürülmüş Aktivlər</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>🎯 Əsas prinsip (115.3-115.6-1)</h3>
+        <p>İcarəyə götürülmüş əsas vəsaitlər üzrə təmir xərclərinin gəlirdən çıxılması xüsusi qaydalara tabedir. Əsas amil — aktivin <strong>kimin balansında</strong> olduğu və təmirin <strong>kimin hesabına</strong> aparıldığıdır.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Hal</th><th>115.4 tətbiq edilirmi?</th><th>Maddə</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('icare-balans')">
+              <td><strong>Aktiv icarəçinin balansında</strong></td>
+              <td><span class="badge badge-full">Bəli, həddlər tətbiq olunur</span></td>
+              <td>115.4</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('icare-balans-yox')">
+              <td><strong>Aktiv balansda yox</strong></td>
+              <td><span class="badge badge-red">Xeyr</span></td>
+              <td>115.6</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('icare-evezles')">
+              <td><strong>Təmir icarə haqqı ilə əvəzləşdirilir</strong></td>
+              <td><span class="badge badge-red">Xeyr</span></td>
+              <td>115.6</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('icare-veren')">
+              <td><strong>Təmir icarəyə verənin hesabına</strong></td>
+              <td><span class="badge badge-red">Xeyr</span></td>
+              <td>115.6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula">Balansda olmayan aktivin təmiri = Xərc / max(Müqavilə müddəti, 5 il)</div>
+        <div class="desc">İcarəçinin balansında olmayan aktivin əvəzləşdirilməyən təmir xərci minimum 5 ilə bölünür</div>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>💡 Vacib: Hər il ayrıca!</h4>
+        <p>İcarəyə götürülmüş aktivlərin təmirinə çəkilən xərclər <strong>hər il üzrə ayrıca</strong> kapitallaşdırılır. Yəni 2-ci ildə və 4-cü ildə çəkilən təmir xərcləri ayrı-ayrı aktiv kimi uçota alınır.</p>
+      </div>
+    </section>
+
+    <!-- Section 5: Amortizasiya olunmayanlar -->
+    <section id="amort-olunmayan" class="section">
+      <div class="section-header">
+        <div class="section-icon red">🚫</div>
+        <h2>Amortizasiya Olunmayan Aktivlər</h2>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Aktiv növü</th><th>Təmir xərci</th><th>İstisna</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('torpaq-temir')">
+              <td><strong>Torpaq</strong></td>
+              <td><span class="badge badge-red">Çıxılmır</span></td>
+              <td><span class="badge badge-full">Yaxşılaşdırma → Amortizasiya</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('incesenet-temir')">
+              <td><strong>İncəsənət əsərləri</strong></td>
+              <td><span class="badge badge-red">Çıxılmır, balansa əlavə</span></td>
+              <td>—</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('kitabxana-temir')">
+              <td><strong>Kitabxana, muzey</strong></td>
+              <td><span class="badge badge-red">Çıxılmır, balansa əlavə</span></td>
+              <td>—</td>
+            </tr>
+            <tr class="clickable" onclick="openModal('abide-temir')">
+              <td><strong>Tarixi abidələr</strong></td>
+              <td><span class="badge badge-red">Çıxılmır, balansa əlavə</span></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box important">
+        <h4>🔴 Torpaqların yaxşılaşdırılması — İSTİSNA!</h4>
+        <p>Torpaq amortizasiya olunmur, lakin torpaqların <strong>yaxşılaşdırılmasına</strong> çəkilən xərclər (drenaj, hasar, suvarma sistemləri) <strong>kapitallaşdırılır</strong> və 114.3.1 maddəsinə uyğun (7% və ya 44 il) <strong>amortizasiya olunur</strong>!</p>
+      </div>
+    </section>
+
+    <!-- Section 6: Üfüqi monitorinq -->
+    <section id="ufuqi" class="section">
+      <div class="section-header">
+        <div class="section-icon blue">📋</div>
+        <h2>Üfüqi Monitorinq Qaydaları</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>🎯 Xüsusi qaydalar (115.9)</h3>
+        <p>38-1-ci maddəyə uyğun üfüqi monitorinqə qəbul olunmuş vergi ödəyiciləri üçün təmir xərclərinin uçotu <strong>fərqli qaydada</strong> aparılır.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Xərc növü</th><th>Nəticə</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" onclick="openModal('ufuqi-esasli')">
+              <td><strong>Əsaslı təmir xərcləri</strong></td>
+              <td><span class="badge badge-percent">Qalıq dəyərə əlavə edilir</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('ufuqi-cari-artiq')">
+              <td><strong>Cari təmir (həddən artıq)</strong></td>
+              <td><span class="badge badge-percent">Qalıq dəyərə əlavə edilir</span></td>
+            </tr>
+            <tr class="clickable" onclick="openModal('ufuqi-cari-normal')">
+              <td><strong>Cari təmir (norma daxilində)</strong></td>
+              <td><span class="badge badge-full">115.1-115.8 üzrə çıxılır</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box warning">
+        <h4>⚠️ Cari vs Əsaslı təmir</h4>
+        <p>Adi vergi ödəyicilərində cari və əsaslı təmir <strong>eyni qaydada</strong> hesablanır. Lakin üfüqi monitorinqdə <strong>əsaslı təmir</strong> həmişə qalıq dəyərə əlavə edilir, yalnız <strong>cari təmir</strong> norma daxilində çıxılır.</p>
+      </div>
+    </section>
+
+    <!-- Section 7: Xüsusi hallar -->
+    <section id="xususi-hallar" class="section">
+      <div class="section-header">
+        <div class="section-icon purple">⚙️</div>
+        <h2>Xüsusi Hallar</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>📜 Müqavilədə razılaşma (115.5)</h3>
+        <p>Əsas vəsaitlərin icarəyə götürülməsi müddətləri, şərtləri, habelə onların təmiri üzrə xərclər <strong>icarəyə verənlə icarəçi arasında bağlanılan müqavilədə</strong> razılaşdırılır.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🔓 Məhdudlaşdırma qadağa deyil (115.8)</h3>
+        <p>115-ci maddə yalnız təmir xərclərinin <strong>gəlirdən çıxılan məbləğini</strong> məhdudlaşdırır. Vergi ödəyicilərinin <strong>digər mənbələr hesabına</strong> istənilən məbləğdə təmir işlərini həyata keçirməsini <strong>qadağan etmir</strong>!</p>
+      </div>
+
+      <div class="info-card">
+        <h3>📊 Mikro/kiçik sahibkarlara əmsal tətbiq edilirmi?</h3>
+        <p>114.3-2 və 114.3-3-cü maddələrdəki əmsallar (×2, ×1.5) yalnız <strong>amortizasiya normalarına</strong> tətbiq edilir. <strong>Təmir xərci həddlərinə</strong> (115.1) bu əmsallar <strong>TƏTBİQ EDİLMİR</strong>!</p>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>💡 Praktiki nəticə</h4>
+        <p>Kiçik sahibkar bina almışdır. Amortizasiya: 7% × 1.5 = 10.5%. Lakin təmir xərci həddi: 2% (dəyişmir!)</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h3>📝 İmtahana hazırsan?</h3>
+      <p>Öyrəndiklərini test et — Maddə 115 üzrə 50 sual</p>
+      <a href="imtahan-115.html" class="btn btn-primary">İmtahana keç</a>
+      <a href="index.html" class="btn btn-ghost">Əsas səhifə</a>
+    </section>
+  </div>
+
+  <footer>
+    <p>Vergi Məcəlləsi — Maddə 115 Dərs Vəsaiti</p>
+    <p><a href="index.html">Əsas səhifəyə qayıt</a></p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-icon" id="modal-icon">📊</div>
+        <div class="modal-title">
+          <h3 id="modal-title">Başlıq</h3>
+          <p class="madde" id="modal-madde">Maddə 115.X</p>
+        </div>
+        <button class="modal-close" onclick="closeModal(event)">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+const DATA = {
+  // Kateqoriyalar
+  'bina': {
+    icon: '🏢',
+    title: 'Binalar, tikililər, qurğular',
+    madde: 'Maddə 115.1 (114.3.1 istinad)',
+    izah: 'Binalar, tikililər və qurğular üzrə təmir xərclərinin gəlirdən çıxılan həddi əvvəlki ilin sonuna qalıq dəyərin 2 faizdir. Bu ən aşağı təmir xərci həddidir.',
+    misal: {
+      veziyyet: 'Şirkətin ofis binasının əvvəlki ilin sonuna qalıq dəyəri 800,000₼-dır. Bu il 25,000₼ təmir xərci çəkilib.',
+      neticə: 'Hədd: 800,000 × 2% = 16,000₼. Faktiki 25,000₼ > 16,000₼, ona görə yalnız 16,000₼ çıxılır.',
+      hesab: [
+        ['Qalıq dəyəri', '800,000₼'],
+        ['Təmir həddi (2%)', '16,000₼'],
+        ['Faktiki xərc', '25,000₼'],
+        ['GƏLİRDƏN ÇIXILAN', '16,000₼'],
+        ['Qalıq dəyərə əlavə', '9,000₼']
+      ]
+    }
+  },
+  'masin': {
+    icon: '⚙️',
+    title: 'Maşın və avadanlıqlar',
+    madde: 'Maddə 115.1 (114.3.2 istinad)',
+    izah: 'Maşın və avadanlıqlar (yük avtomobilləri istisna) üzrə təmir xərclərinin gəlirdən çıxılan həddi əvvəlki ilin sonuna qalıq dəyərin 5 faizdir.',
+    misal: {
+      veziyyet: 'Zavodun istehsal avadanlıqlarının qalıq dəyəri 200,000₼-dır. Təmir xərci 8,000₼ olub.',
+      neticə: 'Hədd: 200,000 × 5% = 10,000₼. Faktiki 8,000₼ < 10,000₼, ona görə faktiki məbləğ (8,000₼) çıxılır.',
+      hesab: [
+        ['Qalıq dəyəri', '200,000₼'],
+        ['Təmir həddi (5%)', '10,000₼'],
+        ['Faktiki xərc', '8,000₼'],
+        ['GƏLİRDƏN ÇIXILAN', '8,000₼'],
+        ['Növbəti ilə keçən fərq', '2,000₼']
+      ]
+    }
+  },
+  'komputer': {
+    icon: '💻',
+    title: 'Hesablama texnikası',
+    madde: 'Maddə 115.1 (114.3.2-1 istinad)',
+    izah: 'Yüksək texnologiyalar məhsulu olan hesablama texnikası (kompüterlər, serverlər) üzrə təmir xərclərinin həddi qalıq dəyərin 5 faizdir.',
+    misal: {
+      veziyyet: 'IT şirkətinin serverlərinin qalıq dəyəri 60,000₼-dır. Server təmiri 4,000₼ olub.',
+      neticə: 'Hədd: 60,000 × 5% = 3,000₼. Faktiki 4,000₼ > 3,000₼, yalnız 3,000₼ çıxılır.',
+      hesab: [
+        ['Qalıq dəyəri', '60,000₼'],
+        ['Təmir həddi (5%)', '3,000₼'],
+        ['Faktiki xərc', '4,000₼'],
+        ['GƏLİRDƏN ÇIXILAN', '3,000₼'],
+        ['Qalıq dəyərə əlavə', '1,000₼']
+      ]
+    }
+  },
+  'neqliyyat': {
+    icon: '🚗',
+    title: 'Nəqliyyat vasitələri (yük avto istisna)',
+    madde: 'Maddə 115.1 (114.3.3 istinad)',
+    izah: 'Minik avtomobilləri və digər nəqliyyat vasitələri (yük avtomobilləri istisna) üzrə təmir xərclərinin həddi qalıq dəyərin 5 faizdir.',
+    misal: {
+      veziyyet: 'Şirkətin minik avtomobilinin qalıq dəyəri 40,000₼-dır. Təmir xərci 3,000₼.',
+      neticə: 'Hədd: 40,000 × 5% = 2,000₼. Faktiki 3,000₼ > 2,000₼, yalnız 2,000₼ çıxılır.',
+      hesab: [
+        ['Qalıq dəyəri', '40,000₼'],
+        ['Təmir həddi (5%)', '2,000₼'],
+        ['Faktiki xərc', '3,000₼'],
+        ['GƏLİRDƏN ÇIXILAN', '2,000₼']
+      ]
+    }
+  },
+  'yuk-avto': {
+    icon: '🚛',
+    title: 'Yük avtomobilləri',
+    madde: 'Maddə 115.1 (xüsusi qeyd)',
+    izah: 'Yük avtomobilləri üzrə təmir xərclərinin həddi qalıq dəyərin 8 faizidir — bu ən yüksək təmir həddidir. Səbəbi: yük avtomobilləri daha intensiv istismar olunur və daha çox təmir tələb edir.',
+    misal: {
+      veziyyet: 'Logistik şirkətin yük avtomobilinin qalıq dəyəri 100,000₼-dır. Təmir xərci 10,000₼.',
+      neticə: 'Hədd: 100,000 × 8% = 8,000₼. Faktiki 10,000₼ > 8,000₼, yalnız 8,000₼ çıxılır.',
+      hesab: [
+        ['Qalıq dəyəri', '100,000₼'],
+        ['Təmir həddi (8%)', '8,000₼'],
+        ['Faktiki xərc', '10,000₼'],
+        ['GƏLİRDƏN ÇIXILAN', '8,000₼'],
+        ['Qalıq dəyərə əlavə', '2,000₼']
+      ]
+    },
+    detail: 'Yük avtomobilləri nəqliyyat kateqoriyasındadır (114.3.3), lakin təmir üçün xüsusi 8% hədd tətbiq edilir!'
+  },
+  'diger': {
+    icon: '📦',
+    title: 'Digər əsas vəsaitlər',
+    madde: 'Maddə 115.1 (114.3.7 istinad)',
+    izah: 'Digər əsas vəsaitlər (ofis mebeli, inventar və s.) üzrə təmir xərclərinin həddi qalıq dəyərin 3 faizdir.',
+    misal: {
+      veziyyet: 'Şirkətin ofis mebelinin qalıq dəyəri 50,000₼-dır. Təmir xərci 2,000₼.',
+      neticə: 'Hədd: 50,000 × 3% = 1,500₼. Faktiki 2,000₼ > 1,500₼, yalnız 1,500₼ çıxılır.',
+      hesab: [
+        ['Qalıq dəyəri', '50,000₼'],
+        ['Təmir həddi (3%)', '1,500₼'],
+        ['Faktiki xərc', '2,000₼'],
+        ['GƏLİRDƏN ÇIXILAN', '1,500₼']
+      ]
+    }
+  },
+  'amort-yox': {
+    icon: '🚫',
+    title: 'Amortizasiya olunmayan aktivlər',
+    madde: 'Maddə 115.1, 115.2',
+    izah: 'Köhnəlmə (amortizasiya) hesablanmayan əsas vəsaitlər (torpaq, incəsənət əsərləri, muzey eksponatları və s.) üzrə təmir xərclərinin gəlirdən çıxılan həddi sıfır (0) faizdir.',
+    misal: {
+      veziyyet: 'Şirkət mülkiyyətindəki incəsənət əsərini bərpa etdirib, xərc 5,000₼.',
+      neticə: 'Amortizasiya olunmayan aktivin təmiri gəlirdən çıxılmır, balans dəyərini artırır.'
+    },
+    detail: 'Torpaqların yaxşılaşdırılması istisnadır — bu xərclər kapitallaşdırılır və 7%/44 il ilə amortizasiya olunur!'
+  },
+
+  // Artıq xərclər
+  'faktiki-az': {
+    icon: '📈',
+    title: 'Faktiki xərc həddən azdır',
+    madde: 'Maddə 115.1',
+    izah: 'Təmir xərclərinin faktiki məbləği müəyyən edilmiş həddən az olduqda, gəlirdən təmir xərclərinin faktiki məbləği çıxılır. Bu halda həddlə faktiki arasındakı fərq növbəti vergi illərində təmir xərclərinin gəlirdən çıxılan məbləğ həddinə əlavə edilir.',
+    misal: {
+      veziyyet: 'Şirkətin avadanlığının qalıq dəyəri 100,000₼, hədd 5,000₼ (5%). Faktiki təmir xərci 3,000₼.',
+      neticə: 'Faktiki 3,000₼ çıxılır. Fərq: 5,000-3,000 = 2,000₼ növbəti il(lər)in həddinə əlavə edilir.',
+      hesab: [
+        ['Cari il həddi', '5,000₼'],
+        ['Faktiki xərc', '3,000₼'],
+        ['Cari il çıxılan', '3,000₼'],
+        ['NÖVBƏTİ İLƏ KEÇƏN', '2,000₼']
+      ]
+    },
+    detail: 'Bu mexanizm vergi ödəyicisinə istifadə etmədiyi həddi itirməməyə imkan verir!'
+  },
+  'faktiki-cox': {
+    icon: '📉',
+    title: 'Faktiki xərc həddən çoxdur',
+    madde: 'Maddə 115.2',
+    izah: 'Məhdudlaşdırmadan artıq olan məbləğ cari vergi ilinin sonuna əsas vəsaitlərin (vəsaitin) qalıq dəyərinin artmasına aid edilir. Bu məbləğ növbəti illərdə amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Binanın qalıq dəyəri 500,000₼, hədd 10,000₼ (2%). Faktiki təmir 25,000₼.',
+      neticə: '10,000₼ gəlirdən çıxılır. Artıq 15,000₼ binanın qalıq dəyərinə əlavə edilir.',
+      hesab: [
+        ['Hədd (2%)', '10,000₼'],
+        ['Faktiki xərc', '25,000₼'],
+        ['Gəlirdən çıxılan', '10,000₼'],
+        ['QALIK DƏYƏRƏ ƏLAVƏ', '15,000₼']
+      ]
+    },
+    detail: 'Qalıq dəyərə əlavə edilən məbləğ növbəti illərdə amortizasiya olunmaqla tədricən gəlirdən çıxılır.'
+  },
+  'qaliq-sifir': {
+    icon: '0️⃣',
+    title: 'Qalıq dəyəri sıfırdır',
+    madde: 'Maddə 115.7',
+    izah: 'Əsas vəsaitlərin hər bir kateqoriyasının ilin sonuna qalıq dəyəri sıfıra bərabər olduqda, təmir xərclərinin faktiki məbləği müvafiq kateqoriyaya aid əsas vəsaitlərin qalıq dəyərinə aid edilir və amortizasiya hesablanır.',
+    misal: {
+      veziyyet: 'Avadanlıq tam amortizasiya olunub (qalıq 0₼), lakin işləyir. 5,000₼ təmir olub.',
+      neticə: '5,000₼ avadanlığın qalıq dəyərinə aid edilir. Həmin ildən 20% amortizasiya başlayır: 5,000 × 20% = 1,000₼.',
+      hesab: [
+        ['Əvvəlki qalıq', '0₼'],
+        ['Təmir xərci', '5,000₼'],
+        ['Yeni qalıq', '5,000₼'],
+        ['İllik amortizasiya', '1,000₼']
+      ]
+    }
+  },
+
+  // İcarə
+  'icare-balans': {
+    icon: '📊',
+    title: 'Aktiv icarəçinin balansında',
+    madde: 'Maddə 115.4',
+    izah: 'İcarəyə götürülmüş əsas vəsait icarəçinin balansında uçota alınıbsa, təmir xərcləri 115.1 maddəsi ilə müəyyən edilən faiz həddləri ilə məhdudlaşdırılır — yəni öz aktivləri kimi eyni qaydada.',
+    misal: {
+      veziyyet: 'Şirkət maliyyə lizinqi ilə götürdüyü avadanlığı balansında uçota alıb. Qalıq 100,000₼, təmir 7,000₼.',
+      neticə: 'Hədd: 100,000 × 5% = 5,000₼. Faktiki 7,000₼ > 5,000₼, yalnız 5,000₼ çıxılır.'
+    }
+  },
+  'icare-balans-yox': {
+    icon: '📋',
+    title: 'Aktiv icarəçinin balansında deyil',
+    madde: 'Maddə 115.6, 115.6-1',
+    izah: 'İcarəyə götürülmüş əsas vəsaitlər icarəçinin balansında uçota alınmadıqda 115.4-cü maddənin müddəaları (həddlər) icarəçiyə tətbiq edilmir. Bu halda təmir xərcləri müqavilə müddəti ərzində, lakin 5 ildən az olmayaraq amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkət 3 illik icarə müqaviləsi ilə ofis icarəyə götürüb (balansda yox). 30,000₼ təmir edib, xərc əvəzləşdirilmir.',
+      neticə: 'Minimum 5 il tələb olunduğundan: 30,000 / 5 = 6,000₼ hər il çıxılır.',
+      hesab: [
+        ['Təmir xərci', '30,000₼'],
+        ['Müqavilə müddəti', '3 il'],
+        ['Minimum müddət', '5 il'],
+        ['İLLİK ÇIXILAN', '6,000₼']
+      ]
+    },
+    detail: 'Əgər müqavilə 5 ildən çox olsa (məs. 8 il), o zaman müqavilə müddətinə bölünür: 30,000/8 = 3,750₼'
+  },
+  'icare-evezles': {
+    icon: '🔄',
+    title: 'Təmir icarə haqqı ilə əvəzləşdirilir',
+    madde: 'Maddə 115.6',
+    izah: 'Təmir xərcləri icarə haqqı ilə əvəzləşdirildikdə 115.4-cü maddənin müddəaları icarəçiyə tətbiq edilmir. Bu halda icarə haqqı azaldılır və əvəzləşdirilən məbləğ icarə xərci kimi uçota alınır.',
+    misal: {
+      veziyyet: 'İcarəçi 10,000₼ təmir edib. Müqaviləyə əsasən bu məbləğ növbəti 5 ayın icarə haqqından tutulur.',
+      neticə: 'Təmir xərci ayrıca çıxılmır. Əvəzinə azaldılmış icarə haqqı (xərc) uçota alınır.'
+    }
+  },
+  'icare-veren': {
+    icon: '🏠',
+    title: 'Təmir icarəyə verənin hesabına',
+    madde: 'Maddə 115.6',
+    izah: 'Təmir işləri icarəyə verənin hesabına aparıldıqda 115.4-cü maddənin müddəaları icarəçiyə tətbiq edilmir. Çünki icarəçi xərc çəkmir.',
+    misal: {
+      veziyyet: 'İcarəyə verən şirkət özü icarəyə verdiyi binanı təmir etdirir.',
+      neticə: 'İcarəçi heç bir xərc çəkmir, ona görə heç bir çıxma tətbiq edilmir. İcarəyə verən öz aktivini təmir etmiş kimi uçota alır.'
+    }
+  },
+
+  // Amortizasiya olunmayanların təmiri
+  'torpaq-temir': {
+    icon: '🌍',
+    title: 'Torpağın təmiri/yaxşılaşdırılması',
+    madde: 'Maddə 115.2',
+    izah: 'Torpaq amortizasiya olunmur. Torpağın təmirinə çəkilən xərclər gəlirdən çıxılmır. LAKIN torpaqların yaxşılaşdırılmasına çəkilən xərclər (drenaj, hasar, suvarma) kapitallaşdırılır və 114.3.1-ci maddəyə uyğun amortizasiya olunur.',
+    misal: {
+      veziyyet: 'Şirkət torpaq sahəsinə 20,000₼-lıq drenaj sistemi quraşdırıb.',
+      neticə: 'Bu "yaxşılaşdırma" xərcidir, kapitallaşdırılır və 7% (azalan qalıq) və ya 44 ilə (düz xətt) amortizasiya olunur.',
+      hesab: [
+        ['Yaxşılaşdırma xərci', '20,000₼'],
+        ['Amortizasiya (7%)', '1,400₼/il'],
+        ['VƏ YA', '—'],
+        ['Düz xətt (44 il)', '455₼/il']
+      ]
+    },
+    detail: 'Torpaq özü heç vaxt amortizasiya olunmur, lakin yaxşılaşdırma xərcləri amortizasiya oluna bilər!'
+  },
+  'incesenet-temir': {
+    icon: '🎨',
+    title: 'İncəsənət əsərlərinin bərpası',
+    madde: 'Maddə 115.2',
+    izah: 'İncəsənət əsərləri amortizasiya olunmayan aktivlərdir. Onların təmirinə (bərpasına) çəkilən xərclər gəlirdən çıxılmır, əvəzinə aktivin balans dəyərini artırır.',
+    misal: {
+      veziyyet: 'Şirkət ofisindəki 50,000₼ dəyərli rəsm əsərini 5,000₼-a bərpa etdirib.',
+      neticə: '5,000₼ gəlirdən çıxılmır. Rəsmin balans dəyəri 55,000₼ olur.'
+    }
+  },
+  'kitabxana-temir': {
+    icon: '📚',
+    title: 'Kitabxana/muzey təmiri',
+    madde: 'Maddə 115.2',
+    izah: 'Kitabxana fondları və muzey eksponatları amortizasiya olunmayan aktivlərdir. Onların təmirinə/bərpasına çəkilən xərclər gəlirdən çıxılmır.',
+    misal: {
+      veziyyet: 'Muzey qədim eksponatın bərpasına 8,000₼ xərcləyib.',
+      neticə: '8,000₼ gəlirdən çıxılmır, eksponatın balans dəyərini artırır.'
+    }
+  },
+  'abide-temir': {
+    icon: '🏛️',
+    title: 'Tarixi abidələrin bərpası',
+    madde: 'Maddə 115.2',
+    izah: 'Nadir tarixi və memarlıq abidələri amortizasiya olunmur. Onların təmirinə/bərpasına çəkilən xərclər gəlirdən çıxılmır.',
+    misal: {
+      veziyyet: 'Şirkət mülkiyyətindəki tarixi binanın fasadını bərpa edib, xərc 100,000₼.',
+      neticə: '100,000₼ gəlirdən çıxılmır, binanın balans dəyərini artırır.'
+    }
+  },
+
+  // Üfüqi monitorinq
+  'ufuqi-esasli': {
+    icon: '🔨',
+    title: 'Əsaslı təmir (üfüqi monitorinq)',
+    madde: 'Maddə 115.9',
+    izah: 'Üfüqi monitorinqə qəbul olunmuş vergi ödəyiciləri tərəfindən aparılan əsaslı təmir xərcləri cari vergi ilinin sonuna əsas vəsaitlərin qalıq dəyərinin artmasına aid edilir.',
+    misal: {
+      veziyyet: 'Üfüqi monitorinqdə olan şirkət binanı əsaslı təmir edib, xərc 80,000₼. Binanın qalıq dəyəri 500,000₼.',
+      neticə: 'Hədd hesablanmır. Əsaslı təmirin tam məbləği (80,000₼) qalıq dəyərə əlavə edilir: 500,000 + 80,000 = 580,000₼'
+    },
+    detail: 'Əsaslı təmir qalıq dəyərə əlavə edilir və növbəti illərdə amortizasiya olunur.'
+  },
+  'ufuqi-cari-artiq': {
+    icon: '📊',
+    title: 'Cari təmir - həddən artıq (üfüqi)',
+    madde: 'Maddə 115.9',
+    izah: 'Üfüqi monitorinqdə 115.1-ci maddədə müəyyən edilən məhdudlaşdırmadan artıq olan cari təmir xərcləri də cari vergi ilinin sonuna əsas vəsaitlərin qalıq dəyərinin artmasına aid edilir.',
+    misal: {
+      veziyyet: 'Üfüqi monitorinqdə olan şirkətin avadanlığı (qalıq 100,000₼) üçün 8,000₼ cari təmir olub. Hədd: 5,000₼ (5%).',
+      neticə: '5,000₼ gəlirdən çıxılır, 3,000₼ qalıq dəyərə əlavə edilir.'
+    }
+  },
+  'ufuqi-cari-normal': {
+    icon: '✅',
+    title: 'Cari təmir - norma daxilində (üfüqi)',
+    madde: 'Maddə 115.9',
+    izah: 'Üfüqi monitorinqə qəbul edilən vergi ödəyicilərinin norma daxilində çəkilmiş cari təmir xərcləri 115.1-115.8-ci maddələrin tələblərinə uyğun olaraq gəlirdən çıxılır — yəni adi qaydada.',
+    misal: {
+      veziyyet: 'Üfüqi monitorinqdə olan şirkətin avadanlığı (qalıq 100,000₼) üçün 4,000₼ cari təmir olub. Hədd: 5,000₼ (5%).',
+      neticə: 'Faktiki 4,000₼ < hədd 5,000₼, ona görə 4,000₼ tam olaraq gəlirdən çıxılır.'
+    }
+  }
+};
+
+function openModal(key) {
+  const data = DATA[key];
+  if (!data) return;
+
+  document.getElementById('modal-icon').textContent = data.icon;
+  document.getElementById('modal-title').textContent = data.title;
+  document.getElementById('modal-madde').textContent = data.madde;
+
+  let bodyHTML = `
+    <div class="modal-section">
+      <p class="modal-label">İzah</p>
+      <p class="modal-text">${data.izah}</p>
+      ${data.detail ? `<div class="modal-detail">⚠️ ${data.detail}</div>` : ''}
+    </div>
+  `;
+
+  if (data.misal) {
+    bodyHTML += `
+      <div class="modal-section">
+        <div class="example-box">
+          <p class="label">📝 PRATİKİ MİSAL</p>
+          <p><strong>Vəziyyət:</strong> ${data.misal.veziyyet}</p>
+          <p><strong>Nəticə:</strong> ${data.misal.neticə}</p>
+          ${data.misal.hesab ? `
+            <div class="calc-box">
+              ${data.misal.hesab.map(row => `
+                <div class="calc-row">
+                  <span>${row[0]}</span>
+                  <span>${row[1]}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('modal-body').innerHTML = bodyHTML;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal({target: {classList: {contains: () => true}}});
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>VM Maddə 115 — İmtahan</title>
+  <style>
+:root {
+  --bg: #0c1f18;
+  --bg-2: #143528;
+  --surface: #1a4333;
+  --surface-2: #21543f;
+  --text: #f2f7f4;
+  --muted: #a8c4b6;
+  --accent: #3ecf8e;
+  --accent-dim: #2a9d68;
+  --danger: #ff6b6b;
+  --danger-bg: rgba(255, 107, 107, 0.15);
+  --ok: #3ecf8e;
+  --ok-bg: rgba(62, 207, 142, 0.15);
+  --warn: #f0c14b;
+  --radius: 16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --tap: 48px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, #1e5c44 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, #081510 100%);
+  color: var(--text);
+  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.45;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-t);
+  padding-bottom: var(--safe-b);
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 16px 24px;
+  min-height: 100dvh;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.hero {
+  padding: 28px 8px 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.panel {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.js-error {
+  display: none;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 107, 107, 0.18);
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  color: #ffd0d0;
+  font-size: 0.9rem;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.select {
+  appearance: none;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 40px 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a8c4b6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+      right 14px center / 12px no-repeat,
+    var(--bg-2);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.bank-info {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 4px 0 8px;
+}
+
+.btn {
+  min-height: var(--tap);
+  border: none;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 14px 18px;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #042015;
+  box-shadow: 0 4px 14px rgba(62, 207, 142, 0.35);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+/* QUIZ */
+.topbar {
+  display: grid;
+  grid-template-columns: 40px 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.progress-wrap {
+  min-width: 0;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  gap: 8px;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.badge.asan { color: #7ddea8; }
+.badge.orta { color: #f0c14b; }
+.badge.cetin { color: #ff9f6b; }
+.badge.daha-cetin { color: #ff6b6b; }
+
+.progress-bar {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.score-chip {
+  height: 40px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.quiz-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.q-ref {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.q-text {
+  font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  min-height: var(--tap);
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 28%, transparent);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.option .letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  background: var(--bg-2);
+  color: var(--muted);
+}
+
+.option .label {
+  flex: 1;
+  padding-top: 3px;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.option.correct .letter {
+  background: var(--ok);
+  color: #042015;
+}
+
+.option.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.option.wrong .letter {
+  background: var(--danger);
+  color: #fff;
+}
+
+.option.missed {
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+}
+
+.feedback {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.feedback.hidden,
+.q-ref.hidden,
+.hidden {
+  display: none;
+}
+
+.feedback.ok {
+  background: var(--ok-bg);
+  border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent);
+  color: #c8f5dc;
+}
+
+.feedback.bad {
+  background: var(--danger-bg);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  color: #ffd0d0;
+}
+
+.feedback strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.bottom-bar {
+  padding-top: 12px;
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent, var(--bg) 30%);
+  padding-bottom: 4px;
+}
+
+/* RESULT */
+.result-hero h1 {
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+  color: var(--accent);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 20%, transparent);
+  color: var(--muted);
+}
+
+.stat-row:last-of-type {
+  border-bottom: none;
+  margin-bottom: 8px;
+}
+
+.stat-row strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+@media (min-width: 481px) {
+  #app {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <section id="screen-start" class="screen active">
+      <header class="hero">
+        <p class="eyebrow">Vergi Məcəlləsi</p>
+        <h1>Maddə 115</h1>
+        <p class="sub">Təmirlə bağlı xərclərin gəlirdən çıxılması</p>
+      </header>
+      <div class="panel">
+        <label class="field-label" for="diff-filter">Çətinlik</label>
+        <select id="diff-filter" class="select">
+          <option value="all">Hamısı</option>
+          <option value="asan">Asan</option>
+          <option value="orta">Orta</option>
+          <option value="cetin">Çətin</option>
+        </select>
+        <label class="field-label" for="count-filter">Sual sayı</label>
+        <select id="count-filter" class="select">
+          <option value="10">10 sual</option>
+          <option value="20" selected>20 sual</option>
+          <option value="40">40 sual</option>
+          <option value="all">Hamısı</option>
+        </select>
+        <p id="bank-info" class="bank-info"></p>
+        <div id="js-error" class="js-error"></div>
+        <button type="button" id="btn-start" class="btn btn-primary" onclick="window.__startQuiz&&window.__startQuiz(event)">İmtahana başla</button>
+      </div>
+    </section>
+    <section id="screen-quiz" class="screen">
+      <div class="topbar">
+        <button type="button" id="btn-exit" class="btn-icon" aria-label="Çıxış" onclick="window.__goHome&&window.__goHome(event)">✕</button>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="q-progress">1 / 20</span>
+            <span id="q-diff" class="badge">Asan</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="score-chip" id="live-score">0</div>
+      </div>
+      <div class="quiz-body">
+        <p id="q-ref" class="q-ref hidden"></p>
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="options" class="options"></div>
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+      <div class="bottom-bar">
+        <button type="button" id="btn-next" class="btn btn-primary" disabled onclick="window.__nextQ&&window.__nextQ(event)">Növbəti</button>
+      </div>
+    </section>
+    <section id="screen-result" class="screen">
+      <header class="hero result-hero">
+        <p class="eyebrow">Nəticə</p>
+        <h1 id="result-percent">0%</h1>
+        <p id="result-summary" class="sub"></p>
+      </header>
+      <div class="panel">
+        <div class="stat-row"><span>Düzgün</span><strong id="stat-correct">0</strong></div>
+        <div class="stat-row"><span>Səhv</span><strong id="stat-wrong">0</strong></div>
+        <div class="stat-row"><span>Cəmi</span><strong id="stat-total">0</strong></div>
+        <button type="button" id="btn-restart" class="btn btn-primary" onclick="window.__startQuiz&&window.__startQuiz(event)">Yenidən başla</button>
+        <button type="button" id="btn-home" class="btn btn-ghost" onclick="window.__goHome&&window.__goHome(event)">Əsas səhifə</button>
+      </div>
+    </section>
+  </div>
+  <script>
+const QUESTIONS = [
+  {
+    "id": 1,
+    "diff": "asan",
+    "q": "Binalar, tikililər və qurğular üzrə təmir xərclərinin gəlirdən çıxılan maksimum həddi qalıq dəyərin neçə faizidir?",
+    "options": [
+      "5 faiz",
+      "3 faiz",
+      "2 faiz",
+      "8 faiz"
+    ],
+    "answer": 2,
+    "explain": "114.3.1-ci maddədə göstərilən əsas vəsaitlər (binalar, tikililər, qurğular) üzrə təmir xərclərinin gəlirdən çıxılan həddi qalıq dəyərin 2 faizidir."
+  },
+  {
+    "id": 2,
+    "diff": "asan",
+    "q": "Maşın və avadanlıqlar üzrə təmir xərclərinin gəlirdən çıxılan maksimum həddi qalıq dəyərin neçə faizidir?",
+    "options": [
+      "2 faiz",
+      "3 faiz",
+      "5 faiz",
+      "8 faiz"
+    ],
+    "answer": 2,
+    "explain": "114.3.2-ci maddədə göstərilən maşın və avadanlıqlar (yük avtomobilləri istisna) üzrə təmir xərclərinin həddi qalıq dəyərin 5 faizidir."
+  },
+  {
+    "id": 3,
+    "diff": "asan",
+    "q": "Yük avtomobilləri üzrə təmir xərclərinin gəlirdən çıxılan maksimum həddi qalıq dəyərin neçə faizidir?",
+    "options": [
+      "5 faiz",
+      "8 faiz",
+      "3 faiz",
+      "10 faiz"
+    ],
+    "answer": 1,
+    "explain": "Yük avtomobilləri üzrə təmir xərclərinin gəlirdən çıxılan həddi qalıq dəyərin 8 faizidir — bu ən yüksək normdur."
+  },
+  {
+    "id": 4,
+    "diff": "asan",
+    "q": "Digər əsas vəsaitlər (114.3.7) üzrə təmir xərclərinin gəlirdən çıxılan maksimum həddi neçə faizdir?",
+    "options": [
+      "2 faiz",
+      "5 faiz",
+      "3 faiz",
+      "8 faiz"
+    ],
+    "answer": 2,
+    "explain": "114.3.7-ci maddədə göstərilən digər əsas vəsaitlər üzrə təmir xərclərinin həddi qalıq dəyərin 3 faizidir."
+  },
+  {
+    "id": 5,
+    "diff": "asan",
+    "q": "Amortizasiya olunmayan əsas vəsaitlər üzrə təmir xərclərinin gəlirdən çıxılan həddi neçə faizdir?",
+    "options": [
+      "2 faiz",
+      "5 faiz",
+      "3 faiz",
+      "0 faiz (sıfır)"
+    ],
+    "answer": 3,
+    "explain": "Köhnəlmə (amortizasiya) hesablanmayan əsas vəsaitlər üzrə təmir xərclərinin gəlirdən çıxılan həddi sıfır (0) faizdir."
+  },
+  {
+    "id": 6,
+    "diff": "orta",
+    "q": "Şirkətin binasının qalıq dəyəri 500,000₼-dır. Bu il 15,000₼ təmir xərci çəkilib. Gəlirdən neçə manat çıxıla bilər?",
+    "options": [
+      "15,000₼ (tam məbləğ)",
+      "10,000₼ (2% hədd)",
+      "25,000₼ (5% hədd)",
+      "40,000₼ (8% hədd)"
+    ],
+    "answer": 1,
+    "explain": "Bina üzrə hədd: 500,000 × 2% = 10,000₼. Faktiki xərc 15,000₼ > 10,000₼ olduğundan, yalnız 10,000₼ çıxılır."
+  },
+  {
+    "id": 7,
+    "diff": "orta",
+    "q": "Şirkətin avadanlıqlarının qalıq dəyəri 200,000₼-dır. Bu il 8,000₼ təmir xərci çəkilib. Gəlirdən neçə manat çıxıla bilər?",
+    "options": [
+      "10,000₼ (5% hədd)",
+      "8,000₼ (faktiki məbləğ)",
+      "4,000₼ (2% hədd)",
+      "6,000₼ (3% hədd)"
+    ],
+    "answer": 1,
+    "explain": "Avadanlıq üzrə hədd: 200,000 × 5% = 10,000₼. Faktiki xərc 8,000₼ < 10,000₼ olduğundan, faktiki məbləğ (8,000₼) çıxılır."
+  },
+  {
+    "id": 8,
+    "diff": "orta",
+    "q": "Yük avtomobilinin qalıq dəyəri 80,000₼-dır. Bu il 7,000₼ təmir xərci çəkilib. Gəlirdən neçə manat çıxıla bilər?",
+    "options": [
+      "4,000₼",
+      "6,400₼",
+      "7,000₼",
+      "8,000₼"
+    ],
+    "answer": 1,
+    "explain": "Yük avtomobili üzrə hədd: 80,000 × 8% = 6,400₼. Faktiki xərc 7,000₼ > 6,400₼ olduğundan, yalnız 6,400₼ çıxılır."
+  },
+  {
+    "id": 9,
+    "diff": "orta",
+    "q": "Təmir xərclərinin faktiki məbləği müəyyən edilmiş həddən az olduqda, fərq necə nəzərə alınır?",
+    "options": [
+      "Fərq itir, növbəti ilə keçmir",
+      "Fərq növbəti vergi illərində təmir xərclərinin həddinə əlavə edilir",
+      "Fərq gəlirə daxil edilir",
+      "Fərq amortizasiyaya əlavə edilir"
+    ],
+    "answer": 1,
+    "explain": "Faktiki məbləğ həddən az olduqda, fərq növbəti vergi illərində təmir xərclərinin gəlirdən çıxılan məbləğ həddinə əlavə edilir."
+  },
+  {
+    "id": 10,
+    "diff": "orta",
+    "q": "Şirkətin avadanlıq qalıq dəyəri 100,000₼, bu il hədd 5,000₼ (5%), faktiki xərc isə 3,000₼-dır. Növbəti il əlavə nə qədər hədd olacaq?",
+    "options": [
+      "0₼",
+      "2,000₼",
+      "3,000₼",
+      "5,000₼"
+    ],
+    "answer": 1,
+    "explain": "Hədd 5,000₼, faktiki 3,000₼. Fərq: 5,000 - 3,000 = 2,000₼ növbəti il(lər)in həddinə əlavə edilir."
+  },
+  {
+    "id": 11,
+    "diff": "orta",
+    "q": "Məhdudlaşdırmadan artıq olan təmir xərcləri necə uçota alınır?",
+    "options": [
+      "Gəlirdən çıxılmır, itirilir",
+      "Cari vergi ilinin sonuna əsas vəsaitlərin qalıq dəyərinin artmasına aid edilir",
+      "Birbaşa xərc kimi gəlirdən çıxılır",
+      "Növbəti ilin təmir xərclərinə əlavə edilir"
+    ],
+    "answer": 1,
+    "explain": "Məhdudlaşdırmadan artıq olan məbləğ cari vergi ilinin sonuna əsas vəsaitlərin qalıq dəyərinin artmasına aid edilir və növbəti illərdə amortizasiya olunur."
+  },
+  {
+    "id": 12,
+    "diff": "orta",
+    "q": "Amortizasiya olunmayan əsas vəsaitlərin təmirinə çəkilmiş xərclər (torpaq istisna) necə uçota alınır?",
+    "options": [
+      "Gəlirdən tam çıxılır",
+      "Gəlirdən çıxılmır, balans dəyərini artırır",
+      "5% həddi ilə çıxılır",
+      "Amortizasiya olunur"
+    ],
+    "answer": 1,
+    "explain": "Amortizasiya olunmayan əsas vəsaitlərin təmir xərcləri (torpaqların yaxşılaşdırılması istisna) gəlirdən çıxılmır və onların balans dəyərini artırır."
+  },
+  {
+    "id": 13,
+    "diff": "orta",
+    "q": "Torpaqların yaxşılaşdırılmasına çəkilən xərclər necə uçota alınır?",
+    "options": [
+      "Gəlirdən tam çıxılır",
+      "Balans dəyərini artırır, amortizasiya olunmur",
+      "Kapitallaşdırılır və 7% ilə amortizasiya olunur",
+      "2% hədd ilə gəlirdən çıxılır"
+    ],
+    "answer": 2,
+    "explain": "Torpaqların yaxşılaşdırılmasına çəkilən xərclər kapitallaşdırılır və 114.3.1-ci maddəyə uyğun olaraq (azalan qalıq 7%, düz xətt 44 il) amortizasiya olunur."
+  },
+  {
+    "id": 14,
+    "diff": "cetin",
+    "q": "Şirkətin binası (qalıq 400,000₼) və avadanlıqları (qalıq 100,000₼) var. Bu il bina üçün 12,000₼, avadanlıq üçün 6,000₼ təmir xərci çəkilib. Cəmi neçə manat gəlirdən çıxılır?",
+    "options": [
+      "18,000₼",
+      "13,000₼",
+      "8,000₼ + 5,000₼ = 13,000₼",
+      "8,000₼ + 6,000₼ = 14,000₼"
+    ],
+    "answer": 2,
+    "explain": "Bina hədd: 400,000×2%=8,000₼ (faktiki 12,000>8,000, çıxılan 8,000₼). Avadanlıq hədd: 100,000×5%=5,000₼ (faktiki 6,000>5,000, çıxılan 5,000₼). Cəmi: 8,000+5,000=13,000₼"
+  },
+  {
+    "id": 15,
+    "diff": "cetin",
+    "q": "Şirkətin yük avtomobili (qalıq 50,000₼) və minik avtomobili (qalıq 40,000₼) var. Hər ikisi üçün 5,000₼ təmir olub. Gəlirdən cəmi neçə manat çıxılır?",
+    "options": [
+      "10,000₼",
+      "9,000₼",
+      "6,000₼",
+      "4,000₼ + 2,000₼ = 6,000₼"
+    ],
+    "answer": 2,
+    "explain": "Yük avto hədd: 50,000×8%=4,000₼ (faktiki 5,000>4,000). Minik avto hədd: 40,000×5%=2,000₼ (faktiki 5,000>2,000). Çıxılan: 4,000+2,000=6,000₼. Diqqət: minik avtomobil nəqliyyat kateqoriyasıdır (5%)."
+  },
+  {
+    "id": 16,
+    "diff": "asan",
+    "q": "İcarəyə götürülmüş əsas vəsaitlər üzrə təmir xərcləri hansı maddəyə əsasən çıxılır?",
+    "options": [
+      "115.1-ci maddə",
+      "115.4-115.6-1-ci maddələr",
+      "114-cü maddə",
+      "116-cı maddə"
+    ],
+    "answer": 1,
+    "explain": "İcarəyə götürülmüş əsas vəsaitlər üzrə təmir xərclərinin gəlirdən çıxılması 115.4-115.6-1-ci maddələrinə uyğun müəyyən edilir."
+  },
+  {
+    "id": 17,
+    "diff": "orta",
+    "q": "İcarəyə götürülmüş əsas vəsait icarəçinin balansında uçota alınmayanda 115.4-cü maddə (təmir həddləri) icarəçiyə tətbiq edilirmi?",
+    "options": [
+      "Bəli, həmişə tətbiq edilir",
+      "Xeyr, tətbiq edilmir",
+      "Yalnız 50% həddlə tətbiq edilir",
+      "Yalnız vergi orqanının razılığı ilə"
+    ],
+    "answer": 1,
+    "explain": "İcarəyə götürülmüş əsas vəsaitlər icarəçinin balansında uçota alınmadıqda 115.4-cü maddə icarəçiyə tətbiq edilmir."
+  },
+  {
+    "id": 18,
+    "diff": "orta",
+    "q": "Təmir işləri icarəyə verənin hesabına aparıldıqda və ya icarə haqqı ilə əvəzləşdirildikdə, 115.4 maddə icarəçiyə tətbiq edilirmi?",
+    "options": [
+      "Bəli, tətbiq edilir",
+      "Xeyr, tətbiq edilmir",
+      "Qismən tətbiq edilir",
+      "Yalnız 2% həddlə tətbiq edilir"
+    ],
+    "answer": 1,
+    "explain": "Təmir işləri icarəyə verənin hesabına aparıldıqda və ya icarə haqqı ilə əvəzləşdirildikdə 115.4-cü maddə icarəçiyə tətbiq edilmir."
+  },
+  {
+    "id": 19,
+    "diff": "cetin",
+    "q": "İcarəçinin balansında uçota alınmayan əsas vəsaitin təmirinə çəkilən və əvəzləşdirilməyən xərclər necə gəlirdən çıxılır?",
+    "options": [
+      "Həmin il tam çıxılır",
+      "5 il müddətində illər üzrə mütənasib məbləğlərdə amortizasiya olunur",
+      "Müqavilə müddəti ərzində, lakin 5 ildən az olmayaraq amortizasiya olunur",
+      "Heç vaxt çıxılmır"
+    ],
+    "answer": 2,
+    "explain": "Bu xərclər bağlanmış müqavilə müddəti ərzində, lakin 5 ildən az olmayaraq, illər üzrə mütənasib məbləğlərdə amortizasiya olunmaqla gəlirdən çıxılır."
+  },
+  {
+    "id": 20,
+    "diff": "cetin",
+    "q": "Şirkət 3 illik icarə müqaviləsi ilə binada 30,000₼ təmir edib, xərc əvəzləşdirilmir. İllik neçə manat çıxılır?",
+    "options": [
+      "30,000₼ (tam məbləğ 1-ci il)",
+      "10,000₼ (3 ilə bölünür)",
+      "6,000₼ (5 ilə bölünür)",
+      "15,000₼ (2 ilə bölünür)"
+    ],
+    "answer": 2,
+    "explain": "Müqavilə 3 ildir, lakin minimum 5 il tələb olunur. Ona görə 30,000 / 5 = 6,000₼ hər il çıxılır."
+  },
+  {
+    "id": 21,
+    "diff": "cetin",
+    "q": "Şirkət 8 illik icarə müqaviləsi ilə anbarda 40,000₼ təmir edib, xərc əvəzləşdirilmir. İllik neçə manat çıxılır?",
+    "options": [
+      "8,000₼ (5 ilə bölünür)",
+      "5,000₼ (8 ilə bölünür)",
+      "40,000₼ (tam)",
+      "4,000₼ (10 ilə bölünür)"
+    ],
+    "answer": 1,
+    "explain": "Müqavilə 8 il > 5 il minimum. Ona görə müqavilə müddətinə bölünür: 40,000 / 8 = 5,000₼ hər il çıxılır."
+  },
+  {
+    "id": 22,
+    "diff": "orta",
+    "q": "İcarəyə götürülmüş əsas vəsaitlərin təmirinə çəkilən xərclər hər il üçün necə uçota alınır?",
+    "options": [
+      "Birlikdə bir aktiv kimi",
+      "Hər il üzrə ayrıca kapitallaşdırılır",
+      "Yalnız müqavilə bitdikdə",
+      "Yalnız icarə verənin balansında"
+    ],
+    "answer": 1,
+    "explain": "İcarəyə götürülmüş əsas vəsaitlərin təmirinə çəkilən xərclər hər il üzrə ayrıca olaraq kapitallaşdırılır və müəyyən edilmiş qaydada amortizasiya olunur."
+  },
+  {
+    "id": 23,
+    "diff": "orta",
+    "q": "Əsas vəsaitlərin hər bir kateqoriyasının ilin sonuna qalıq dəyəri sıfıra bərabər olduqda, təmir xərcləri necə uçota alınır?",
+    "options": [
+      "Gəlirdən birbaşa çıxılır",
+      "Xərclər itirilir",
+      "Müvafiq kateqoriyaya aid əsas vəsaitlərin qalıq dəyərinə aid edilir və amortizasiya hesablanır",
+      "Növbəti ilin xərclərinə keçirilir"
+    ],
+    "answer": 2,
+    "explain": "Qalıq dəyəri sıfır olduqda, təmir xərclərinin faktiki məbləği müvafiq kateqoriyaya aid əsas vəsaitlərin qalıq dəyərinə aid edilir və amortizasiya hesablanır."
+  },
+  {
+    "id": 24,
+    "diff": "asan",
+    "q": "115-ci maddə vergi ödəyicilərinin digər mənbələr hesabına təmir işlərini həyata keçirməsini qadağan edirmi?",
+    "options": [
+      "Bəli, tam qadağan edir",
+      "Xeyr, yalnız gəlirdən çıxılan məbləği məhdudlaşdırır",
+      "Qismən qadağan edir",
+      "Yalnız dövlət müəssisələri üçün qadağan edir"
+    ],
+    "answer": 1,
+    "explain": "115-ci maddə yalnız təmir xərclərinin gəlirdən çıxılan məbləğini məhdudlaşdırır və vergi ödəyicilərinin digər mənbələr hesabına təmir işlərini həyata keçirməsini qadağan etmir."
+  },
+  {
+    "id": 25,
+    "diff": "cetin",
+    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyicilərinin əsaslı təmir xərcləri necə uçota alınır?",
+    "options": [
+      "Həmin il tam gəlirdən çıxılır",
+      "5% həddi ilə çıxılır",
+      "Cari vergi ilinin sonuna əsas vəsaitlərin qalıq dəyərinin artmasına aid edilir",
+      "10 il ərzində amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "Üfüqi monitorinqə qəbul edilən vergi ödəyicilərinin əsaslı təmir xərcləri cari vergi ilinin sonuna əsas vəsaitlərin qalıq dəyərinin artmasına aid edilir."
+  },
+  {
+    "id": 26,
+    "diff": "cetin",
+    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyicilərinin məhdudlaşdırmadan artıq olan cari təmir xərcləri necə uçota alınır?",
+    "options": [
+      "Gəlirdən tam çıxılır",
+      "İtirilir",
+      "Cari vergi ilinin sonuna əsas vəsaitlərin qalıq dəyərinin artmasına aid edilir",
+      "Növbəti ilin həddinə əlavə edilir"
+    ],
+    "answer": 2,
+    "explain": "Üfüqi monitorinqdə məhdudlaşdırmadan artıq olan cari təmir xərcləri də cari vergi ilinin sonuna əsas vəsaitlərin qalıq dəyərinin artmasına aid edilir."
+  },
+  {
+    "id": 27,
+    "diff": "orta",
+    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyicilərinin norma daxilində çəkilmiş cari təmir xərcləri necə çıxılır?",
+    "options": [
+      "Qalıq dəyərinə əlavə edilir",
+      "115.1-115.8-ci maddələrin tələblərinə uyğun gəlirdən çıxılır",
+      "Amortizasiya olunur",
+      "Heç bir qaydada çıxılmır"
+    ],
+    "answer": 1,
+    "explain": "Üfüqi monitorinqə qəbul edilən vergi ödəyicilərinin norma daxilində çəkilmiş cari təmir xərcləri 115.1-115.8-ci maddələrin tələblərinə uyğun gəlirdən çıxılır."
+  },
+  {
+    "id": 28,
+    "diff": "cetin",
+    "q": "Şirkətin ofis mebeli (digər əsas vəsait) qalıq dəyəri 60,000₼-dır. Təmir xərci 2,500₼ olub. Gəlirdən nə qədər çıxılır?",
+    "options": [
+      "2,500₼ (tam)",
+      "1,800₼ (3% hədd)",
+      "3,000₼ (5% hədd)",
+      "1,200₼ (2% hədd)"
+    ],
+    "answer": 1,
+    "explain": "Digər əsas vəsaitlər (114.3.7) üzrə hədd: 60,000 × 3% = 1,800₼. Faktiki 2,500₼ > 1,800₼, ona görə yalnız 1,800₼ çıxılır."
+  },
+  {
+    "id": 29,
+    "diff": "cetin",
+    "q": "Hesablama texnikası (kompüterlər) üzrə təmir xərclərinin gəlirdən çıxılan həddi neçə faizdir?",
+    "options": [
+      "2 faiz",
+      "3 faiz",
+      "5 faiz",
+      "8 faiz"
+    ],
+    "answer": 2,
+    "explain": "Hesablama texnikası 114.3.2-1 maddəsinə aiddir və 114.3.2, 114.3.2-1, 114.3.3 maddələrindəki vəsaitlər (yük avto istisna) üçün hədd 5 faizdir."
+  },
+  {
+    "id": 30,
+    "diff": "cetin",
+    "q": "Nəqliyyat vasitələri (minik avtomobilləri) üzrə təmir xərclərinin gəlirdən çıxılan həddi neçə faizdir?",
+    "options": [
+      "8 faiz",
+      "5 faiz",
+      "3 faiz",
+      "2 faiz"
+    ],
+    "answer": 1,
+    "explain": "Nəqliyyat vasitələri 114.3.3 maddəsinə aiddir. Bu kateqoriya (yük avto istisna) üçün hədd 5 faizdir."
+  },
+  {
+    "id": 31,
+    "diff": "cetin",
+    "q": "Şirkətin serverləri (qalıq 80,000₼) və yük avtomobili (qalıq 100,000₼) var. Server təmiri 5,000₼, yük avto təmiri 10,000₼. Cəmi gəlirdən neçə manat çıxılır?",
+    "options": [
+      "15,000₼",
+      "12,000₼",
+      "4,000₼ + 8,000₼ = 12,000₼",
+      "5,000₼ + 8,000₼ = 13,000₼"
+    ],
+    "answer": 2,
+    "explain": "Server (hesablama texnikası) hədd: 80,000×5%=4,000₼ (faktiki 5,000, çıxılan 4,000). Yük avto hədd: 100,000×8%=8,000₼ (faktiki 10,000, çıxılan 8,000). Cəmi: 12,000₼"
+  },
+  {
+    "id": 32,
+    "diff": "orta",
+    "q": "Təmir xərclərinin həddi hansı dəyərə əsasən hesablanır?",
+    "options": [
+      "İlkin dəyər",
+      "Bazar dəyəri",
+      "Əvvəlki ilin sonuna qalıq dəyəri",
+      "Cari ilin sonuna qalıq dəyəri"
+    ],
+    "answer": 2,
+    "explain": "Təmir xərclərinin gəlirdən çıxılan həddi əsas vəsaitlərin hər bir kateqoriyasının əvvəlki ilin sonuna qalıq dəyərinə əsasən hesablanır."
+  },
+  {
+    "id": 33,
+    "diff": "orta",
+    "q": "Şirkət bu il yeni avadanlıq alıb (100,000₼), əvvəlki ildə yox idi. Bu il avadanlıq üçün 3,000₼ təmir xərci çəkilib. Neçə manat çıxılır?",
+    "options": [
+      "3,000₼",
+      "5,000₼",
+      "0₼ (əvvəlki il qalıq yox idi)",
+      "2,000₼"
+    ],
+    "answer": 2,
+    "explain": "Hədd əvvəlki ilin sonuna qalıq dəyərə əsasən hesablanır. Əvvəlki ildə avadanlıq yox idisə, qalıq dəyər 0₼, hədd 0₼. Lakin praktikada yeni əldə edilən vəsaitlər əldə edildiyi ildən hesaba alına bilər (mübahisəli)."
+  },
+  {
+    "id": 34,
+    "diff": "cetin",
+    "q": "İncəsənət əsərinin (amortizasiya olunmayan) təmirinə 5,000₼ xərclənib. Bu xərc necə uçota alınır?",
+    "options": [
+      "Gəlirdən tam çıxılır",
+      "Gəlirdən çıxılmır, balans dəyərini artırır",
+      "2% həddi ilə çıxılır",
+      "5 il amortizasiya olunur"
+    ],
+    "answer": 1,
+    "explain": "İncəsənət əsəri amortizasiya olunmayan aktivdir. Belə aktivlərin təmir xərcləri gəlirdən çıxılmır, balans dəyərini artırır."
+  },
+  {
+    "id": 35,
+    "diff": "cetin",
+    "q": "Torpağın yaxşılaşdırılmasına (drenaj sistemi) 20,000₼ xərclənib. Bu xərc necə uçota alınır?",
+    "options": [
+      "Gəlirdən tam çıxılır",
+      "Balans dəyərini artırır, amortizasiya olunmur",
+      "Kapitallaşdırılır və 7%/44 il ilə amortizasiya olunur",
+      "2% həddi ilə çıxılır"
+    ],
+    "answer": 2,
+    "explain": "Torpaqların yaxşılaşdırılmasına çəkilən xərclər kapitallaşdırılır və 114.3.1 (azalan qalıq 7%) və ya 114.3-1.1 (düz xətt 44 il) maddələrinə uyğun amortizasiya olunur."
+  },
+  {
+    "id": 36,
+    "diff": "orta",
+    "q": "Aşağıdakılardan hansı ən yüksək təmir xərci həddinə malikdir?",
+    "options": [
+      "Binalar (2%)",
+      "Maşın və avadanlıqlar (5%)",
+      "Yük avtomobilləri (8%)",
+      "Digər əsas vəsaitlər (3%)"
+    ],
+    "answer": 2,
+    "explain": "Ən yüksək hədd yük avtomobilləri üçündür — 8%. Sonra maşın/avadanlıq/nəqliyyat (5%), digər (3%), binalar (2%)."
+  },
+  {
+    "id": 37,
+    "diff": "asan",
+    "q": "Təmir xərclərinin hədləri üzrə düzgün ardıcıllıq hansıdır (kiçikdən böyüyə)?",
+    "options": [
+      "Bina, Digər, Maşın, Yük avto",
+      "Digər, Bina, Maşın, Yük avto",
+      "Bina, Maşın, Digər, Yük avto",
+      "Maşın, Bina, Digər, Yük avto"
+    ],
+    "answer": 0,
+    "explain": "Düzgün ardıcıllıq: Bina (2%) < Digər (3%) < Maşın/Nəqliyyat (5%) < Yük avto (8%)"
+  },
+  {
+    "id": 38,
+    "diff": "cetin",
+    "q": "Şirkət binasını (qalıq 1,000,000₼) əsaslı təmir edib, xərc 50,000₼. Hədd 20,000₼ (2%). Artıq 30,000₼ necə uçota alınır?",
+    "options": [
+      "İtirilir",
+      "Növbəti ilin həddinə əlavə edilir",
+      "Binanın qalıq dəyərinə əlavə edilir (1,030,000₼ olur)",
+      "5 il amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "Məhdudlaşdırmadan artıq 30,000₼ cari vergi ilinin sonuna əsas vəsaitin qalıq dəyərinin artmasına aid edilir. Yeni qalıq: 1,000,000 + 30,000 = 1,030,000₼ (amortizasiyadan sonra)."
+  },
+  {
+    "id": 39,
+    "diff": "cetin",
+    "q": "İş heyvanları (114.3.4) üzrə təmir (müalicə) xərclərinin gəlirdən çıxılan həddi neçə faizdir?",
+    "options": [
+      "2 faiz",
+      "3 faiz",
+      "5 faiz",
+      "20 faiz"
+    ],
+    "answer": 1,
+    "explain": "İş heyvanları 114.3.4 maddəsinə aiddir, lakin 115.1-ci maddədə xüsusi qeyd yoxdur. Onlar 'digər əsas vəsaitlər' kimi 114.3.7 kateqoriyasına düşə bilər — 3% hədd. (Bu, mübahisəli məsələdir)."
+  },
+  {
+    "id": 40,
+    "diff": "cetin",
+    "q": "Geoloji-kəşfiyyat xərcləri (114.3.5) üzrə təmir xərclərinin gəlirdən çıxılan həddi necədir?",
+    "options": [
+      "5 faiz",
+      "8 faiz",
+      "25 faiz (amortizasiya norması ilə eyni)",
+      "Bu kateqoriya üçün xüsusi hədd yoxdur, 'digər' kimi 3%"
+    ],
+    "answer": 3,
+    "explain": "115.1-ci maddədə geoloji-kəşfiyyat xərcləri üçün xüsusi təmir həddi qeyd olunmayıb. Onlar 'digər əsas vəsaitlər' kateqoriyasına düşə bilər (3%)."
+  },
+  {
+    "id": 41,
+    "diff": "orta",
+    "q": "Əsas vəsaitlərin icarəyə götürülməsi şərtləri və təmir xərcləri harada razılaşdırılır?",
+    "options": [
+      "Vergi orqanında",
+      "Notariusda",
+      "İcarəyə verənlə icarəçi arasında bağlanılan müqavilədə",
+      "Məhkəmədə"
+    ],
+    "answer": 2,
+    "explain": "Əsas vəsaitlərin icarəyə götürülməsi müddətləri, şərtləri və təmir xərcləri icarəyə verənlə icarəçi arasında bağlanılan müqavilədə razılaşdırılır."
+  },
+  {
+    "id": 42,
+    "diff": "cetin",
+    "q": "Şirkətin 3 kateqoriya vəsaiti var: Bina (qalıq 200,000₼, təmir 6,000₼), Avadanlıq (qalıq 100,000₼, təmir 7,000₼), Digər (qalıq 50,000₼, təmir 2,000₼). Cəmi gəlirdən nə qədər çıxılır?",
+    "options": [
+      "15,000₼",
+      "10,500₼",
+      "4,000₼ + 5,000₼ + 1,500₼ = 10,500₼",
+      "4,000₼ + 7,000₼ + 2,000₼ = 13,000₼"
+    ],
+    "answer": 2,
+    "explain": "Bina hədd: 200,000×2%=4,000₼ (faktiki 6,000, çıxılan 4,000). Avadanlıq hədd: 100,000×5%=5,000₼ (faktiki 7,000, çıxılan 5,000). Digər hədd: 50,000×3%=1,500₼ (faktiki 2,000, çıxılan 1,500). Cəmi: 10,500₼"
+  },
+  {
+    "id": 43,
+    "diff": "cetin",
+    "q": "Yuxarıdakı misalda (sual 42) artıq qalan xərclər (2,000+2,000+500=4,500₼) necə uçota alınır?",
+    "options": [
+      "İtirilir",
+      "Növbəti ilin həddinə əlavə edilir",
+      "Hər kateqoriyanın qalıq dəyərinə ayrıca əlavə edilir",
+      "Ümumi fondda saxlanılır"
+    ],
+    "answer": 2,
+    "explain": "Hər kateqoriya üzrə artıq xərclər həmin kateqoriyanın qalıq dəyərinin artmasına aid edilir: Bina +2,000₼, Avadanlıq +2,000₼, Digər +500₼."
+  },
+  {
+    "id": 44,
+    "diff": "orta",
+    "q": "Kiçik sahibkarlıq subyekti bina üçün təmir xərci çəkib. Təmir xərci həddinə 1.5 əmsal tətbiq edilirmi?",
+    "options": [
+      "Bəli, 2% × 1.5 = 3% olur",
+      "Xeyr, təmir xərci həddlərinə əmsal tətbiq edilmir",
+      "Yalnız mikro sahibkarlara tətbiq edilir",
+      "Yalnız vergi orqanının razılığı ilə"
+    ],
+    "answer": 1,
+    "explain": "114.3-2 və 114.3-3-cü maddələrdəki əmsallar yalnız amortizasiya normalarına tətbiq edilir. Təmir xərci həddlərinə (115.1) əmsal tətbiq edilmir."
+  },
+  {
+    "id": 45,
+    "diff": "orta",
+    "q": "Cari təmir və əsaslı təmir arasında vergi uçotu baxımından fərq varmı?",
+    "options": [
+      "Xeyr, hər ikisi eyni qaydada çıxılır",
+      "Bəli, əsaslı təmir həmişə kapitallaşdırılır",
+      "Yalnız üfüqi monitorinqdə fərq var — əsaslı təmir qalıq dəyərə əlavə edilir",
+      "Yalnız əsaslı təmir gəlirdən çıxılır"
+    ],
+    "answer": 2,
+    "explain": "Adi vergi ödəyicilərində hər iki təmir növü eyni qaydada hesablanır. Lakin üfüqi monitorinqə qəbul edilənlərdə əsaslı təmir xərcləri qalıq dəyərin artmasına aid edilir."
+  },
+  {
+    "id": 46,
+    "diff": "cetin",
+    "q": "Şirkətin avadanlığı tam amortizasiya olunub (qalıq 0₼), lakin işləyir. Bu il 5,000₼ təmir olub. Necə uçota alınır?",
+    "options": [
+      "Gəlirdən tam çıxılır",
+      "Çıxılmır, çünki qalıq 0₼",
+      "Təmir xərci avadanlığın qalıq dəyərinə aid edilir, amortizasiya hesablanır",
+      "5% həddi ilə çıxılır"
+    ],
+    "answer": 2,
+    "explain": "Qalıq dəyəri sıfır olduqda, təmir xərclərinin faktiki məbləği (5,000₼) müvafiq kateqoriyaya aid əsas vəsaitlərin qalıq dəyərinə aid edilir və amortizasiya hesablanır."
+  },
+  {
+    "id": 47,
+    "diff": "cetin",
+    "q": "Yuxarıdakı misalda (sual 46) 5,000₼ qalıq dəyərə əlavə edildikdən sonra həmin il amortizasiya nə qədər olur? (20% norma)",
+    "options": [
+      "0₼",
+      "1,000₼",
+      "5,000₼",
+      "Növbəti ildən hesablanır"
+    ],
+    "answer": 1,
+    "explain": "Təmir xərci qalıq dəyərə əlavə edilir: 0 + 5,000 = 5,000₼. Həmin ilin amortizasiyası: 5,000 × 20% = 1,000₼."
+  },
+  {
+    "id": 48,
+    "diff": "orta",
+    "q": "Aşağıdakılardan hansı 5% təmir xərci həddinə malikdir?",
+    "options": [
+      "Binalar",
+      "Yük avtomobilləri",
+      "Hesablama texnikası (kompüterlər)",
+      "Digər əsas vəsaitlər"
+    ],
+    "answer": 2,
+    "explain": "114.3.2, 114.3.2-1, 114.3.3 maddələrində göstərilən vəsaitlər (maşın, kompüter, nəqliyyat — yük avto istisna) 5% həddə malikdir."
+  },
+  {
+    "id": 49,
+    "diff": "asan",
+    "q": "Təmir xərclərinin həddləri vergi ödəyicisinin təmir etmək hüququnu məhdudlaşdırırmı?",
+    "options": [
+      "Bəli, həddən artıq təmir etmək olmaz",
+      "Xeyr, yalnız gəlirdən çıxılan məbləği məhdudlaşdırır",
+      "Yalnız dövlət müəssisələri üçün məhdudlaşdırır",
+      "Yalnız üfüqi monitorinq üçün məhdudlaşdırır"
+    ],
+    "answer": 1,
+    "explain": "115.8-ci maddəyə görə, maddə yalnız təmir xərclərinin gəlirdən çıxılan məbləğini məhdudlaşdırır, vergi ödəyicilərinin istənilən məbləğdə təmir etməsini qadağan etmir."
+  },
+  {
+    "id": 50,
+    "diff": "cetin",
+    "q": "Şirkət 6 illik icarə müqaviləsi ilə ofis icarəyə götürüb (balansda yox). 2-ci ildə 18,000₼, 4-cü ildə 12,000₼ təmir edib. İllik çıxılan məbləğ necə hesablanır?",
+    "options": [
+      "2-ci ildən: 18,000/6=3,000₼; 4-cü ildən: 12,000/6=2,000₼",
+      "2-ci ildən: 18,000/5=3,600₼; 4-cü ildən: 12,000/5=2,400₼",
+      "Hər ikisi birlikdə: 30,000/6=5,000₼",
+      "Hər biri ayrıca kapitallaşdırılır: 18,000/6=3,000₼ (2-7-ci illər); 12,000/6=2,000₼ (4-9-cu illər)"
+    ],
+    "answer": 3,
+    "explain": "Hər il üzrə təmir xərcləri ayrıca kapitallaşdırılır. Müqavilə 6 il > 5 il minimum. 2-ci il xərci 6 ilə, 4-cü il xərci də 6 ilə (və ya qalan müddətə) bölünür."
+  }
+];
+
+(function () {
+  "use strict";
+
+  var DIFF_LABEL = {
+    asan: "Asan",
+    orta: "Orta",
+    cetin: "Çətin",
+    "daha-cetin": "Daha çətin"
+  };
+  var LETTERS = ["A", "B", "C", "D"];
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  var els = {
+    start: $("screen-start"),
+    quiz: $("screen-quiz"),
+    result: $("screen-result"),
+    diff: $("diff-filter"),
+    count: $("count-filter"),
+    bankInfo: $("bank-info"),
+    btnStart: $("btn-start"),
+    btnExit: $("btn-exit"),
+    btnNext: $("btn-next"),
+    btnRestart: $("btn-restart"),
+    btnHome: $("btn-home"),
+    qProgress: $("q-progress"),
+    qDiff: $("q-diff"),
+    progressFill: $("progress-fill"),
+    liveScore: $("live-score"),
+    qRef: $("q-ref"),
+    qText: $("q-text"),
+    options: $("options"),
+    feedback: $("feedback"),
+    resultPercent: $("result-percent"),
+    resultSummary: $("result-summary"),
+    statCorrect: $("stat-correct"),
+    statWrong: $("stat-wrong"),
+    statTotal: $("stat-total")
+  };
+
+  var deck = [];
+  var index = 0;
+  var score = 0;
+  var answered = false;
+  var starting = false;
+
+  function showError(msg) {
+    var box = $("js-error");
+    if (box) {
+      box.textContent = msg;
+      box.style.display = "block";
+    } else {
+      alert(msg);
+    }
+  }
+
+  function showScreen(name) {
+    if (els.start) els.start.classList.remove("active");
+    if (els.quiz) els.quiz.classList.remove("active");
+    if (els.result) els.result.classList.remove("active");
+    if (els[name]) els[name].classList.add("active");
+    try {
+      window.scrollTo(0, 0);
+    } catch (e) {}
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    var i, j, t;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function filteredPool() {
+    if (typeof QUESTIONS === "undefined" || !QUESTIONS || !QUESTIONS.length) {
+      return [];
+    }
+    var d = els.diff ? els.diff.value : "all";
+    if (d === "all") return QUESTIONS.slice();
+    return QUESTIONS.filter(function (q) {
+      return q.diff === d;
+    });
+  }
+
+  function updateBankInfo() {
+    if (!els.bankInfo) return;
+    if (typeof QUESTIONS === "undefined") {
+      els.bankInfo.textContent = "Suallar yüklənmədi. Faylı Chrome ilə açın.";
+      return;
+    }
+    var pool = filteredPool();
+    var by = { asan: 0, orta: 0, cetin: 0, "daha-cetin": 0 };
+    QUESTIONS.forEach(function (q) {
+      if (by[q.diff] !== undefined) by[q.diff]++;
+    });
+    els.bankInfo.textContent =
+      "Seçilmiş: " +
+      pool.length +
+      " sual · Bank: " +
+      QUESTIONS.length +
+      " (Asan " +
+      by.asan +
+      ", Orta " +
+      by.orta +
+      ", Çətin " +
+      by.cetin +
+      ")";
+  }
+
+  function startQuiz(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    if (starting) return;
+    starting = true;
+    try {
+      if (typeof QUESTIONS === "undefined" || !QUESTIONS.length) {
+        showError("Suallar yüklənməyib. Faylı Chrome və ya Safari ilə açın.");
+        starting = false;
+        return;
+      }
+      var pool = shuffle(filteredPool());
+      if (!pool.length) {
+        if (els.bankInfo) els.bankInfo.textContent = "Bu filtrə uyğun sual yoxdur.";
+        starting = false;
+        return;
+      }
+      var raw = els.count ? els.count.value : "20";
+      var n = raw === "all" ? pool.length : Math.min(Number(raw) || 20, pool.length);
+      deck = pool.slice(0, n);
+      index = 0;
+      score = 0;
+      answered = false;
+      if (els.liveScore) els.liveScore.textContent = "0";
+      showScreen("quiz");
+      renderQuestion();
+    } catch (err) {
+      showError("Xəta: " + (err && err.message ? err.message : String(err)));
+    }
+    starting = false;
+  }
+
+  function renderQuestion() {
+    answered = false;
+    if (els.btnNext) {
+      els.btnNext.disabled = true;
+      els.btnNext.textContent = index === deck.length - 1 ? "Nəticə" : "Növbəti";
+    }
+    if (els.feedback) {
+      els.feedback.className = "feedback hidden";
+      els.feedback.innerHTML = "";
+    }
+
+    var item = deck[index];
+    if (!item) return;
+
+    if (els.qProgress) els.qProgress.textContent = index + 1 + " / " + deck.length;
+    if (els.qDiff) {
+      els.qDiff.textContent = DIFF_LABEL[item.diff] || item.diff;
+      els.qDiff.className = "badge " + item.diff;
+    }
+    if (els.progressFill) {
+      els.progressFill.style.width = (index / deck.length) * 100 + "%";
+    }
+    if (els.qRef) {
+      els.qRef.textContent = "";
+      els.qRef.className = "q-ref hidden";
+    }
+    if (els.qText) els.qText.textContent = item.q;
+
+    if (!els.options) return;
+    els.options.innerHTML = "";
+    (item.options || []).forEach(function (text, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option";
+      btn.setAttribute("data-i", String(i));
+
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = LETTERS[i] || String(i + 1);
+
+      var label = document.createElement("span");
+      label.className = "label";
+      label.textContent = text;
+
+      btn.appendChild(letter);
+      btn.appendChild(label);
+      bindTap(btn, function () {
+        selectAnswer(i);
+      });
+      els.options.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(choice) {
+    if (answered) return;
+    answered = true;
+
+    var item = deck[index];
+    var buttons = els.options ? els.options.querySelectorAll(".option") : [];
+    var correct = item.answer;
+    var i;
+
+    for (i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (i === correct) buttons[i].classList.add("correct");
+      if (i === choice && choice !== correct) buttons[i].classList.add("wrong");
+      if (i === correct && choice !== correct) buttons[i].classList.add("missed");
+    }
+
+    var ok = choice === correct;
+    if (ok) score += 1;
+    if (els.liveScore) els.liveScore.textContent = String(score);
+
+    if (els.feedback) {
+      els.feedback.className = "feedback " + (ok ? "ok" : "bad");
+      if (ok) {
+        els.feedback.innerHTML = "<strong>Düzgün!</strong>" + (item.explain || "");
+      } else {
+        els.feedback.innerHTML =
+          "<strong>Səhv.</strong> Düzgün cavab: <b>" +
+          (LETTERS[correct] || "") +
+          ") " +
+          (item.options[correct] || "") +
+          "</b><br/><br/>" +
+          (item.explain || "");
+      }
+    }
+
+    if (els.btnNext) els.btnNext.disabled = false;
+    if (els.progressFill) {
+      els.progressFill.style.width = ((index + 1) / deck.length) * 100 + "%";
+    }
+  }
+
+  function next(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    if (!answered) return;
+    if (index >= deck.length - 1) {
+      finish();
+      return;
+    }
+    index += 1;
+    renderQuestion();
+  }
+
+  function finish() {
+    var total = deck.length;
+    var wrong = total - score;
+    var pct = total ? Math.round((score / total) * 100) : 0;
+    if (els.resultPercent) els.resultPercent.textContent = pct + "%";
+    if (els.resultSummary) {
+      els.resultSummary.textContent =
+        pct >= 80
+          ? "Əla nəticə!"
+          : pct >= 60
+            ? "Yaxşıdır, bir az daha məşq et."
+            : "Təkrar oxu və yenidən sınan.";
+    }
+    if (els.statCorrect) els.statCorrect.textContent = String(score);
+    if (els.statWrong) els.statWrong.textContent = String(wrong);
+    if (els.statTotal) els.statTotal.textContent = String(total);
+    showScreen("result");
+  }
+
+  function goHome(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    window.location.href = "index.html";
+  }
+
+  function bindTap(el, fn) {
+    if (!el) return;
+    var locked = false;
+    function run(e) {
+      if (locked) return;
+      locked = true;
+      try {
+        fn(e);
+      } finally {
+        setTimeout(function () {
+          locked = false;
+        }, 350);
+      }
+    }
+    el.addEventListener("click", run, false);
+    el.addEventListener(
+      "touchend",
+      function (e) {
+        e.preventDefault();
+        run(e);
+      },
+      false
+    );
+  }
+
+  function init() {
+    try {
+      if (typeof QUESTIONS === "undefined") {
+        showError("Suallar yüklənməyib. Faylı Chrome ilə açın (WhatsApp içindən açmayın).");
+      }
+      updateBankInfo();
+      bindTap(els.btnStart, startQuiz);
+      bindTap(els.btnNext, next);
+      bindTap(els.btnExit, goHome);
+      bindTap(els.btnRestart, startQuiz);
+      bindTap(els.btnHome, goHome);
+      if (els.diff) els.diff.addEventListener("change", updateBankInfo, false);
+      if (els.count) els.count.addEventListener("change", updateBankInfo, false);
+
+      window.__startQuiz = startQuiz;
+      window.__nextQ = next;
+      window.__goHome = goHome;
+    } catch (err) {
+      showError("Başlanğıc xətası: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, false);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+</body>
+</html>
