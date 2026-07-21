@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "diff": "asan",
+    "q": "Vergi ödəyicilərinin əksəriyyəti amortizasiya ayırmalarını hansı metodla hesablamalıdır?",
+    "options": [
+      "Yalnız düz xətt metodu ilə",
+      "Yalnız azalan qalıq dəyəri metodu ilə",
+      "İstədikləri metodu seçə bilərlər",
+      "Hər iki metodu eyni vaxtda tətbiq etməlidirlər"
+    ],
+    "answer": 1,
+    "explain": "Ümumi qayda olaraq vergi ödəyiciləri amortizasiya ayırmalarını yalnız azalan qalıq dəyəri metodu ilə hesablayır. Düz xətt metodu yalnız üfüqi monitorinqə qəbul edilənlər üçün alternativ seçimdir."
+  },
+  {
+    "id": 2,
+    "diff": "asan",
+    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri amortizasiya metodunu necə seçir?",
+    "options": [
+      "Yalnız azalan qalıq metodu istifadə edə bilərlər",
+      "Düz xətt və ya azalan qalıq metodundan birini seçə bilərlər",
+      "Yalnız düz xətt metodu istifadə edə bilərlər",
+      "Hər il metodu dəyişməlidirlər"
+    ],
+    "answer": 1,
+    "explain": "Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri düz xətt və ya azalan qalıq dəyəri metodundan birini seçmək hüququna malikdir."
+  },
+  {
+    "id": 3,
+    "diff": "orta",
+    "q": "Qeyri-maddi aktivlər üzrə amortizasiya ayırmaları hansı metodla hesablanır?",
+    "options": [
+      "Yalnız azalan qalıq metodu ilə",
+      "Yalnız düz xətt metodu ilə",
+      "Azalan qalıq metodundan istisna olaraq düz xətt metodu ilə",
+      "Heç bir metod tətbiq edilmir"
+    ],
+    "answer": 2,
+    "explain": "Qeyri-maddi aktivlər üzrə amortizasiya ayırmaları azalan qalıq dəyəri metodundan istisna edilib və düz xətt metodu tətbiq olunur."
+  },
+  {
+    "id": 4,
+    "diff": "asan",
+    "q": "Aşağıdakılardan hansı amortizasiya olunmur?",
+    "options": [
+      "Nəqliyyat vasitələri",
+      "Torpaq",
+      "Maşın və avadanlıqlar",
+      "Binalar"
+    ],
+    "answer": 1,
+    "explain": "Torpaq amortizasiya olunmayan aktivlər sırasındadır, çünki köhnəlməyə məruz qalmır."
+  },
+  {
+    "id": 5,
+    "diff": "asan",
+    "q": "İncəsənət əsərləri amortizasiya olunurmu?",
+    "options": [
+      "Bəli, 10% norma ilə",
+      "Bəli, 20% norma ilə",
+      "Xeyr, amortizasiya olunmur",
+      "Yalnız muzeylərdə olduqda amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "İncəsənət əsərləri köhnəlməyə məruz qalmayan aktivlər kimi amortizasiya olunmur."
+  },
+  {
+    "id": 6,
+    "diff": "orta",
+    "q": "Laboratoriyada tədris məqsədi ilə istifadə edilən avadanlıqlar amortizasiya olunurmu?",
+    "options": [
+      "Bəli, 20% norma ilə",
+      "Bəli, 25% norma ilə",
+      "Xeyr, amortizasiya olunmur",
+      "Yalnız 5 ildən sonra amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "Elmi-tədqiqat, tədris və təcrübə məqsədi üçün kabinetlərdə və laboratoriyalarda istifadə edilən avadanlıqlar, eksponatlar, nümunələr amortizasiya olunmur."
+  },
+  {
+    "id": 7,
+    "diff": "cetin",
+    "q": "\"Şərq\" fermer təsərrüfatı damazlıq inəklər saxlayır. Bu heyvanlar amortizasiya olunurmu?",
+    "options": [
+      "Bəli, iş heyvanları kimi 20% norma ilə",
+      "Bəli, digər əsas vəsaitlər kimi 20% norma ilə",
+      "Xeyr, məhsuldar heyvanlar amortizasiya olunmur",
+      "Yalnız 3 yaşdan sonra amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "Damazlıq inəklər, camışlar, döllük buğalar və digər məhsuldar heyvanlar amortizasiya olunmayan aktivlər sırasındadır."
+  },
+  {
+    "id": 8,
+    "diff": "orta",
+    "q": "Tam amortizasiya olunmuş əsas vəsait hələ də istismara yararlıdır. Bu aktiv üzrə amortizasiya hesablanırmı?",
+    "options": [
+      "Bəli, əlavə amortizasiya hesablanır",
+      "Bəli, yenidən tam amortizasiya başlayır",
+      "Xeyr, istismara yararlı olsa da amortizasiya hesablanmır",
+      "Yalnız yenidən qiymətləndirmədən sonra hesablanır"
+    ],
+    "answer": 2,
+    "explain": "Tam amortizasiya olunmuş əsas vəsaitlər, onlar istismara yararlı olduğu hallarda belə, artıq amortizasiya olunmur."
+  },
+  {
+    "id": 9,
+    "diff": "asan",
+    "q": "Konservasiya edilmiş əsas vəsaitlər amortizasiya olunurmu?",
+    "options": [
+      "Bəli, adi qaydada",
+      "Bəli, azaldılmış norma ilə",
+      "Xeyr, amortizasiya olunmur",
+      "Yalnız 1 il sonra amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "Konservasiya edilmiş əsas vəsaitlər amortizasiya olunmayan aktivlər sırasındadır."
+  },
+  {
+    "id": 10,
+    "diff": "orta",
+    "q": "Şirkət anbarında istismara verilməmiş yeni avadanlıq saxlayır. Bu avadanlıq üzrə amortizasiya hesablanırmı?",
+    "options": [
+      "Bəli, alındığı andan hesablanır",
+      "Bəli, anbara qoyulduğu andan hesablanır",
+      "Xeyr, istismara verilməyənə qədər amortizasiya olunmur",
+      "Yalnız 6 aydan sonra hesablanır"
+    ],
+    "answer": 2,
+    "explain": "İstismara verilməmiş anbarda olan əsas vəsaitlər amortizasiya olunmur. Amortizasiya yalnız istismara verildikdən sonra başlayır."
+  },
+  {
+    "id": 11,
+    "diff": "asan",
+    "q": "Binalar, tikililər və qurğular üzrə azalan qalıq metodu ilə maksimum illik amortizasiya norması neçə faizdir?",
+    "options": [
+      "10 faiz",
+      "7 faiz",
+      "20 faiz",
+      "25 faiz"
+    ],
+    "answer": 1,
+    "explain": "Torpaqların yaxşılaşdırılması üzrə kapitallaşdırılmış xərclər, binalar, tikililər və qurğular üzrə maksimum amortizasiya norması 7 faizdir."
+  },
+  {
+    "id": 12,
+    "diff": "asan",
+    "q": "Maşın və avadanlıqlar üzrə azalan qalıq metodu ilə maksimum amortizasiya norması neçə faizdir?",
+    "options": [
+      "7 faiz",
+      "10 faiz",
+      "20 faiz",
+      "25 faiz"
+    ],
+    "answer": 2,
+    "explain": "Maşınlar və avadanlıq üzrə maksimum amortizasiya norması 20 faizdir."
+  },
+  {
+    "id": 13,
+    "diff": "orta",
+    "q": "Yüksək texnologiyalar məhsulu olan hesablama texnikası üzrə azalan qalıq metodu ilə maksimum amortizasiya norması neçə faizdir?",
+    "options": [
+      "20 faiz",
+      "25 faiz",
+      "10 faiz",
+      "7 faiz"
+    ],
+    "answer": 1,
+    "explain": "Yüksək texnologiyalar məhsulu olan hesablama texnikası üzrə maksimum amortizasiya norması 25 faizdir."
+  },
+  {
+    "id": 14,
+    "diff": "asan",
+    "q": "Nəqliyyat vasitələri üzrə azalan qalıq metodu ilə maksimum amortizasiya norması neçə faizdir?",
+    "options": [
+      "20 faiz",
+      "7 faiz",
+      "25 faiz",
+      "10 faiz"
+    ],
+    "answer": 2,
+    "explain": "Nəqliyyat vasitələri üzrə maksimum amortizasiya norması 25 faizdir."
+  },
+  {
+    "id": 15,
+    "diff": "orta",
+    "q": "İş heyvanları üzrə azalan qalıq metodu ilə maksimum amortizasiya norması neçə faizdir?",
+    "options": [
+      "25 faiz",
+      "20 faiz",
+      "10 faiz",
+      "7 faiz"
+    ],
+    "answer": 1,
+    "explain": "İş heyvanları üzrə maksimum amortizasiya norması 20 faizdir. Diqqət: iş heyvanları ilə məhsuldar heyvanları qarışdırmayın — məhsuldar heyvanlar amortizasiya olunmur."
+  },
+  {
+    "id": 16,
+    "diff": "cetin",
+    "q": "Geoloji-kəşfiyyat işlərinə çəkilən xərclər üzrə azalan qalıq metodu ilə maksimum amortizasiya norması neçə faizdir?",
+    "options": [
+      "20 faiz",
+      "7 faiz",
+      "25 faiz",
+      "10 faiz"
+    ],
+    "answer": 2,
+    "explain": "Geoloji-kəşfiyyat işlərinə və təbii ehtiyatların hasilatına hazırlıq işlərinə çəkilən xərclər üzrə maksimum amortizasiya norması 25 faizdir."
+  },
+  {
+    "id": 17,
+    "diff": "orta",
+    "q": "İstifadə müddəti məlum olmayan qeyri-maddi aktivlər üzrə amortizasiya norması neçə faizdir?",
+    "options": [
+      "20 faiz",
+      "25 faiz",
+      "7 faiz",
+      "10 faiz"
+    ],
+    "answer": 3,
+    "explain": "İstifadə müddəti məlum olmayan qeyri-maddi aktivlər üçün amortizasiya norması 10 faizdir."
+  },
+  {
+    "id": 18,
+    "diff": "cetin",
+    "q": "Şirkətin 8 illik lisenziyası var. Bu qeyri-maddi aktiv necə amortizasiya olunur?",
+    "options": [
+      "Hər il 10% norma ilə",
+      "Hər il 12.5% (8 ilə bölünərək mütənasib)",
+      "Hər il 20% norma ilə",
+      "Amortizasiya olunmur"
+    ],
+    "answer": 1,
+    "explain": "İstifadə müddəti məlum olan qeyri-maddi aktivlər illər üzrə istifadə müddətinə mütənasib məbləğlərlə amortizasiya olunur. 8 illik lisenziya hər il 12.5% (100%/8 il) amortizasiya olunur."
+  },
+  {
+    "id": 19,
+    "diff": "asan",
+    "q": "Digər əsas vəsaitlər (yuxarıdakı kateqoriyalara aid olmayanlar) üzrə azalan qalıq metodu ilə maksimum amortizasiya norması neçə faizdir?",
+    "options": [
+      "7 faiz",
+      "10 faiz",
+      "20 faiz",
+      "25 faiz"
+    ],
+    "answer": 2,
+    "explain": "Digər əsas vəsaitlər üzrə maksimum amortizasiya norması 20 faizdir."
+  },
+  {
+    "id": 20,
+    "diff": "orta",
+    "q": "Düz xətt metodu ilə binalar, tikililər və qurğular neçə il ərzində amortizasiya olunur?",
+    "options": [
+      "14 il",
+      "29 il",
+      "44 il",
+      "19 il"
+    ],
+    "answer": 2,
+    "explain": "Düz xətt metodu ilə torpaqların yaxşılaşdırılması, binalar, tikililər və qurğular 44 il ərzində amortizasiya olunur."
+  },
+  {
+    "id": 21,
+    "diff": "orta",
+    "q": "Düz xətt metodu ilə maşın və avadanlıqlar neçə il ərzində amortizasiya olunur?",
+    "options": [
+      "44 il",
+      "14 il",
+      "11 il",
+      "9 il"
+    ],
+    "answer": 1,
+    "explain": "Düz xətt metodu ilə maşın və avadanlıqlar 14 il ərzində amortizasiya olunur."
+  },
+  {
+    "id": 22,
+    "diff": "cetin",
+    "q": "Düz xətt metodu ilə hava nəqliyyatı vasitəsi neçə il ərzində amortizasiya olunur?",
+    "options": [
+      "14 il",
+      "19 il",
+      "29 il",
+      "9 il"
+    ],
+    "answer": 2,
+    "explain": "Düz xətt metodu ilə hava, dəmiryol və su nəqliyyatı vasitələri 29 il ərzində amortizasiya olunur."
+  },
+  {
+    "id": 23,
+    "diff": "cetin",
+    "q": "Şirkət idman motosikletləri almışdır. Düz xətt metodu ilə bu vasitələr neçə il ərzində amortizasiya olunur?",
+    "options": [
+      "14 il",
+      "19 il",
+      "9 il",
+      "29 il"
+    ],
+    "answer": 2,
+    "explain": "İstehsalat, idman maşınları, idman motosikletləri, idman velosipedləri və bu kimi idman nəqliyyat vasitələri düz xətt metodu ilə 9 il ərzində amortizasiya olunur."
+  },
+  {
+    "id": 24,
+    "diff": "orta",
+    "q": "Düz xətt metodu ilə xidməti nəqliyyat vasitələri neçə il ərzində amortizasiya olunur?",
+    "options": [
+      "14 il",
+      "19 il",
+      "9 il",
+      "29 il"
+    ],
+    "answer": 1,
+    "explain": "Düz xətt metodu ilə xidməti nəqliyyat vasitələri 19 il ərzində amortizasiya olunur."
+  },
+  {
+    "id": 25,
+    "diff": "orta",
+    "q": "Düz xətt metodu ilə avtonəqliyyat vasitələri neçə il ərzində amortizasiya olunur?",
+    "options": [
+      "9 il",
+      "14 il",
+      "19 il",
+      "29 il"
+    ],
+    "answer": 1,
+    "explain": "Düz xətt metodu ilə avtonəqliyyat vasitələri 14 il ərzində amortizasiya olunur."
+  },
+  {
+    "id": 26,
+    "diff": "asan",
+    "q": "Mikro sahibkarlıq subyektləri amortizasiya normalarına hansı əmsalı tətbiq edə bilər?",
+    "options": [
+      "1.5 əmsal",
+      "2 əmsal",
+      "2.5 əmsal",
+      "3 əmsal"
+    ],
+    "answer": 1,
+    "explain": "Mikro sahibkarlıq subyektləri amortizasiya ayırmalarını müəyyən edilmiş normalara 2 əmsal tətbiq etməklə gəlirdən çıxa bilər."
+  },
+  {
+    "id": 27,
+    "diff": "asan",
+    "q": "Kiçik sahibkarlıq subyektləri amortizasiya normalarına hansı əmsalı tətbiq edə bilər?",
+    "options": [
+      "1.5 əmsal",
+      "2 əmsal",
+      "1.25 əmsal",
+      "3 əmsal"
+    ],
+    "answer": 0,
+    "explain": "Kiçik sahibkarlıq subyektləri amortizasiya ayırmalarını müəyyən edilmiş normalara 1.5 əmsal tətbiq etməklə gəlirdən çıxa bilər."
+  },
+  {
+    "id": 28,
+    "diff": "cetin",
+    "q": "Mikro sahibkar maşın almışdır. Standart norma 20% olduqda, bu sahibkar maksimum neçə faiz amortizasiya ayırması edə bilər?",
+    "options": [
+      "20 faiz",
+      "30 faiz",
+      "40 faiz",
+      "50 faiz"
+    ],
+    "answer": 2,
+    "explain": "Mikro sahibkar 2 əmsal tətbiq edə bilər. 20% × 2 = 40%. Beləliklə, maksimum 40% amortizasiya ayırması mümkündür."
+  },
+  {
+    "id": 29,
+    "diff": "cetin",
+    "q": "Kiçik sahibkar bina almışdır. Standart norma 7% olduqda, bu sahibkar maksimum neçə faiz amortizasiya ayırması edə bilər?",
+    "options": [
+      "7 faiz",
+      "10.5 faiz",
+      "14 faiz",
+      "21 faiz"
+    ],
+    "answer": 1,
+    "explain": "Kiçik sahibkar 1.5 əmsal tətbiq edə bilər. 7% × 1.5 = 10.5%. Beləliklə, maksimum 10.5% amortizasiya ayırması mümkündür."
+  },
+  {
+    "id": 30,
+    "diff": "orta",
+    "q": "Azalan qalıq dəyəri metodu ilə amortizasiya ayırmaları necə hesablanır?",
+    "options": [
+      "İlkin dəyər × amortizasiya norması",
+      "Vergi ilinin sonuna qalıq dəyəri × amortizasiya norması",
+      "Orta illik dəyər × amortizasiya norması",
+      "Bazar dəyəri × amortizasiya norması"
+    ],
+    "answer": 1,
+    "explain": "Azalan qalıq dəyəri metodu ilə amortizasiya ayırmaları hər kateqoriyaya aid əsas vəsaitlərin vergi ilinin sonuna qalıq dəyərinə amortizasiya normasını tətbiq etməklə hesablanır."
+  },
+  {
+    "id": 31,
+    "diff": "orta",
+    "q": "Azalan qalıq metodu ilə tikililər üzrə amortizasiya necə aparılır?",
+    "options": [
+      "Bütün tikililər birlikdə qrup halında",
+      "Hər tikili üzrə ayrılıqda",
+      "Kateqoriya üzrə birlikdə",
+      "Yalnız ən böyük tikili üzrə"
+    ],
+    "answer": 1,
+    "explain": "Azalan qalıq dəyəri metodu ilə amortizasiya ayırmaları binalar, tikililər və qurğular üçün hər tikili üzrə ayrılıqda aparılır."
+  },
+  {
+    "id": 32,
+    "diff": "orta",
+    "q": "Düz xətt metodu ilə amortizasiya ayırmaları necə aparılır?",
+    "options": [
+      "Kateqoriya üzrə birlikdə",
+      "Hər bir amortizasiya olunan aktiv üzrə ayrılıqda",
+      "Bütün aktivlər birlikdə",
+      "Yalnız ən böyük aktiv üzrə"
+    ],
+    "answer": 1,
+    "explain": "Düz xətt metodu ilə amortizasiya ayırmaları hər bir amortizasiya olunan aktiv üzrə ayrılıqda aparılır."
+  },
+  {
+    "id": 33,
+    "diff": "cetin",
+    "q": "Şirkət əsas vəsaitini 50,000 manata satmışdır. Əsas vəsaitin qalıq dəyəri 35,000 manatdır. Vergi baxımından nəticə necə olur?",
+    "options": [
+      "50,000 manat gəlirə daxil edilir",
+      "15,000 manat fərq gəlirə daxil edilir",
+      "35,000 manat gəlirdən çıxılır",
+      "Heç bir vergi nəticəsi yaranmır"
+    ],
+    "answer": 1,
+    "explain": "Əsas vəsaitin təqdim edilməsindən əldə olunan məbləğ (50,000) qalıq dəyərindən (35,000) artıq olduqda, yaranmış fərq (15,000) gəlirə daxil edilir."
+  },
+  {
+    "id": 34,
+    "diff": "cetin",
+    "q": "Şirkət əsas vəsaitini 20,000 manata satmışdır. Əsas vəsaitin qalıq dəyəri 28,000 manatdır. Vergi baxımından nəticə necə olur?",
+    "options": [
+      "20,000 manat gəlirə daxil edilir",
+      "28,000 manat gəlirdən çıxılır",
+      "8,000 manat fərq gəlirdən çıxılır",
+      "Heç bir vergi nəticəsi yaranmır"
+    ],
+    "answer": 2,
+    "explain": "Əsas vəsaitin təqdim edilməsindən əldə olunan məbləğ (20,000) qalıq dəyərindən (28,000) az olduqda, yaranmış fərq (8,000) gəlirdən çıxılır."
+  },
+  {
+    "id": 35,
+    "diff": "orta",
+    "q": "Azalan qalıq metodu ilə ilin sonuna əsas vəsaitin qalıq dəyəri 400 manatdır. Bu məbləğ necə uçota alınır?",
+    "options": [
+      "Növbəti il amortizasiya davam edir",
+      "Qalıq dəyəri tam məbləğdə gəlirdən çıxılır",
+      "Qalıq dəyəri gəlirə daxil edilir",
+      "Heç bir əməliyyat aparılmır"
+    ],
+    "answer": 1,
+    "explain": "Azalan qalıq metodu ilə ilin sonuna əsas vəsaitin qalıq dəyəri 500 manatdan az olduqda, qalıq dəyərinin məbləği tam olaraq gəlirdən çıxılır."
+  },
+  {
+    "id": 36,
+    "diff": "cetin",
+    "q": "Əsas vəsaitin ilkin dəyəri 100,000 manat, qalıq dəyəri 4,500 manatdır. Bu qalıq dəyəri gəlirdən çıxıla bilərmi?",
+    "options": [
+      "Bəli, çünki 500 manatdan azdır",
+      "Bəli, çünki ilkin dəyərin 5%-dən azdır",
+      "Xeyr, çünki hər iki şərtə uyğun gəlmir",
+      "Xeyr, çünki 500 manatdan çoxdur"
+    ],
+    "answer": 1,
+    "explain": "Qalıq dəyəri 500 manatdan və ya ilkin dəyərin 5%-dən az olduqda gəlirdən çıxılır. 100,000-in 5%-i = 5,000. Qalıq 4,500 < 5,000 olduğundan, çıxılır."
+  },
+  {
+    "id": 37,
+    "diff": "cetin",
+    "q": "Əsas vəsaitin ilkin dəyəri 8,000 manat, qalıq dəyəri 450 manatdır. Bu qalıq dəyəri gəlirdən çıxıla bilərmi?",
+    "options": [
+      "Bəli, çünki 500 manatdan azdır",
+      "Bəli, çünki ilkin dəyərin 5%-dən azdır",
+      "Hər iki səbəbə görə çıxılır",
+      "Xeyr, çıxılmır"
+    ],
+    "answer": 2,
+    "explain": "Qalıq dəyəri 450 manat həm 500 manatdan azdır, həm də ilkin dəyərin 5%-dən (8,000 × 5% = 400) çoxdur, lakin birinci şərtə uyğun olduğu üçün çıxılır."
+  },
+  {
+    "id": 38,
+    "diff": "orta",
+    "q": "Dövlət müəssisəsinə dövlət büdcəsindən investisiya xərcləri ayrılıb və bu vəsaitlə aktiv alınıb. Amortizasiyanın neçə faizi gəlirdən çıxılır?",
+    "options": [
+      "100 faizi",
+      "75 faizi",
+      "50 faizi",
+      "40 faizi"
+    ],
+    "answer": 3,
+    "explain": "Dövlət büdcəsinin investisiya xərclərindən dövlət müəssisələrinə ayrılmış vəsaitlər hesabına alınan aktivlər üzrə hesablanmış amortizasiyanın yalnız 40 faizi gəlirdən çıxılır."
+  },
+  {
+    "id": 39,
+    "diff": "cetin",
+    "q": "Dövlət müəssisəsi büdcə investisiyası ilə avadanlıq alıb. İllik amortizasiya 10,000 manat hesablanıb. Gəlirdən neçə manat çıxılır?",
+    "options": [
+      "10,000 manat",
+      "6,000 manat",
+      "4,000 manat",
+      "7,500 manat"
+    ],
+    "answer": 2,
+    "explain": "Dövlət investisiyası ilə alınan aktivlər üzrə amortizasiyanın yalnız 40%-i çıxılır. 10,000 × 40% = 4,000 manat."
+  },
+  {
+    "id": 40,
+    "diff": "orta",
+    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyicisi seçdiyi amortizasiya metodunu nə qədər müddət ərzində dəyişdirə bilmir?",
+    "options": [
+      "1 il",
+      "2 il",
+      "3 il",
+      "5 il"
+    ],
+    "answer": 2,
+    "explain": "Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri tərəfindən seçilmiş amortizasiya metodu 3 il ərzində dəyişdirilmir."
+  },
+  {
+    "id": 41,
+    "diff": "orta",
+    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyicisi seçdiyi metod barədə vergi orqanına nə vaxt məlumat verməlidir?",
+    "options": [
+      "Yanvar ayının 15-dək",
+      "Mart ayının 31-dək",
+      "Aprel ayının 15-dək",
+      "May ayının 1-dək"
+    ],
+    "answer": 2,
+    "explain": "Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri amortizasiya metodunu seçir və aprel ayının 15-dək bu barədə vergi orqanına məlumat verir."
+  },
+  {
+    "id": 42,
+    "diff": "cetin",
+    "q": "Üfüqi monitorinqə qəbul edilən şirkət aprel ayının 10-da ləğv edilib. Həmin il hansı amortizasiya metodu tətbiq edilir?",
+    "options": [
+      "Şirkət özü seçir",
+      "Yalnız azalan qalıq metodu",
+      "Yalnız düz xətt metodu",
+      "Əvvəlki ildəki amortizasiya metodu"
+    ],
+    "answer": 3,
+    "explain": "İl ərzində aprel ayının 15-dək ləğv edilən vergi ödəyiciləri tərəfindən əvvəlki ildəki amortizasiya metodu tətbiq edilir."
+  },
+  {
+    "id": 43,
+    "diff": "cetin",
+    "q": "Üfüqi monitorinqə qəbul edilən şirkət azalan qalıq metodundan düz xətt metoduna keçir. İllik amortizasiya necə hesablanır?",
+    "options": [
+      "İlkin dəyər / istifadə müddəti",
+      "Keçid tarixinə qalıq dəyəri / qalan istifadə müddəti",
+      "Qalıq dəyəri × amortizasiya norması",
+      "İlkin dəyər × amortizasiya norması"
+    ],
+    "answer": 1,
+    "explain": "Azalan qalıq metodundan düz xətt metoduna keçid zamanı illik amortizasiya əsas vəsaitlərin keçid tarixinə olan qalıq dəyərinin həmin tarixə qalan istifadə müddətinə bölünməsi ilə hesablanır."
+  },
+  {
+    "id": 44,
+    "diff": "orta",
+    "q": "Düz xətt metodu ilə illik amortizasiya məbləğləri necə hesablanır?",
+    "options": [
+      "Qalıq dəyəri / istifadə müddəti",
+      "İlkin dəyər / istifadə müddəti",
+      "Qalıq dəyəri × norma faizi",
+      "İlkin dəyər × norma faizi"
+    ],
+    "answer": 1,
+    "explain": "Düz xətt metodu ilə illik amortizasiya məbləğləri əsas vəsaitlərin ilkin dəyərinin müəyyən olunmuş istifadə müddətlərinə bölünməsi ilə hesablanır."
+  },
+  {
+    "id": 45,
+    "diff": "cetin",
+    "q": "Düz xətt metodu tətbiq edilən şirkətdə əsaslı təmir xərcləri çəkilib. Bu xərclər amortizasiya baxımından necə nəzərə alınır?",
+    "options": [
+      "Birbaşa xərc kimi gəlirdən çıxılır",
+      "Ayrıca aktiv kimi amortizasiya olunur",
+      "Əsas vəsaitin ilkin dəyərinə əlavə edilir və qalan müddətə bölünür",
+      "Heç bir şəkildə nəzərə alınmır"
+    ],
+    "answer": 2,
+    "explain": "Düz xətt metodunda əsaslı təmir xərcləri və cari təmir xərclərinin məhdudlaşdırmadan artıq hissəsi ilkin dəyərə əlavə edilir və qalan istifadə müddətinə bölünərək gəlirdən çıxılır."
+  },
+  {
+    "id": 46,
+    "diff": "cetin",
+    "q": "Vergi ödəyicisi üfüqi monitorinqdən çıxarıldıqda həmin hesabat ilində amortizasiya necə hesablanır?",
+    "options": [
+      "Düz xətt metodu ilə",
+      "Azalan qalıq dəyəri metodu ilə",
+      "Əvvəlki metodla davam edilir",
+      "Heç bir amortizasiya hesablanmır"
+    ],
+    "answer": 1,
+    "explain": "Vergi ödəyicisində üfüqi monitorinqin keçirilməsi dayandırıldıqda və ya üfüqi monitorinqdən çıxarıldıqda həmin hesabat ilində amortizasiya ayırmaları azalan qalıq dəyəri metoduna uyğun hesablanır."
+  },
+  {
+    "id": 47,
+    "diff": "cetin",
+    "q": "Düz xətt metodunda əsas vəsaitlərin yenidən qiymətləndirilməsindən yaranan artım amortizasiya bazasına daxil edilirmi?",
+    "options": [
+      "Bəli, tam daxil edilir",
+      "Bəli, 50%-i daxil edilir",
+      "Xeyr, ilkin dəyərə əlavə olunmur",
+      "Yalnız vergi orqanının razılığı ilə"
+    ],
+    "answer": 2,
+    "explain": "Əsas vəsaitlərin yenidən qiymətləndirilməsindən yaranan artım (müsbət fərq) amortizasiya hesablanması məqsədləri üçün əsas vəsaitlərin ilkin dəyərinə əlavə olunmur."
+  },
+  {
+    "id": 48,
+    "diff": "orta",
+    "q": "Heyvanxanada olan heyvanat aləminin eksponatları amortizasiya olunurmu?",
+    "options": [
+      "Bəli, iş heyvanları kimi",
+      "Bəli, digər əsas vəsaitlər kimi",
+      "Xeyr, amortizasiya olunmur",
+      "Yalnız nadir növlər amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "Heyvanxanalarda və digər analoji müəssisələrdə olan heyvanat aləminin eksponatları amortizasiya olunmayan aktivlər sırasındadır."
+  },
+  {
+    "id": 49,
+    "diff": "orta",
+    "q": "İstismar vaxtı çatmayan çoxillik əkmələr amortizasiya olunurmu?",
+    "options": [
+      "Bəli, 10% norma ilə",
+      "Bəli, 7% norma ilə",
+      "Xeyr, istismar vaxtı çatanadək amortizasiya olunmur",
+      "Yalnız 3-cü ildən amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "İstismar vaxtı çatmayan çoxillik əkmələr amortizasiya olunmayan aktivlər sırasındadır. Amortizasiya yalnız istismar vaxtı çatdıqdan sonra başlaya bilər."
+  },
+  {
+    "id": 50,
+    "diff": "orta",
+    "q": "Kitabxana fondları amortizasiya olunurmu?",
+    "options": [
+      "Bəli, qeyri-maddi aktivlər kimi",
+      "Bəli, digər əsas vəsaitlər kimi",
+      "Xeyr, amortizasiya olunmur",
+      "Yalnız elektron kitablar amortizasiya olunur"
+    ],
+    "answer": 2,
+    "explain": "Kitabxana fondları, kinofondlar (video, audio, foto), səhnə rekvizitləri, muzey sərvətləri amortizasiya olunmayan aktivlər sırasındadır."
+  }
+]
