@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Maddə 107–113 — Dərs | Çıxılan və çıxılmayan xərclər</title>
+  <style>
+:root {
+  --bg: #0c1f18;
+  --bg-2: #143528;
+  --surface: #1a4333;
+  --surface-2: #21543f;
+  --text: #f2f7f4;
+  --muted: #a8c4b6;
+  --accent: #3ecf8e;
+  --accent-dim: #2a9d68;
+  --danger: #ff6b6b;
+  --warn: #f0c14b;
+  --blue: #5b9cf0;
+  --purple: #a78bfa;
+  --radius: 16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: linear-gradient(180deg, var(--bg) 0%, #081510 100%);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--safe-b) + 40px);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(12, 31, 24, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  margin: -20px -16px 24px;
+  border-bottom: 1px solid rgba(62, 207, 142, 0.2);
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 196, 182, 0.3);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.header-title h1 { font-size: 1.1rem; font-weight: 700; }
+.header-title p { font-size: 0.8rem; color: var(--muted); }
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse 100% 70% at 50% 0%, #1e5c44 0%, transparent 60%);
+  margin: -24px -16px 32px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; margin-bottom: 12px; }
+.hero p { color: var(--muted); font-size: 1.05rem; }
+
+.toc {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 40px;
+}
+
+.toc h2 { font-size: 1.1rem; margin-bottom: 16px; }
+.toc-list { list-style: none; display: grid; gap: 8px; }
+.toc-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(62, 207, 142, 0.05);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+.toc-list a:hover { background: rgba(62, 207, 142, 0.12); }
+.toc-num {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  color: #042015;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.section { margin-bottom: 48px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
+}
+.section-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+.section-icon.green { background: linear-gradient(135deg, #3ecf8e 0%, #2a9d68 100%); }
+.section-icon.blue { background: linear-gradient(135deg, #5b9cf0 0%, #3d6eb8 100%); }
+.section-icon.yellow { background: linear-gradient(135deg, #f0c14b 0%, #d4a437 100%); }
+.section-icon.purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); }
+.section-icon.red { background: linear-gradient(135deg, #ff6b6b 0%, #dc2626 100%); }
+.section-header h2 { font-size: 1.4rem; font-weight: 700; }
+
+/* Tables */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  border: 1px solid rgba(62, 207, 142, 0.2);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+thead { background: var(--surface); }
+th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid rgba(62, 207, 142, 0.3);
+}
+td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) { background: rgba(62, 207, 142, 0.03); }
+
+tr.clickable { cursor: pointer; transition: background 0.15s; }
+tr.clickable:hover { background: rgba(62, 207, 142, 0.08); }
+tr.clickable td:first-child { position: relative; padding-left: 28px; }
+tr.clickable td:first-child::before {
+  content: '💡';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badge-full { background: rgba(62, 207, 142, 0.15); color: var(--accent); }
+.badge-limit { background: rgba(91, 156, 240, 0.15); color: var(--blue); }
+.badge-percent { background: rgba(240, 193, 75, 0.15); color: var(--warn); }
+.badge-time { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+
+.amount {
+  display: inline-block;
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.highlight-box {
+  padding: 20px;
+  border-radius: var(--radius);
+  margin: 20px 0;
+}
+.highlight-box.tip { background: rgba(62, 207, 142, 0.1); border-left: 4px solid var(--accent); }
+.highlight-box.warning { background: rgba(240, 193, 75, 0.1); border-left: 4px solid var(--warn); }
+.highlight-box.important { background: rgba(255, 107, 107, 0.1); border-left: 4px solid var(--danger); }
+.highlight-box h4 { font-size: 0.95rem; margin-bottom: 8px; }
+.highlight-box p { color: var(--muted); font-size: 0.9rem; }
+
+.info-card {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.15);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.info-card h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+.info-card p { color: var(--muted); margin-bottom: 12px; }
+
+.styled-list { list-style: none; margin: 16px 0; }
+.styled-list li {
+  padding: 10px 14px 10px 40px;
+  position: relative;
+  background: rgba(62, 207, 142, 0.03);
+  margin-bottom: 6px;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+}
+.styled-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 14px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cta-section {
+  background: linear-gradient(135deg, #1e5c44 0%, #143528 100%);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-top: 48px;
+}
+.cta-section h3 { font-size: 1.4rem; margin-bottom: 12px; }
+.cta-section p { color: var(--muted); margin-bottom: 24px; }
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #042015;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(168, 196, 182, 0.35);
+  margin-left: 12px;
+}
+
+footer { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 0.85rem; }
+footer a { color: var(--accent); text-decoration: none; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.modal-overlay.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.3);
+  border-radius: 20px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 20px;
+  border-bottom: 1px solid rgba(62, 207, 142, 0.15);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.modal-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  background: rgba(62, 207, 142, 0.15);
+  flex-shrink: 0;
+}
+
+.modal-title { flex: 1; }
+.modal-title h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.modal-title .madde { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-body { padding: 20px; }
+
+.modal-section { margin-bottom: 20px; }
+.modal-section:last-child { margin-bottom: 0; }
+
+.modal-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.modal-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.modal-detail {
+  background: rgba(255, 107, 107, 0.08);
+  border-left: 3px solid var(--danger);
+  padding: 12px 14px;
+  border-radius: 0 10px 10px 0;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #ffa8a8;
+}
+
+.example-box {
+  background: rgba(91, 156, 240, 0.08);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+}
+.example-box .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.example-box p { font-size: 0.88rem; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.example-box p:last-child { margin-bottom: 0; }
+
+.calc-box {
+  background: rgba(62, 207, 142, 0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+.calc-row:last-child {
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(62, 207, 142, 0.3);
+}
+
+@media (max-width: 600px) {
+  .table-wrapper { font-size: 0.8rem; }
+  th, td { padding: 10px 12px; }
+  .btn { display: block; margin: 8px 0; }
+  .btn-ghost { margin-left: 0; }
+}
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="back-btn">←</a>
+      <div class="header-title">
+        <h1>Maddə 107–113 — Dərs</h1>
+        <p>Oxu → əzbərlə → misalla bağla → imtahana keç</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <span class="hero-badge">FƏSİL X · İMTAHANA HAZIRLIQ</span>
+      <h1>Gəlirdən çıxılan və çıxılmayan xərclər</h1>
+      <p>Maddə 107–113 · praktiki izah, yadda saxlama qaydaları və misallar</p>
+    </section>
+
+    <nav class="toc">
+      <h2>📑 Mündəricat</h2>
+      <ul class="toc-list">
+        <li><a href="#xerite"><span class="toc-num">0</span> Böyük xəritə (əvvəl bunu oxu)</a></li>
+        <li><a href="#m107"><span class="toc-num">1</span> Tətbiq sahəsi</a></li>
+        <li><a href="#m108"><span class="toc-num">2</span> Çıxılan xərclər</a></li>
+        <li><a href="#m109"><span class="toc-num">3</span> Çıxılmayan xərclər</a></li>
+        <li><a href="#m110"><span class="toc-num">4</span> Faiz məhdudiyyətləri</a></li>
+        <li><a href="#m111"><span class="toc-num">5</span> Ümidsiz borclar</a></li>
+        <li><a href="#m112"><span class="toc-num">6</span> Sığorta ehtiyatları</a></li>
+        <li><a href="#m113"><span class="toc-num">7</span> Elmi tədqiqat xərcləri</a></li>
+        <li><a href="#ezber"><span class="toc-num">8</span> Əzbərləmə kartları</a></li>
+        <li><a href="#imtahan"><span class="toc-num">9</span> İmtahan rejiminə keç</a></li>
+      </ul>
+    </nav>
+
+    <!-- 0 BIG MAP -->
+    <section id="xerite" class="section">
+      <div class="section-header">
+        <div class="section-icon green">🗺</div>
+        <h2>Böyük xəritə — bir baxışda</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>Bu blok nə öyrədir?</h3>
+        <p>Mənfəət (və ya gəlir) hesablayarkən <strong>hansı xərci çıxa bilərsən, hansını yox</strong>. Əvvəl “çıxılır” qaydalarını öyrən, sonra “çıxılmır” siyahısını, sonra xüsusi həddləri (faiz, 2%, ümidsiz borc).</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Mövzu</th><th>Əsas fikir</th><th>Yadda saxla</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>107</strong></td><td>Həm gəlir, həm mənfəət vergisinə aiddir</td><td>İki vergi, bir fəsil</td></tr>
+            <tr><td><strong>108</strong></td><td>Gəlirlə bağlı xərclər çıxılır (şərtlə)</td><td>Sənəd + norma</td></tr>
+            <tr><td><strong>109</strong></td><td>Bir sıra xərclər çıxılmır</td><td>Kapital, sosial, 2% hədd</td></tr>
+            <tr><td><strong>110</strong></td><td>Faiz çıxılmasına limit</td><td>125% və 2× aktiv</td></tr>
+            <tr><td><strong>111</strong></td><td>Ümidsiz borc çıxıla bilər</td><td>Gəlirə düşüb + silinib</td></tr>
+            <tr><td><strong>112</strong></td><td>Sığorta ehtiyat ayırması</td><td>Yalnız sığorta şirkəti</td></tr>
+            <tr><td><strong>113</strong></td><td>Elmi tədqiqat xərci çıxılır</td><td>Amma əsas vəsait istisna</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>🧠 Əzbərləmə düsturu</h4>
+        <p><strong>108 = çıxılır</strong> · <strong>109 = çıxılmır</strong> · <strong>110 = faizə əyləc</strong> · <strong>111–112 = ehtiyat/borc istisnaları</strong> · <strong>113 = elm, amma maşın yox</strong></p>
+      </div>
+    </section>
+
+    <!-- 107 -->
+    <section id="m107" class="section">
+      <div class="section-header">
+        <div class="section-icon blue">1</div>
+        <h2>Tətbiq sahəsi</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>Sadə dilə</h3>
+        <p>Bu fəsilin xərc qaydaları yalnız bir vergiyə aid deyil. Həm <strong>fiziki şəxsin gəlir vergisi</strong>, həm də <strong>hüquqi şəxsin mənfəət vergisi</strong> üçün işləyir.</p>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>✅ İmtahan tələsi</h4>
+        <p>“Yalnız fiziki şəxslərə aiddir” variantı səhvdir. MMC də eyni fəsil qaydalarından istifadə edir.</p>
+      </div>
+    </section>
+
+    <!-- 108 -->
+    <section id="m108" class="section">
+      <div class="section-header">
+        <div class="section-icon green">2</div>
+        <h2>Çıxılan xərclər (108)</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>Əsas qayda</h3>
+        <p>Qanunda “çıxılmayan” sayılanlar istisna olmaqla, <strong>gəliri əldə etmək üçün çəkilən bütün xərclər</strong> və <strong>qanuni icbari ödənişlər</strong> gəlirdən çıxılır.</p>
+        <p><strong>Şərt:</strong> xərc qanuni qaydada rəsmiləşdirilməlidir. Sənədsiz / qaydasız rəsmiləşdirmə = çıxılmağa yol verilmir.</p>
+      </div>
+
+      <h3 style="margin:24px 0 12px;color:var(--accent);">Rəsmiləşdirilməmiş mal + sanksiya</h3>
+      <div class="info-card">
+        <p>Malın alışı/mədaxili düzgün rəsmiləşdirilməyib və buna görə <strong>maliyyə sanksiyası tətbiq edilibsə</strong>, həmin malların vergi qaydaları ilə <strong>müəyyən edilən dəyəri</strong> çıxılan xərcə aid edilir.</p>
+        <div class="highlight-box warning" style="margin-top:12px;">
+          <h4>⚠️</h4>
+          <p>Sanksiya hələ yoxdursa, bu xüsusi çıxılma qaydası işləmir.</p>
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 12px;color:var(--accent);">Qarışıq fəaliyyət — uçot ayrılıqda</h3>
+      <div class="info-card">
+        <p>Eyni vaxtda varsa:</p>
+        <ul class="styled-list">
+          <li>vergiyə cəlb olunan əməliyyatlar</li>
+          <li>vergidən azad / cəlb olunmayan əməliyyatlar</li>
+          <li>qeyri-sahibkarlıq əməliyyatları</li>
+        </ul>
+        <p>→ gəlir və xərclərin uçotu <strong>ayrılıqda</strong> aparılmalıdır.</p>
+        <p style="margin-top:12px;"><strong>Bölüşdürülə bilməyən ümumi xərc</strong> (məs. ofis icarəsi) tam çıxılmır. Yalnız vergiyə cəlb olunan gəlirin ümumi gəlirdəki <strong>payı</strong> qədər çıxılır.</p>
+      </div>
+
+      <div class="example-box">
+        <div class="label">PRAKTİKİ MİSAL</div>
+        <p>Ümumi gəlir = 200 000 manat · vergiyə cəlb olunan = 80 000 · bölüşdürülə bilməyən xərc = 10 000</p>
+        <div class="calc-box">
+          <div class="calc-row"><span>Pay</span><span>80 000 ÷ 200 000 = 40%</span></div>
+          <div class="calc-row"><span>Çıxılan xərc</span><span>10 000 × 40% = 4 000</span></div>
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 12px;color:var(--accent);">Tikinti — dövlətə ayrılan sahə</h3>
+      <div class="info-card">
+        <p>Bina tikintisi ilə məşğul olan şəxs tikdiyi binadan dövlətə yaşayış və/və ya qeyri-yaşayış sahəsi ayırırsa, <strong>həmin sahələrə çəkilmiş məsrəflər</strong> gəlirdən çıxılan xərclərə aid edilir.</p>
+      </div>
+
+      <h3 style="margin:24px 0 12px;color:var(--accent);">Ezamiyyə (ölkə daxili)</h3>
+      <div class="info-card">
+        <ul class="styled-list">
+          <li>Təsdiqedici sənədlər lazımdır</li>
+          <li><strong>Gündəlik xərclər</strong> bu sənəd tələbindən istisna olunub</li>
+          <li>Çıxılma səlahiyyətli orqanın <strong>norması daxilindədir</strong></li>
+          <li>Mehmanxana sənədi yoxdursa → 1 günlük normasının mehmanxana hissəsinin <strong>50%-i</strong> çıxılır</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="label">PRAKTİKİ MİSAL — MEHMANXANA SƏNƏDSİZ</div>
+        <p>3 gün ezamiyyə · mehmanxana normasının 1 günlük hissəsi = 40 manat · sənəd yoxdur</p>
+        <div class="calc-box">
+          <div class="calc-row"><span>Gündə çıxılan</span><span>40 × 50% = 20</span></div>
+          <div class="calc-row"><span>3 gün</span><span>20 × 3 = 60 manat</span></div>
+        </div>
+      </div>
+
+      <div class="highlight-box important">
+        <h4>🔗 109 ilə bağla</h4>
+        <p>Normadan <strong>artıq</strong> ezamiyyə hissəsi çıxılmır (bu artıq “çıxılmayanlar” tərəfindədir).</p>
+      </div>
+
+      <h3 style="margin:24px 0 12px;color:var(--accent);">Təbii itki</h3>
+      <div class="info-card">
+        <p>Səlahiyyətli orqanın müəyyən etdiyi <strong>təbii itki normaları daxilində</strong> zayolma, xarabolma və bu kimi əskikgəlmələr gəlirdən çıxılır. Normasından artıq hissə bu qayda ilə çıxılmır.</p>
+      </div>
+    </section>
+
+    <!-- 109 -->
+    <section id="m109" class="section">
+      <div class="section-header">
+        <div class="section-icon red">3</div>
+        <h2>Çıxılmayan xərclər (109)</h2>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>🧠 Yadda saxlama: “9 qapı”</h4>
+        <p>109-da 9 əsas qapı var. Hər qapını bir cümlə ilə əzbərlə.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Nə çıxılmır?</th><th>İstisna / qeyd</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Əsas vəsait alış/quraşdırma + kapital xərclər</td><td>Birbaşa çıxılmır (amortizasiya ayrı mövzudur)</td></tr>
+            <tr><td>2</td><td>Qeyri-kommersiya xərcləri</td><td>—</td></tr>
+            <tr><td>3</td><td>İşçi/ailə sosial və əyləncə xərcləri</td><td>Ayrıca normalarla nəzərdə tutulanlar istisna</td></tr>
+            <tr><td>4</td><td>—</td><td>Fəaliyyət özü əyləncə/sosialdırsa → o xərclər ÇIXILIR</td></tr>
+            <tr><td>5</td><td>Fərdi istehlak / maaş alma xərcləri</td><td>Əmək haqqı kartı alışının xərci ÇIXILA BİLƏR</td></tr>
+            <tr><td>6</td><td>Sərbəst “ehtiyat” ayırmaları</td><td>Yalnız ümidsiz borc və sığorta ehtiyatı qaydaları ilə</td></tr>
+            <tr><td>7</td><td>Ezamiyyənin normadan artıq hissəsi</td><td>—</td></tr>
+            <tr><td>8</td><td>Bəzi alışlarda 2% hədddən artıq</td><td>Aşağıda ətraflı</td></tr>
+            <tr><td>9</td><td>Əmtəəsiz əməliyyat sənədi</td><td>Təsdiqedici sənəd sayılmır</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:24px 0 12px;color:var(--warn);">Əyləncə / sosial — iki tərəfli qayda</h3>
+      <div class="info-card">
+        <p><strong>Ümumi:</strong> işçilərin və ailə üzvlərinin sosial/əyləncə xərcləri çıxılmır.</p>
+        <p><strong>İstisna-məntiq:</strong> şirkətin sahibkarlıq fəaliyyəti özü əyləncə və ya sosial xarakter daşıyırsa (məs. əyləncə mərkəzi, restoran mühiti), <strong>bu fəaliyyət çərçivəsində</strong> çəkilən əyləncə/sosial xərclər çıxılır.</p>
+      </div>
+
+      <h3 style="margin:24px 0 12px;color:var(--warn);">2% hədd (çox düşən imtahan mövzusu)</h3>
+      <div class="info-card">
+        <p>Aşağıdakı alışlarda gəlirdən çıxılan xərcin yuxarı həddi:</p>
+        <p style="margin:12px 0;"><span class="amount">hər il üçün gəlir və xərclərin ən yüksəyinin 2%-i</span> (hər bir hal üzrə)</p>
+        <ul class="styled-list">
+          <li>Vergi orqanında uçotda olmayan fiziki şəxsdən <strong>alış aktı</strong> ilə mal</li>
+          <li>Vergi ödəyicisindən tələblərə cavab verən <strong>nəzarət-kassa çeki</strong> ilə mal</li>
+        </ul>
+        <p style="margin-top:12px;"><strong>Həddən yuxarı məbləğ çıxılmır.</strong></p>
+      </div>
+
+      <div class="highlight-box warning">
+        <h4>İstisna mallar (2% həddə düşmür)</h4>
+        <p>Qanunda göstərilən müəyyən mallar; qiymətli daş/metal və məmulatları; daşınmaz əmlak; avtomobil nəqliyyatı; daşınar əsas vəsaitlər.</p>
+      </div>
+
+      <div class="example-box">
+        <div class="label">PRAKTİKİ MİSAL — 2%</div>
+        <p>Gəlir 100 000 · xərc 80 000 · uçotda olmayan şəxsdən (istisna deyil) alış 5 000</p>
+        <div class="calc-box">
+          <div class="calc-row"><span>Ən yüksək</span><span>100 000</span></div>
+          <div class="calc-row"><span>2% hədd</span><span>2 000</span></div>
+          <div class="calc-row"><span>Çıxılan / çıxılmayan</span><span>2 000 çıxılır · 3 000 çıxılmır</span></div>
+        </div>
+      </div>
+
+      <div class="highlight-box important">
+        <h4>🛑 Əmtəəsiz əməliyyat</h4>
+        <p>Real mal/iş/xidmət olmayan əməliyyat üzrə alınmış sənəd xərci “təsdiq edən sənəd” sayılmır. Kağız varsa da, çıxılma üçün əsas deyil.</p>
+      </div>
+    </section>
+
+    <!-- 110 -->
+    <section id="m110" class="section">
+      <div class="section-header">
+        <div class="section-icon yellow">4</div>
+        <h2>Faizlərin çıxılması — məhdudiyyətlər (110)</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>Birinci əyləc: 125%</h3>
+        <p>Xaricdən alınmış borcların faizləri və qarşılıqlı asılı şəxslərin bir-birinə ödədiyi faizlər gəlirdən çıxılarkən:</p>
+        <ul class="styled-list">
+          <li>eyni valyuta</li>
+          <li>oxşar müddət</li>
+          <li>banklararası orta faiz səviyyəsinin <strong>125%-dən artıq olmamaqla</strong></li>
+        </ul>
+        <p style="margin-top:12px;">Hesablama metodunda <strong>ödənilməli</strong> faizlər nəzərə alınır. Hərrac yoxdursa → Mərkəzi Bankın dərc etdiyi banklararası orta səviyyə.</p>
+      </div>
+
+      <div class="example-box">
+        <div class="label">PRAKTİKİ MİSAL — 125%</div>
+        <p>Banklararası orta faiz = 8%</p>
+        <div class="calc-box">
+          <div class="calc-row"><span>Yuxarı hədd</span><span>8% × 125% = 10%</span></div>
+          <div class="calc-row"><span>Məna</span><span>10%-dən artıq faiz dərəcəsi çıxılmır</span></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Xüsusi şəxslərdən borc</h3>
+        <p>Vergi Məcəlləsində xüsusi qaydada tənzimlənən şəxslərdən alınmış borclara əlavə olaraq həmin xüsusi müddəalar da tətbiq edilir. Yalnız “125%-ə baxmaq” kifayət deyil.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>İkinci əyləc: 2 × xalis aktiv</h3>
+        <p>Xaricdən alınan borc (müəyyən istisnalar çıxmaqla) xalis aktivdən (kapitaldan) <strong>iki dəfədən çoxdursa</strong>, artıq hissəyə düşən faizlərin çıxılmasına yol verilmir.</p>
+        <p style="margin-top:12px;"><strong>Bu məhdudiyyətdən istisna:</strong></p>
+        <ul class="styled-list">
+          <li>xarici bank və kredit təşkilatlarının verdiyi borclar</li>
+          <li>xarici birjalarda ticarət olunan istiqrazlar üzrə borclar</li>
+        </ul>
+        <p style="margin-top:12px;"><strong>Heç aid edilmir:</strong> rezident banklar və kredit təşkilatları.</p>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>🧠 Əzbərlə</h4>
+        <p><strong>125%</strong> = “faiz nə qədər ola bilər?” · <strong>2× aktiv</strong> = “borc nə qədər ola bilər?” · Xarici bank/istiqraz = 2×-dən azad</p>
+      </div>
+    </section>
+
+    <!-- 111 -->
+    <section id="m111" class="section">
+      <div class="section-header">
+        <div class="section-icon purple">5</div>
+        <h2>Ümidsiz borclar (111)</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>İki şərt — ikisi də lazımdır</h3>
+        <ul class="styled-list">
+          <li><strong>Şərt 1:</strong> Mal/iş/xidmət üzrə gəlir əvvəllər sahibkarlığın ümumi gəlirinə daxil edilib</li>
+          <li><strong>Şərt 2:</strong> Mühasibat kitablarında dəyərsiz (dəyəri olmayan) borc kimi silinib</li>
+        </ul>
+        <p style="margin-top:12px;">Silinməmiş “ümidsiz” borc hələ çıxılmır. Gəlirə düşməmiş borc da çıxılmır.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Banklar üçün xüsusi yol</h3>
+        <p>Banklar və bank fəaliyyətinin ayrı-ayrı növlərini həyata keçirən kredit təşkilatları Mərkəzi Bankın aktiv təsnifatı qaydalarına görə yaratdıqları <strong>xüsusi ehtiyatları</strong> müəyyən qaydada gəlirdən çıxa bilər.</p>
+        <p style="margin-top:8px;"><strong>Müflis banklar</strong> da müəyyən qaydada xüsusi ehtiyat yaradıb çıxa bilər.</p>
+      </div>
+    </section>
+
+    <!-- 112 -->
+    <section id="m112" class="section">
+      <div class="section-header">
+        <div class="section-icon blue">6</div>
+        <h2>Ehtiyat sığorta fondları (112)</h2>
+      </div>
+
+      <div class="info-card">
+        <p><strong>Kim?</strong> Sığorta fəaliyyəti ilə məşğul olan hüquqi şəxs.</p>
+        <p><strong>Nə?</strong> Ehtiyat sığorta fondlarına ayırmalar.</p>
+        <p><strong>Necə?</strong> Qanunvericiliklə müəyyən edilmiş <strong>normalara uyğun</strong>.</p>
+      </div>
+
+      <div class="highlight-box warning">
+        <h4>⚠️</h4>
+        <p>Adi ticarət MMC “sığorta ehtiyatı” adı ilə ayırma edə bilməz. Bu hüquq sığorta şirkətinə aiddir. Ümumi ehtiyat ayırmaları da 109-da məhdudlaşdırılıb.</p>
+      </div>
+    </section>
+
+    <!-- 113 -->
+    <section id="m113" class="section">
+      <div class="section-header">
+        <div class="section-icon green">7</div>
+        <h2>Elmi tədqiqat və layihə-axtarış (113)</h2>
+      </div>
+
+      <div class="info-card">
+        <p><strong>Çıxılır:</strong> gəlir götürmək məqsədilə aparılan elmi tədqiqat, layihə-axtarış və təcrübə-konstruktor işlərinin xərcləri (əmək haqqı, xidmət və s.).</p>
+        <p style="margin-top:12px;"><strong>Çıxılmır (bu qayda ilə birbaşa):</strong></p>
+        <ul class="styled-list">
+          <li>əsas vəsaitlərin alınması və qurulması</li>
+          <li>kapital xarakterli digər xərclər</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="label">PRAKTİKİ MİSAL</div>
+        <p>Şirkət yeni məhsul üçün layihə-axtarış aparır: mühəndis maaşı + kənar laboratoriya xidməti + yeni laborator avadanlığı alır.</p>
+        <p><strong>Nəticə:</strong> maaş və xidmət çıxıla bilər; avadanlıq alışının birbaşa çıxılması istisna olunur.</p>
+      </div>
+    </section>
+
+    <!-- MEMORY CARDS -->
+    <section id="ezber" class="section">
+      <div class="section-header">
+        <div class="section-icon yellow">8</div>
+        <h2>Əzbərləmə kartları</h2>
+      </div>
+
+      <div class="info-card">
+        <h3>Rəqəmlər</h3>
+        <div class="table-wrapper" style="margin:0;border:none;">
+          <table>
+            <tr><td><span class="amount">50%</span></td><td>Mehmanxana sənədi yoxdursa — günlük mehmanxana normasının yarısı</td></tr>
+            <tr><td><span class="amount">125%</span></td><td>Faiz çıxılmasının banklararası orta üzrə yuxarı həddi</td></tr>
+            <tr><td><span class="amount">2%</span></td><td>Bəzi alışlarda çıxılan xərcin illik gəlir/xərc max-ına görə həddi</td></tr>
+            <tr><td><span class="amount">2×</span></td><td>Xaricdən borc / xalis aktiv — artıq hissəyə faiz çıxılmır</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Bəli / Xeyr sürət testi</h3>
+        <ul class="styled-list">
+          <li>Sənədsiz xərc çıxılır? → <strong>Xeyr</strong></li>
+          <li>Əsas vəsait alış birbaşa çıxılır? → <strong>Xeyr</strong></li>
+          <li>Əmək haqqı kartı alışının xərci çıxıla bilər? → <strong>Bəli</strong></li>
+          <li>Əmtəəsiz sənəd təsdiqedici sayılır? → <strong>Xeyr</strong></li>
+          <li>Ümidsiz borc silinmədən çıxılır? → <strong>Xeyr</strong></li>
+          <li>Sığorta ehtiyatı — yalnız sığorta hüquqi şəxsi? → <strong>Bəli</strong></li>
+          <li>Elmi tədqiqatda maşın/avadanlıq birbaşa çıxılır? → <strong>Xeyr</strong></li>
+          <li>Restoran öz əyləncə xərcini çıxa bilər? → <strong>Bəli (fəaliyyət çərçivəsində)</strong></li>
+        </ul>
+      </div>
+
+      <div class="highlight-box tip">
+        <h4>📅 20 dəqiqəlik təkrar planı</h4>
+        <p>1) Xəritəni oxu (3 dəq) → 2) 108 misallarını hesabla (5 dəq) → 3) 109 “9 qapı”nı səslə təkrar et (5 dəq) → 4) 110–113 kartlarını oxu (4 dəq) → 5) İmtahandan 10 sual (3 dəq)</p>
+      </div>
+    </section>
+
+    <section id="imtahan" class="cta-section">
+      <h3>Hazırsansa — imtahana keç</h3>
+      <p>80 sual · asan / orta / çətin · maddə nömrəsiz · praktiki ssenarilər</p>
+      <a href="imtahan-107-113.html" class="btn btn-primary">İmtahana başla</a>
+      <a href="index.html" class="btn btn-ghost">Əsas səhifə</a>
+    </section>
+
+    <footer>
+      <p>Vergi Məcəlləsi · Maddə 107–113 dərs vəsaiti · <a href="imtahan-107-113.html">İmtahan</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>

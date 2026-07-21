@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>VM Maddə 107–113 — İmtahan</title>
+  <style>
+:root {
+  --bg: #0c1f18;
+  --bg-2: #143528;
+  --surface: #1a4333;
+  --surface-2: #21543f;
+  --text: #f2f7f4;
+  --muted: #a8c4b6;
+  --accent: #3ecf8e;
+  --accent-dim: #2a9d68;
+  --danger: #ff6b6b;
+  --danger-bg: rgba(255, 107, 107, 0.15);
+  --ok: #3ecf8e;
+  --ok-bg: rgba(62, 207, 142, 0.15);
+  --warn: #f0c14b;
+  --radius: 16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --tap: 48px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, #1e5c44 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, #081510 100%);
+  color: var(--text);
+  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.45;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-t);
+  padding-bottom: var(--safe-b);
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 16px 24px;
+  min-height: 100dvh;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.hero {
+  padding: 28px 8px 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.panel {
+  background: #152f25;
+  border: 1px solid rgba(62, 207, 142, 0.2);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.js-error {
+  display: none;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 107, 107, 0.18);
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  color: #ffd0d0;
+  font-size: 0.9rem;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.select {
+  appearance: none;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 40px 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a8c4b6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+      right 14px center / 12px no-repeat,
+    var(--bg-2);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.bank-info {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 4px 0 8px;
+}
+
+.btn {
+  min-height: var(--tap);
+  border: none;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 14px 18px;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #042015;
+  box-shadow: 0 4px 14px rgba(62, 207, 142, 0.35);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+/* QUIZ */
+.topbar {
+  display: grid;
+  grid-template-columns: 40px 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.progress-wrap {
+  min-width: 0;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  gap: 8px;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.badge.asan { color: #7ddea8; }
+.badge.orta { color: #f0c14b; }
+.badge.cetin { color: #ff9f6b; }
+.badge.daha-cetin { color: #ff6b6b; }
+
+.progress-bar {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.score-chip {
+  height: 40px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.quiz-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.q-ref {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.q-text {
+  font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  min-height: var(--tap);
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 28%, transparent);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.option .letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  background: var(--bg-2);
+  color: var(--muted);
+}
+
+.option .label {
+  flex: 1;
+  padding-top: 3px;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.option.correct .letter {
+  background: var(--ok);
+  color: #042015;
+}
+
+.option.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.option.wrong .letter {
+  background: var(--danger);
+  color: #fff;
+}
+
+.option.missed {
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+}
+
+.feedback {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.feedback.hidden,
+.q-ref.hidden,
+.hidden {
+  display: none;
+}
+
+.feedback.ok {
+  background: var(--ok-bg);
+  border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent);
+  color: #c8f5dc;
+}
+
+.feedback.bad {
+  background: var(--danger-bg);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  color: #ffd0d0;
+}
+
+.feedback strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.bottom-bar {
+  padding-top: 12px;
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent, var(--bg) 30%);
+  padding-bottom: 4px;
+}
+
+/* RESULT */
+.result-hero h1 {
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+  color: var(--accent);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 20%, transparent);
+  color: var(--muted);
+}
+
+.stat-row:last-of-type {
+  border-bottom: none;
+  margin-bottom: 8px;
+}
+
+.stat-row strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+@media (min-width: 481px) {
+  #app {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <section id="screen-start" class="screen active">
+      <header class="hero">
+        <p class="eyebrow">Vergi Məcəlləsi</p>
+        <h1>Maddə 107–113</h1>
+        <p class="sub">Gəlir və mənfəət vergisi: çıxılan/çıxılmayan xərclər, faiz, ümidsiz borc, sığorta ehtiyatı, elmi tədqiqat</p>
+      </header>
+      <div class="panel">
+        <label class="field-label" for="diff-filter">Çətinlik</label>
+        <select id="diff-filter" class="select">
+          <option value="all">Hamısı</option>
+          <option value="asan">Asan</option>
+          <option value="orta">Orta</option>
+          <option value="cetin">Çətin</option>
+          <option value="daha-cetin">Daha çətin</option>
+        </select>
+        <label class="field-label" for="count-filter">Sual sayı</label>
+        <select id="count-filter" class="select">
+          <option value="10">10 sual</option>
+          <option value="20" selected>20 sual</option>
+          <option value="40">40 sual</option>
+          <option value="all">Hamısı</option>
+        </select>
+        <p id="bank-info" class="bank-info"></p>
+        <div id="js-error" class="js-error"></div>
+        <button type="button" id="btn-start" class="btn btn-primary" onclick="window.__startQuiz&&window.__startQuiz(event)">İmtahana başla</button>
+      </div>
+    </section>
+    <section id="screen-quiz" class="screen">
+      <div class="topbar">
+        <button type="button" id="btn-exit" class="btn-icon" aria-label="Çıxış" onclick="window.__goHome&&window.__goHome(event)">✕</button>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="q-progress">1 / 20</span>
+            <span id="q-diff" class="badge">Asan</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="score-chip" id="live-score">0</div>
+      </div>
+      <div class="quiz-body">
+        <p id="q-ref" class="q-ref hidden"></p>
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="options" class="options"></div>
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+      <div class="bottom-bar">
+        <button type="button" id="btn-next" class="btn btn-primary" disabled onclick="window.__nextQ&&window.__nextQ(event)">Növbəti</button>
+      </div>
+    </section>
+    <section id="screen-result" class="screen">
+      <header class="hero result-hero">
+        <p class="eyebrow">Nəticə</p>
+        <h1 id="result-percent">0%</h1>
+        <p id="result-summary" class="sub"></p>
+      </header>
+      <div class="panel">
+        <div class="stat-row"><span>Düzgün</span><strong id="stat-correct">0</strong></div>
+        <div class="stat-row"><span>Səhv</span><strong id="stat-wrong">0</strong></div>
+        <div class="stat-row"><span>Cəmi</span><strong id="stat-total">0</strong></div>
+        <button type="button" id="btn-restart" class="btn btn-primary" onclick="window.__startQuiz&&window.__startQuiz(event)">Yenidən başla</button>
+        <button type="button" id="btn-home" class="btn btn-ghost" onclick="window.__goHome&&window.__goHome(event)">Əsas səhifə</button>
+      </div>
+    </section>
+  </div>
+  <script>
+const QUESTIONS = [
+  {
+    "id": 1,
+    "diff": "asan",
+    "q": "Fərdi sahibkarın gəlir vergisi və “Araz” MMC-nin mənfəət vergisi hesablanır. Xərc qaydaları bu iki vergi növündən hansına tətbiq edilir?",
+    "options": [
+      "Qaydalar yalnız fərdi sahibkarın gəlir vergisinə tətbiq edilir.",
+      "Qaydalar həm gəlir vergisi, həm də mənfəət vergisi məqsədləri üçün tətbiq edilir.",
+      "Qaydalar yalnız hüquqi şəxslərin mənfəət vergisinə tətbiq edilir.",
+      "Qaydalar yalnız dolayı vergilərin hesablanmasına tətbiq edilir."
+    ],
+    "answer": 1,
+    "explain": "Xərc qaydaları həm gəlir vergisi, həm də mənfəət vergisi məqsədləri üçün nəzərdə tutulur."
+  },
+  {
+    "id": 2,
+    "diff": "orta",
+    "q": "“Araz” MMC mənfəət vergisi ödəyicisidir və gəlir əldə etmək üçün xərc çəkir. Bu xərclərin çıxılması qaydalarını yalnız fiziki şəxslərə aid saymaq olarmı?",
+    "options": [
+      "Bəli, qaydalar yalnız fiziki şəxslərin gəlirinə aiddir.",
+      "Xeyr, qaydalar hüquqi şəxslərin mənfəət vergisi hesablanarkən də tətbiq olunur.",
+      "Bəli, qaydalar yalnız banklar üçün tətbiq olunur.",
+      "Xeyr, çünki xərc qaydaları heç bir vergi növünə tətbiq edilmir."
+    ],
+    "answer": 1,
+    "explain": "Bu qaydalar fiziki şəxslərin gəlir vergisi ilə yanaşı hüquqi şəxslərin mənfəət vergisi üçün də tətbiq edilir."
+  },
+  {
+    "id": 3,
+    "diff": "asan",
+    "q": "“Araz” MMC satış gəlirini əldə etmək üçün sənədləşdirilmiş reklam xidməti alır və qanunla nəzərdə tutulan icbari ödəniş edir. Bu məbləğlərə münasibətdə hansı yanaşma düzgündür?",
+    "options": [
+      "Gəlirlə bağlı xərclər və icbari ödənişlər heç vaxt çıxılmır.",
+      "Yalnız əmək haqqı xərcləri gəlirdən çıxıla bilər.",
+      "Çıxılması qadağan edilməyən gəlirlə bağlı xərclər və icbari ödənişlər gəlirdən çıxılır.",
+      "Yalnız icbari ödənişlər çıxılır, digər xərclər isə çıxılmır."
+    ],
+    "answer": 2,
+    "explain": "Gəlirin əldə edilməsi ilə bağlı, çıxılması qadağan edilməyən xərclər və qanuni icbari ödənişlər gəlirdən çıxılır."
+  },
+  {
+    "id": 4,
+    "diff": "asan",
+    "q": "“Bakı Ticarət” MMC gəlirlə bağlı xərcini vergi uçotunda nəzərə almaq istəyir. Xərcin çıxılması üçün rəsmiləşdirmə necə olmalıdır?",
+    "options": [
+      "Xərc yalnız rəhbərin şifahi təsdiqi ilə rəsmiləşdirilmiş sayılır.",
+      "Xərc qanunla müəyyən edilmiş qaydada rəsmiləşdirilməlidir.",
+      "Xərcin rəsmiləşdirilməsinə ehtiyac yoxdur, ödənişin edilməsi kifayətdir.",
+      "Xərc yalnız ilin sonunda hazırlanmış daxili siyahı ilə rəsmiləşdirilə bilər."
+    ],
+    "answer": 1,
+    "explain": "Gəlirdən çıxılan xərc qanunla müəyyən edilən qaydada rəsmiləşdirilməlidir."
+  },
+  {
+    "id": 5,
+    "diff": "asan",
+    "q": "“Xəzər Logistika” MMC gəlir yaratmaq üçün xidmət alıb, lakin həmin xidmət qanuni qaydada sənədləşdirilməyib. Şirkət bu xərcin çıxılmasını tələb edə bilərmi?",
+    "options": [
+      "Şirkət sənədsiz xərci tam məbləğdə gəlirdən çıxa bilər.",
+      "Şirkət sənədsiz xərcin yalnız yarısını gəlirdən çıxa bilər.",
+      "Şirkət qanuni qaydada rəsmiləşdirilməyən xərci gəlirdən çıxa bilməz.",
+      "Şirkət yalnız auditorun razılığı ilə xərci gəlirdən çıxa bilər."
+    ],
+    "answer": 2,
+    "explain": "Qanuni qaydada rəsmiləşdirilməyən xərclərin gəlirdən çıxılmasına yol verilmir."
+  },
+  {
+    "id": 6,
+    "diff": "orta",
+    "q": "“Araz” MMC-nin istehsal fəaliyyəti ilə bağlı qanunla nəzərdə tutulan məcburi ödənişi yaranıb və məbləğ lazımi qaydada rəsmiləşdirilib. Bu ödənişin vergi nəticəsi necə olmalıdır?",
+    "options": [
+      "Məcburi ödəniş olduğu üçün məbləğ gəlirdən çıxılan xərcə aid edilə bilər.",
+      "Məcburi ödənişlər heç bir halda gəlirdən çıxılmır.",
+      "Məbləğ yalnız şirkətin zərər etdiyi dövrdə gəlirdən çıxılır.",
+      "Məbləğ yalnız xarici ödəniş olduqda gəlirdən çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Qanunla nəzərdə tutulan icbari ödənişlər, digər şərtlər də yerinə yetirildikdə, gəlirdən çıxılır."
+  },
+  {
+    "id": 7,
+    "diff": "orta",
+    "q": "“Nərgiz” MMC malı gəlir əldə etmək məqsədilə alıb və xərcin sənədləri qaydaya uyğundur. Xərc üçün ayrıca qadağa da yoxdur. Hansı nəticə düzgündür?",
+    "options": [
+      "Xərc yalnız mal satıldıqdan sonra avtomatik çıxılır.",
+      "Xərc gəlirlə bağlı və düzgün rəsmiləşdirildiyi üçün gəlirdən çıxılan xərcə aid edilir.",
+      "Xərc yalnız məhkəmə qərarı olduqda gəlirdən çıxılır.",
+      "Xərcin gəlirlə bağlı olması onun çıxılmasına heç bir təsir etmir."
+    ],
+    "answer": 1,
+    "explain": "Gəlirin əldə olunması ilə bağlı və düzgün rəsmiləşdirilmiş, çıxılması qadağan olunmayan xərc gəlirdən çıxılır."
+  },
+  {
+    "id": 8,
+    "diff": "orta",
+    "q": "“Araz” MMC-nin aldığı malın alışı və mədaxili qaydaya uyğun rəsmiləşdirilməyib. Bu pozuntuya görə şirkətə maliyyə sanksiyası tətbiq olunub və malın dəyəri müəyyən edilib. Hansı yanaşma düzgündür?",
+    "options": [
+      "Müəyyən edilmiş mal dəyəri heç bir halda xərc kimi qəbul edilmir.",
+      "Müəyyən edilmiş mal dəyəri gəlirdən çıxılan xərclərə aid edilir.",
+      "Yalnız maliyyə sanksiyasının öz məbləği gəlirdən çıxılır.",
+      "Malın dəyərinin yalnız yarısı gəlirdən çıxılır."
+    ],
+    "answer": 1,
+    "explain": "Maliyyə sanksiyası tətbiq edilən belə malların müəyyən olunmuş dəyəri gəlirdən çıxılan xərclərə aid edilir."
+  },
+  {
+    "id": 9,
+    "diff": "cetin",
+    "q": "“Araz” MMC rəsmiləşdirilməmiş malı anbara qəbul edib, lakin bu pozuntuya görə hələ maliyyə sanksiyası tətbiq edilməyib. Şirkət yalnız öz daxili qiymətləndirməsinə əsasən malın dəyərini bu xüsusi qayda ilə çıxmaq istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Şirkət daxili qiymətləndirdiyi hər məbləği dərhal gəlirdən çıxmalıdır.",
+      "Bu xüsusi çıxılma üçün maliyyə sanksiyası tətbiq olunmalı və malın dəyəri müəyyən edilməlidir.",
+      "Sənədsiz malın dəyəri həmişə gəlirdən çıxılır.",
+      "Şirkət malın dəyərinin yalnız iki faizini gəlirdən çıxa bilər."
+    ],
+    "answer": 1,
+    "explain": "Xüsusi qayda maliyyə sanksiyası tətbiq ediləndə və malın dəyəri müəyyən olunanda işləyir."
+  },
+  {
+    "id": 10,
+    "diff": "orta",
+    "q": "“Şimal” MMC rəsmiləşdirilməmiş mal üzrə maliyyə sanksiyasına məruz qalıb. Şirkət çıxılan xərc üçün satış menecerinin yazdığı təxmini qiyməti əsas götürmək istəyir. Hansı məbləğ əsas götürülməlidir?",
+    "options": [
+      "Satış menecerinin istənilən təxmini məbləği əsas götürülməlidir.",
+      "Malın müəyyən edilmiş dəyəri gəlirdən çıxılan xərc üçün əsas götürülməlidir.",
+      "Malın dəyəri həmişə sıfır qəbul edilməlidir.",
+      "Yalnız sanksiyanın məbləği mal dəyəri əvəzinə götürülməlidir."
+    ],
+    "answer": 1,
+    "explain": "Bu halda gəlirdən çıxılan xərc kimi malın müəyyən edilmiş dəyəri nəzərə alınır."
+  },
+  {
+    "id": 11,
+    "diff": "asan",
+    "q": "“Araz” MMC həm vergiyə cəlb olunan satışlar, həm də vergidən azad əməliyyatlar aparır. Şirkət bu əməliyyatların gəlir və xərclərinin uçotunu necə təşkil etməlidir?",
+    "options": [
+      "Bütün əməliyyatları bir uçotda qarışıq göstərməlidir.",
+      "Vergiyə cəlb olunan və azad əməliyyatlar üzrə uçotu ayrılıqda aparmalıdır.",
+      "Yalnız vergidən azad əməliyyatların uçotunu aparmalıdır.",
+      "Gəlir və xərc uçotunu ümumiyyətlə aparmamalıdır."
+    ],
+    "answer": 1,
+    "explain": "Vergiyə cəlb edilən və azad əməliyyatların gəlir-xərc uçotu ayrılıqda aparılmalıdır."
+  },
+  {
+    "id": 12,
+    "diff": "orta",
+    "q": "“Nərgiz” MMC sahibkarlıq fəaliyyəti ilə yanaşı qeyri-sahibkarlıq xarakterli əməliyyat da aparır. Bu əməliyyatlara aid gəlir və xərclər üçün hansı uçot qaydası tətbiq edilir?",
+    "options": [
+      "Qeyri-sahibkarlıq əməliyyatlarının gəlir və xərcləri də ayrılıqda uçota alınmalıdır.",
+      "Qeyri-sahibkarlıq əməliyyatlarının uçotu yalnız kassada aparılmalıdır.",
+      "Şirkət bütün əməliyyatları istədiyi qaydada birləşdirə bilər.",
+      "Qeyri-sahibkarlıq əməliyyatları üzrə heç bir uçot tələbi yoxdur."
+    ],
+    "answer": 0,
+    "explain": "Qeyri-sahibkarlıq fəaliyyəti ilə bağlı gəlir və xərclərin də ayrılıqda uçotu tələb olunur."
+  },
+  {
+    "id": 13,
+    "diff": "orta",
+    "q": "“Araz” MMC-nin həm vergiyə cəlb olunan, həm azad, həm də qeyri-sahibkarlıq əməliyyatları var. Şirkət həmin əməliyyatların nəticələrini eyni hesabda birləşdirərək ayrıca uçot aparmır. Bu yanaşma düzgündürmü?",
+    "options": [
+      "Bəli, bütün əməliyyatlar üçün vahid uçot həmişə kifayətdir.",
+      "Xeyr, bu kateqoriyalar üzrə gəlir və xərclər ayrılıqda uçota alınmalıdır.",
+      "Bəli, yalnız gəlirlər ayrılıqda uçota alınmalıdır.",
+      "Xeyr, çünki yalnız xərclər ayrılıqda uçota alınmalıdır."
+    ],
+    "answer": 1,
+    "explain": "Vergi statusu və fəaliyyət xarakteri fərqli olan əməliyyatlar üzrə gəlir və xərclərin uçotu ayrılıqda aparılır."
+  },
+  {
+    "id": 14,
+    "diff": "cetin",
+    "q": "“Araz” MMC-nin ümumi gəliri 200 000 manat, vergiyə cəlb olunan gəliri 80 000 manatdır. Əməliyyatlar arasında bölüşdürülməsi mümkün olmayan 10 000 manatlıq ümumi xərcin nə qədəri gəlirdən çıxılır?",
+    "options": [
+      "Ümumi xərcin 10 000 manatı gəlirdən çıxılır.",
+      "Ümumi xərcin 4 000 manatı gəlirdən çıxılır.",
+      "Ümumi xərcin 8 000 manatı gəlirdən çıxılır.",
+      "Ümumi xərcin heç bir hissəsi gəlirdən çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Vergiyə cəlb olunan gəlirin ümumi gəlirdə payı 40 faizdir. Buna görə 10 000 manatın 4 000 manatı çıxılır."
+  },
+  {
+    "id": 15,
+    "diff": "cetin",
+    "q": "“Xəzər” MMC həm vergiyə cəlb olunan, həm də vergidən azad gəlir əldə edir və 30 000 manatlıq ümumi xidməti hansı əməliyyata aid etdiyini ayıra bilmir. Mühasib xərcin tam məbləğini vergiyə cəlb olunan gəlirdən çıxmaq istəyir. Hansı cavab düzgündür?",
+    "options": [
+      "Xərc tam məbləğdə vergiyə cəlb olunan gəlirdən çıxılmalıdır.",
+      "Xərc yalnız vergiyə cəlb olunan gəlirin ümumi gəlirdə xüsusi çəkisinə uyğun hissədə çıxılmalıdır.",
+      "Xərc avtomatik olaraq bərabər iki hissəyə bölünməlidir.",
+      "Xərc yalnız vergidən azad gəlirdən çıxılmalıdır."
+    ],
+    "answer": 1,
+    "explain": "Bölüşdürülməsi mümkün olmayan xərclər vergiyə cəlb olunan gəlirin ümumi gəlirdəki payına əsasən çıxılır."
+  },
+  {
+    "id": 16,
+    "diff": "asan",
+    "q": "“Yeni Şəhər İnşaat” MMC tikdiyi binadan dövlətə yaşayış və qeyri-yaşayış sahələri ayırıb. Həmin sahələrə çəkilən məsrəflər vergi uçotunda necə nəzərə alınır?",
+    "options": [
+      "Dövlətə ayrılan sahələrin məsrəfləri gəlirdən çıxılan xərcə aid edilir.",
+      "Dövlətə ayrılan sahələrin məsrəfləri heç vaxt gəlirdən çıxılmır.",
+      "Yalnız yaşayış sahələrinin məsrəfləri gəlirdən çıxılır.",
+      "Yalnız qeyri-yaşayış sahələrinin məsrəfləri gəlirdən çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Bina tikintisində dövlətə ayrılan yaşayış və qeyri-yaşayış sahələrinə çəkilən məsrəflər gəlirdən çıxılır."
+  },
+  {
+    "id": 17,
+    "diff": "orta",
+    "q": "“Araz” MMC hazır binadan dövlətə bir neçə otaq bağışlayıb, lakin şirkətin fəaliyyəti bina tikintisi deyil. Dövlətə ayrılan sahələrə dair xüsusi xərc qaydasını bu vəziyyətə tətbiq etmək olarmı?",
+    "options": [
+      "Bəli, dövlətə verilən hər bir sahə üçün bu qayda tətbiq edilir.",
+      "Xeyr, həmin qayda bina tikintisi fəaliyyəti ilə məşğul olan şəxslərə aiddir.",
+      "Bəli, lakin yalnız qeyri-yaşayış sahələri üçün tətbiq edilir.",
+      "Xeyr, çünki dövlətə heç bir sahə verilə bilməz."
+    ],
+    "answer": 1,
+    "explain": "Xüsusi qayda bina tikintisi fəaliyyəti ilə məşğul olan şəxslərin dövlətə ayırdığı sahələrin məsrəflərinə aiddir."
+  },
+  {
+    "id": 18,
+    "diff": "asan",
+    "q": "“Araz” MMC əməkdaşını ölkə daxilində ezamiyyətə göndərib. Ezamiyyət xərclərinin gəlirdən çıxılması üçün əsas yanaşma nədir?",
+    "options": [
+      "Bütün ezamiyyət xərcləri sənədsiz və məhdudiyyətsiz çıxılır.",
+      "Gündəlik xərclər istisna olmaqla, sənədlə təsdiqlənən və norma daxilində olan xərclər çıxılır.",
+      "Ezamiyyət xərcləri yalnız xaricə səfərdə çıxılır.",
+      "Ezamiyyət xərcləri heç bir halda gəlirdən çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Ölkə daxilində ezamiyyət xərcləri gündəlik istisna olmaqla sənədlə təsdiqlənməli və müəyyən olunmuş norma daxilində olmalıdır."
+  },
+  {
+    "id": 19,
+    "diff": "orta",
+    "q": "“Araz” MMC-nin əməkdaşı ölkə daxilində ezamiyyətdə gündəlik xərc çəkib, lakin hər xırda gündəlik xərc üçün qəbz təqdim etməyib. Bu hal gündəlik məbləğin çıxılmasına avtomatik maneə yaradırmı?",
+    "options": [
+      "Bəli, gündəlik xərc üçün hər zaman qəbz mütləq təqdim edilməlidir.",
+      "Xeyr, gündəlik xərclər təsdiqedici sənəd tələbindən istisnadır.",
+      "Bəli, lakin yalnız beş gündən uzun ezamiyyətdə qəbz tələb olunur.",
+      "Xeyr, çünki ezamiyyət xərcləri üçün norma mövcud deyil."
+    ],
+    "answer": 1,
+    "explain": "Gündəlik xərclər ezamiyyət üzrə təsdiqedici sənəd tələbindən istisna edilir."
+  },
+  {
+    "id": 20,
+    "diff": "orta",
+    "q": "“Araz” MMC-nin əməkdaşı ölkə daxilində üç gün ezamiyyətdə olub və mehmanxana xərci üzrə sənəd təqdim etməyib. Bir günlük normanın mehmanxana üçün nəzərdə tutulan hissəsi 40 manatdır. Şirkət mehmanxana üzrə hansı məbləği gəlirdən çıxa bilər?",
+    "options": [
+      "Şirkət sənəd olmadığı üçün mehmanxana üzrə heç bir məbləği gəlirdən çıxa bilməz.",
+      "Şirkət üç gün üçün normanın mehmanxana hissəsinin tam məbləğini, yəni 120 manatı gəlirdən çıxa bilər.",
+      "Şirkət üç gün üçün normanın mehmanxana hissəsinin 50 faizini, yəni 60 manatı gəlirdən çıxa bilər.",
+      "Şirkət əməkdaşın şifahi bəyan etdiyi bütün mehmanxana xərcini gəlirdən çıxa bilər."
+    ],
+    "answer": 2,
+    "explain": "Mehmanxana sənədi olmadıqda bir günlük normanın mehmanxana üçün nəzərdə tutulan hissəsinin 50 faizi çıxılır. Üç gün üçün bu məbləğ 60 manatdır."
+  },
+  {
+    "id": 21,
+    "diff": "cetin",
+    "q": "“Xəzər Logistika” MMC əməkdaşının ölkə daxilində ezamiyyəti üzrə 500 manatlıq sənədli xərc çəkib. Müəyyən olunmuş norma 360 manatdır və xərc gündəlik məbləğ deyil. Şirkət hansı məbləği gəlirdən çıxa bilər?",
+    "options": [
+      "Şirkət faktiki xərcin 500 manatını tam məbləğdə gəlirdən çıxa bilər.",
+      "Şirkət norma daxilində olan 360 manatı gəlirdən çıxa bilər, artıq 140 manat çıxılmır.",
+      "Şirkət yalnız artıq olan 140 manatı gəlirdən çıxa bilər.",
+      "Şirkət sənəd olduğu üçün xərci istənilən məbləğdə gəlirdən çıxa bilər."
+    ],
+    "answer": 1,
+    "explain": "Sənədli ezamiyyət xərci də müəyyən edilmiş normadan artıq hissədə gəlirdən çıxılmır."
+  },
+  {
+    "id": 22,
+    "diff": "orta",
+    "q": "“Araz” MMC ezamiyyət xərcinin norma daxilində olub-olmadığını müəyyənləşdirir. Bu normanı şirkətin direktoru sərbəst təyin edə bilərmi?",
+    "options": [
+      "Bəli, direktor hər səfər üçün istədiyi normanı təyin edə bilər.",
+      "Xeyr, norma səlahiyyətli orqanın müəyyən etdiyi qaydada əsas götürülür.",
+      "Bəli, lakin yalnız xarici ezamiyyətlər üçün direktor normanı təyin edir.",
+      "Xeyr, çünki ezamiyyət xərcləri üçün heç bir norma nəzərdə tutulmur."
+    ],
+    "answer": 1,
+    "explain": "Ezamiyyət norması səlahiyyətli orqanın müəyyən etdiyi qaydada tətbiq edilir."
+  },
+  {
+    "id": 23,
+    "diff": "orta",
+    "q": "“Araz” MMC əməkdaşını Gəncəyə ezamiyyətə göndərib və ölkə daxilində ezamiyyət üçün nəzərdə tutulan xərc qaydasını tətbiq edir. Bu ərazi baxımından düzgün yanaşmadırmı?",
+    "options": [
+      "Bəli, qayda Azərbaycan ərazisində olan ezamiyyətlərə tətbiq edilir.",
+      "Xeyr, qayda yalnız xarici ezamiyyətlərə tətbiq edilir.",
+      "Bəli, lakin yalnız paytaxtda olan ezamiyyətlərə tətbiq edilir.",
+      "Xeyr, ölkə daxilində ezamiyyət xərcləri heç vaxt çıxılmır."
+    ],
+    "answer": 0,
+    "explain": "Sənəd və norma ilə bağlı bu ezamiyyət qaydası Azərbaycan Respublikasının ərazisindəki ezamiyyətlərə aiddir."
+  },
+  {
+    "id": 24,
+    "diff": "asan",
+    "q": "“Araz” MMC-nin anbarında mallar müəyyən edilmiş təbii itki norması daxilində xarab olub. Bu itkinin vergi uçotunda nəticəsi necədir?",
+    "options": [
+      "Norma daxilindəki təbii itki gəlirdən çıxılan xərcə aid edilir.",
+      "Təbii itki heç bir halda gəlirdən çıxılmır.",
+      "Təbii itkinin yalnız yarısı gəlirdən çıxılır.",
+      "Təbii itki yalnız sığorta ödənişi olduqda gəlirdən çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Müəyyən edilmiş təbii itki norması daxilində xarabolma, zayolma və oxşar əskikgəlmələr gəlirdən çıxılır."
+  },
+  {
+    "id": 25,
+    "diff": "cetin",
+    "q": "“Bərəkət” MMC-nin ərzaq anbarında 1 000 manatlıq əskikgəlmə yaranıb, lakin səlahiyyətli orqanın müəyyən etdiyi təbii itki norması 600 manatlıq itkiyə imkan verir. Şirkət bu xərcin hamısını təbii itki kimi çıxmaq istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Şirkət 1 000 manatın hamısını təbii itki kimi gəlirdən çıxmalıdır.",
+      "Şirkət yalnız norma daxilində olan 600 manatı bu əsasla gəlirdən çıxa bilər.",
+      "Şirkət yalnız normadan artıq 400 manatı gəlirdən çıxa bilər.",
+      "Şirkət təbii itki qaydası ilə heç bir məbləği gəlirdən çıxa bilməz."
+    ],
+    "answer": 1,
+    "explain": "Təbii itki ilə bağlı çıxılma yalnız müəyyən edilmiş norma daxilində mümkündür."
+  },
+  {
+    "id": 26,
+    "diff": "orta",
+    "q": "“Araz” MMC öz anbarı üçün təbii itki normasını mühasibin şəxsi mülahizəsinə əsasən müəyyən edib. Bu norma əsasında xərcin çıxılması düzgündürmü?",
+    "options": [
+      "Bəli, hər şirkət öz təbii itki normasını sərbəst təyin edir.",
+      "Xeyr, təbii itki norması səlahiyyətli orqanın müəyyən etdiyi norma olmalıdır.",
+      "Bəli, lakin yalnız zay mallar üçün şirkət özü norma təyin edə bilər.",
+      "Xeyr, çünki təbii itki heç vaxt xərc sayılmır."
+    ],
+    "answer": 1,
+    "explain": "Gəlirdən çıxılma üçün təbii itki müəyyən olunmuş rəsmi normalar çərçivəsində olmalıdır."
+  },
+  {
+    "id": 27,
+    "diff": "asan",
+    "q": "“Araz” MMC yeni istehsal avadanlığı alır və onu quraşdırır. Alış və quraşdırma xərclərini həmin dövrdə birbaşa gəlirdən çıxmaq olarmı?",
+    "options": [
+      "Bəli, əsas vəsaitin alış və quraşdırma xərcləri dərhal gəlirdən çıxılır.",
+      "Xeyr, əsas vəsaitin alış və quraşdırma xərcləri birbaşa gəlirdən çıxılmır.",
+      "Bəli, lakin yalnız avadanlıq yerli istehsal olduqda çıxılır.",
+      "Xeyr, çünki əsas vəsaitin alınması qadağandır."
+    ],
+    "answer": 1,
+    "explain": "Əsas vəsaitlərin alınmasına və qurulmasına çəkilən xərclərin birbaşa gəlirdən çıxılmasına yol verilmir."
+  },
+  {
+    "id": 28,
+    "diff": "orta",
+    "q": "“Xəzər” MMC istehsal sahəsini genişləndirmək üçün kapital xarakterli yenidənqurma xərci çəkib. Şirkət bu məbləği cari dövrdə adi xərc kimi gəlirdən çıxmaq istəyir. Hansı cavab düzgündür?",
+    "options": [
+      "Kapital xarakterli xərc tam məbləğdə cari dövrün gəlirindən çıxılır.",
+      "Kapital xarakterli digər xərclərin birbaşa gəlirdən çıxılmasına yol verilmir.",
+      "Kapital xarakterli xərc yalnız şirkət zərər etdikdə gəlirdən çıxılır.",
+      "Kapital xarakterli xərc yalnız iki faiz həddində çıxılır."
+    ],
+    "answer": 1,
+    "explain": "Əsas vəsaitlə bağlı xərclərlə yanaşı digər kapital xarakterli xərclər də birbaşa gəlirdən çıxılmır."
+  },
+  {
+    "id": 29,
+    "diff": "asan",
+    "q": "“Araz” MMC gəlir gətirməyən qeyri-kommersiya tədbiri üçün xərc çəkib. Bu xərcin gəlirdən çıxılması barədə hansı nəticə düzgündür?",
+    "options": [
+      "Qeyri-kommersiya fəaliyyəti ilə bağlı xərc gəlirdən çıxılmır.",
+      "Qeyri-kommersiya fəaliyyəti ilə bağlı xərc həmişə gəlirdən çıxılır.",
+      "Qeyri-kommersiya fəaliyyəti ilə bağlı xərcin yalnız yarısı çıxılır.",
+      "Qeyri-kommersiya fəaliyyəti ilə bağlı xərc yalnız nağdsız ödənişdə çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Qeyri-kommersiya fəaliyyəti ilə bağlı xərclərin gəlirdən çıxılmasına yol verilmir."
+  },
+  {
+    "id": 30,
+    "diff": "orta",
+    "q": "“Araz” MMC fəaliyyətinin adi kommersiya fəaliyyəti olmasına baxmayaraq işçiləri və onların ailələri üçün istirahət tədbiri təşkil edib. Bu sosial və əyləncə xərcinə ümumi qaydada necə yanaşılır?",
+    "options": [
+      "Xərc ümumi qaydada tam məbləğdə gəlirdən çıxılır.",
+      "Xərc, ayrıca tənzimlənən hallar istisna olmaqla, gəlirdən çıxılmır.",
+      "Xərc yalnız ailə üzvlərinə aid hissədə gəlirdən çıxılır.",
+      "Xərc yalnız tədbir iş günü keçirilərsə gəlirdən çıxılır."
+    ],
+    "answer": 1,
+    "explain": "İşçilərin və ailə üzvlərinin sosial, habelə əyləncə xərcləri ümumi qaydada gəlirdən çıxılmır."
+  },
+  {
+    "id": 31,
+    "diff": "cetin",
+    "q": "“Araz” MMC reklam fəaliyyəti ilə məşğul olur, lakin onun biznesi əyləncə və sosial xarakterli fəaliyyət deyil. Şirkət işçilərin ailələri üçün korporativ bayram tədbirinin xərclərini gəlirdən çıxmaq istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Xərc şirkətin adi fəaliyyəti ilə bağlı olduğu üçün tam məbləğdə çıxılır.",
+      "Xərc ümumi qaydada çıxılmır, çünki işçilər və ailələri üçün sosial-əyləncə xarakteri daşıyır.",
+      "Xərc yalnız qonaqların sayına görə iki faiz həddində çıxılır.",
+      "Xərc yalnız tədbir müştərilər üçün olarsa çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Əyləncə və sosial xarakterli biznes istisna olmaqla, işçilər və ailələri üçün belə xərclərin çıxılmasına yol verilmir."
+  },
+  {
+    "id": 32,
+    "diff": "orta",
+    "q": "“Şən Gün” MMC müştərilərə əyləncə proqramı satır və həmin proqramı keçirmək üçün səhnə tədbiri xərci çəkir. Xərc şirkətin əsas fəaliyyət çərçivəsindədir. Hansı yanaşma düzgündür?",
+    "options": [
+      "Əyləncə xərci olduğu üçün xərc heç vaxt gəlirdən çıxılmır.",
+      "Fəaliyyətin özü əyləncə xarakterli olduğundan, həmin çərçivədəki xərc gəlirdən çıxılır.",
+      "Xərc yalnız dövlət tədbiri olduqda gəlirdən çıxılır.",
+      "Xərc yalnız işçilərə ödənildikdə gəlirdən çıxılır."
+    ],
+    "answer": 1,
+    "explain": "Sahibkarlıq fəaliyyətinin özü əyləncə və ya sosial xarakter daşıyırsa, bu fəaliyyət çərçivəsindəki müvafiq xərclər çıxılır."
+  },
+  {
+    "id": 33,
+    "diff": "cetin",
+    "q": "“Sosial Dəstək” MMC sosial xidmət göstərərək gəlir əldə edir və xidmət alanlara tədbir təşkil edir. Eyni şirkət əməkdaşlarının ailələri üçün ayrıca piknik də keçirir. Hansı xərcin çıxılması daha düzgündür?",
+    "options": [
+      "Hər iki xərc eyni səbəbdən tam məbləğdə gəlirdən çıxılır.",
+      "Xidmət fəaliyyəti çərçivəsindəki sosial xərc çıxıla bilər, ailələr üçün ayrıca piknik xərci isə ümumi qaydada çıxılmır.",
+      "Yalnız ailələr üçün piknik xərci gəlirdən çıxılır.",
+      "Heç bir sosial xarakterli xərc gəlirdən çıxıla bilməz."
+    ],
+    "answer": 1,
+    "explain": "Sosial xarakterli biznesin fəaliyyəti çərçivəsindəki xərc çıxıla bilər. İşçilərin ailələri üçün ayrıca sosial xərc isə ümumi qaydada çıxılmır."
+  },
+  {
+    "id": 34,
+    "diff": "asan",
+    "q": "Fərdi sahibkar şəxsi ailə istehlakı üçün ərzaq alıb və məbləği biznes xərci kimi göstərmək istəyir. Bu xərcin gəlirdən çıxılması mümkündürmü?",
+    "options": [
+      "Fərdi istehlakla bağlı xərc gəlirdən çıxılmır.",
+      "Fərdi istehlakla bağlı xərc tam məbləğdə gəlirdən çıxılır.",
+      "Fərdi istehlakla bağlı xərc yalnız iki faiz həddində çıxılır.",
+      "Fərdi istehlakla bağlı xərc yalnız ailə üzvləri çox olduqda çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Fiziki şəxsin fərdi istehlakı ilə bağlı xərclər gəlirdən çıxılmır."
+  },
+  {
+    "id": 35,
+    "diff": "orta",
+    "q": "“Araz” MMC əməkdaşların əmək haqqını almaq üçün istifadə edilən kartları bankdan əldə edib və bunun üçün xidmət haqqı ödəyib. Bu xərcin vergi uçotunda nəticəsi nədir?",
+    "options": [
+      "Əmək haqqı kartlarının alınması ilə bağlı xərc istisna olaraq gəlirdən çıxıla bilər.",
+      "Əmək haqqı ilə bağlı hər bir xərc tam qadağan olunduğundan bu xərc çıxılmır.",
+      "Xərc yalnız kart xarici valyutada olduqda gəlirdən çıxılır.",
+      "Xərc yalnız işçi tərəfindən ödənildikdə gəlirdən çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Əmək haqqının alınması ilə bağlı xərclər üzrə əmək haqqı kartlarının alınması istisnadır və çıxıla bilər."
+  },
+  {
+    "id": 36,
+    "diff": "orta",
+    "q": "Fərdi sahibkar əmək haqqını nağd almaq üçün şəxsi nəqliyyat xərci çəkib. O, bu xərci əmək haqqı kartı ilə bağlı istisnaya daxil etmək istəyir. Hansı yanaşma düzgündür?",
+    "options": [
+      "Şəxsi nəqliyyat xərci əmək haqqı kartı xərci kimi qəbul edilərək çıxılır.",
+      "Yalnız əmək haqqı kartlarının alınmasına çəkilən xərc istisnadır, şəxsi nəqliyyat xərci çıxılmır.",
+      "Əmək haqqının alınması ilə bağlı bütün xərclər tam məbləğdə çıxılır.",
+      "Şəxsi nəqliyyat xərci yalnız iki faiz həddində çıxılır."
+    ],
+    "answer": 1,
+    "explain": "İstisna yalnız əmək haqqı kartlarının alınmasına çəkilən xərcə aiddir; əmək haqqını almaq üçün şəxsi xərclər çıxılmır."
+  },
+  {
+    "id": 37,
+    "diff": "orta",
+    "q": "“Araz” MMC gələcəkdə yarana biləcək ümumi biznes riskləri üçün öz istəyi ilə ehtiyat fondu yaradır. Şirkət ayırdığı məbləği avtomatik gəlirdən çıxmaq istəyir. Bu düzgündürmü?",
+    "options": [
+      "Bəli, “ehtiyat” adlandırılan hər ayırma avtomatik çıxılır.",
+      "Xeyr, ehtiyat ayırmaları yalnız xüsusi olaraq nəzərdə tutulan borc və sığorta ehtiyatı qaydalarına uyğun çıxılır.",
+      "Bəli, lakin yalnız ehtiyatın yarısı çıxılır.",
+      "Xeyr, çünki heç bir ehtiyat ayırması gəlirdən çıxıla bilməz."
+    ],
+    "answer": 1,
+    "explain": "Ehtiyat fondlarına ayırmalar yalnız ümidsiz borclar və sığorta ehtiyatları ilə bağlı xüsusi qaydalara uyğun olduqda çıxılır."
+  },
+  {
+    "id": 38,
+    "diff": "orta",
+    "q": "“Araz” MMC mühasibat mənfəətini azaltmaq üçün “gələcək təmir ehtiyatı” ayırması yaradıb. Bu ayırmanın xüsusi borc və ya sığorta ehtiyatı qaydasına uyğunluğu yoxdur. Hansı cavab düzgündür?",
+    "options": [
+      "Ayırma ehtiyat adlandığı üçün tam məbləğdə gəlirdən çıxılır.",
+      "Ayırma xüsusi qaydalarla nəzərdə tutulmadığı üçün avtomatik olaraq gəlirdən çıxılmır.",
+      "Ayırma yalnız üç ildən sonra gəlirdən çıxılır.",
+      "Ayırma yalnız şirkət mənfəət etdikdə gəlirdən çıxılır."
+    ],
+    "answer": 1,
+    "explain": "İstənilən ehtiyat ayırması deyil, yalnız qanunla ayrıca tənzimlənən ehtiyat ayırmaları çıxıla bilər."
+  },
+  {
+    "id": 39,
+    "diff": "asan",
+    "q": "“Araz” MMC-nin əməkdaşının faktiki ezamiyyət xərci müəyyən olunmuş normanı aşır. Normadan artıq hissə vergi uçotunda necə nəzərə alınır?",
+    "options": [
+      "Normadan artıq hissə gəlirdən çıxılmır.",
+      "Normadan artıq hissə tam məbləğdə gəlirdən çıxılır.",
+      "Normadan artıq hissə növbəti ilə keçirilərək çıxılır.",
+      "Normadan artıq hissə həmişə yarı məbləğdə çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Faktiki ezamiyyət xərcinin müəyyən edilmiş normadan artıq olan hissəsi gəlirdən çıxılmır."
+  },
+  {
+    "id": 40,
+    "diff": "cetin",
+    "q": "“Araz” MMC əməkdaşının ezamiyyəti üçün sənədlə təsdiqlənmiş 150 manat xərc çəkib, halbuki müəyyən olunmuş norma 100 manatdır. Şirkət sənədin mövcudluğuna görə 150 manatın hamısını çıxmaq istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Sənəd olduğu üçün 150 manatın hamısı gəlirdən çıxılır.",
+      "Yalnız norma daxilində olan 100 manat çıxılır, 50 manatlıq artıq hissə çıxılmır.",
+      "Yalnız normadan artıq olan 50 manat gəlirdən çıxılır.",
+      "Sənədli ezamiyyət xərci heç bir halda gəlirdən çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Sənədləşmə tələbi normanı aradan qaldırmır. Normadan artıq hissə gəlirdən çıxılmır."
+  },
+  {
+    "id": 41,
+    "diff": "orta",
+    "q": "“Araz” MMC vergi orqanında uçotda olmayan fiziki şəxsdən adi malı alış aktı əsasında alır. Bu mal istisna siyahısına daxil deyil. Çıxılan xərc üçün hansı məhdudiyyət tətbiq edilir?",
+    "options": [
+      "Alış aktı ilə alınan adi mal üzrə xərc həmişə məhdudiyyətsiz çıxılır.",
+      "Çıxılan xərc illik gəlir və xərclərin daha yüksək olanının iki faizi ilə məhdudlaşır.",
+      "Çıxılan xərc yalnız malın dəyərinin yarısı ilə məhdudlaşır.",
+      "Çıxılan xərc yalnız 500 manatla məhdudlaşır."
+    ],
+    "answer": 1,
+    "explain": "Uçotda olmayan fiziki şəxsdən alış aktı ilə alınan, istisna olmayan mallar üzrə çıxılma iki faiz həddi ilə məhdudlaşdırılır."
+  },
+  {
+    "id": 42,
+    "diff": "orta",
+    "q": "“Araz” MMC vergi ödəyicisindən tələblərə cavab verən nəzarət-kassa çeki ilə adi mal alıb. Mal istisna siyahısında deyil. Bu alış üzrə xərcə hansı yanaşma tətbiq edilir?",
+    "options": [
+      "Nəzarət-kassa çeki ilə alınan hər mal üzrə xərc limitsiz çıxılır.",
+      "Belə alış üzrə xərc də iki faiz həddi ilə məhdudlaşır.",
+      "Nəzarət-kassa çeki ilə alınan malın xərci heç vaxt çıxılmır.",
+      "Xərc yalnız mal idxal olunubsa çıxılır."
+    ],
+    "answer": 1,
+    "explain": "Tələblərə cavab verən nəzarət-kassa çeki ilə edilən adi mal alışı da iki faiz məhdudiyyətinə daxildir."
+  },
+  {
+    "id": 43,
+    "diff": "cetin",
+    "q": "“Araz” MMC-nin illik gəliri 100 000 manat, illik xərci 80 000 manatdır. Şirkət uçotda olmayan fiziki şəxsdən alış aktı ilə istisna siyahısına daxil olmayan 5 000 manatlıq mal alıb. Bu alış üzrə ən çox nə qədər xərc gəlirdən çıxıla bilər?",
+    "options": [
+      "Şirkət alışın 5 000 manatlıq tam məbləğini gəlirdən çıxa bilər.",
+      "Şirkət daha yüksək olan 100 000 manatın iki faizi qədər, yəni 2 000 manat xərci gəlirdən çıxa bilər.",
+      "Şirkət illik xərclərin iki faizi qədər, yəni 1 600 manat xərci gəlirdən çıxa bilər.",
+      "Şirkət alış aktı olduğu üçün bu mal üzrə heç bir xərc gəlirdən çıxa bilməz."
+    ],
+    "answer": 1,
+    "explain": "Hədd illik gəlir və xərclərdən yüksək olan məbləğin iki faizi əsasında hesablanır. Bu nümunədə maksimum 2 000 manatdır."
+  },
+  {
+    "id": 44,
+    "diff": "orta",
+    "q": "“Araz” MMC-nin illik gəliri 70 000 manat, illik xərci isə 90 000 manatdır. İstisna olmayan uyğun alış üzrə iki faiz həddini hesablamaq üçün hansı baza götürülür?",
+    "options": [
+      "Yalnız 70 000 manatlıq illik gəlir baza götürülür.",
+      "Yalnız 90 000 manatlıq illik xərc baza götürülür, çünki daha yüksək məbləğ odur.",
+      "Gəlir və xərc toplanaraq 160 000 manat baza götürülür.",
+      "Gəlir və xərcdən daha aşağı olan 70 000 manat baza götürülür."
+    ],
+    "answer": 1,
+    "explain": "İki faiz həddi illik gəlir və xərclərdən daha yüksək olan məbləğ əsasında müəyyən edilir."
+  },
+  {
+    "id": 45,
+    "diff": "orta",
+    "q": "“Araz” MMC uyğun adi malları iki ayrı alış aktı ilə əldə edib. Qanunda nəzərdə tutulan iki faiz məhdudiyyətinin “hər bir hal üzrə” tətbiqi hansı nəticəni verir?",
+    "options": [
+      "Məhdudiyyət bütün fərqli alış hallarına bir dəfəlik ümumi məbləğ kimi tətbiq edilir.",
+      "Məhdudiyyət hər bir müvafiq alış halı üzrə ayrıca nəzərə alınır.",
+      "Məhdudiyyət yalnız ilin ilk alışına tətbiq edilir.",
+      "Məhdudiyyət yalnız bir ildən sonra tətbiq edilir."
+    ],
+    "answer": 1,
+    "explain": "Qanunda iki faiz həddi hər bir müvafiq hal üzrə ayrıca məhdudiyyət kimi göstərilir."
+  },
+  {
+    "id": 46,
+    "diff": "orta",
+    "q": "“Araz” MMC uçotda olmayan fiziki şəxsdən alış aktı ilə daşınmaz əmlak alır. Şirkət bu alışın adi mallar üçün olan iki faiz qaydasına tabe olduğunu bildirir. Hansı cavab düzgündür?",
+    "options": [
+      "Daşınmaz əmlak adi mallar kimi iki faiz həddinə tabedir.",
+      "Daşınmaz əmlak iki faiz məhdudiyyətindən istisna olunan kateqoriyalardandır.",
+      "Daşınmaz əmlak üzrə xərc hər halda sıfır qəbul edilir.",
+      "Daşınmaz əmlak yalnız yarı məbləğdə çıxıla bilər."
+    ],
+    "answer": 1,
+    "explain": "Daşınmaz əmlak iki faiz məhdudiyyətindən istisna olunan kateqoriyalar sırasındadır."
+  },
+  {
+    "id": 47,
+    "diff": "orta",
+    "q": "“Zərgərlik” MMC uyğun qaydada qiymətli metal və ondan hazırlanmış məmulat alır. Şirkət bu malı adi mallar üçün tətbiq edilən iki faiz həddinə daxil etmək istəyir. Bu düzgündürmü?",
+    "options": [
+      "Bəli, qiymətli metal və məmulatlar iki faiz həddinə daxildir.",
+      "Xeyr, qiymətli daşlar, metallar və onlardan hazırlanan məmulatlar istisna olunur.",
+      "Bəli, lakin yalnız qiymətli daşlarla birlikdə satıldıqda tətbiq edilir.",
+      "Xeyr, çünki belə mallar üzrə xərc heç vaxt çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Qiymətli daşlar, qiymətli metallar və onlardan hazırlanmış məmulatlar iki faiz məhdudiyyətinin istisnalarıdır."
+  },
+  {
+    "id": 48,
+    "diff": "cetin",
+    "q": "“Araz” MMC uçotda olmayan fiziki şəxsdən alış aktı ilə həm avtomobil, həm də adi ofis ləvazimatı alıb. Hər iki alış üçün eyni iki faiz məhdudiyyətini tətbiq etmək istəyir. Hansı yanaşma düzgündür?",
+    "options": [
+      "Həm avtomobil, həm də ofis ləvazimatı iki faiz həddinə eyni qaydada daxildir.",
+      "Avtomobil istisna kateqoriyadadır, adi ofis ləvazimatı isə iki faiz həddinə daxil ola bilər.",
+      "Heç biri xərc kimi nəzərə alına bilməz.",
+      "Hər ikisi məhdudiyyətsiz gəlirdən çıxılır."
+    ],
+    "answer": 1,
+    "explain": "Avtomobil nəqliyyatı vasitələri istisna olunur. Adi mallar isə göstərilən şərtlərlə iki faiz məhdudiyyətinə tabedir."
+  },
+  {
+    "id": 49,
+    "diff": "asan",
+    "q": "“Araz” MMC faktiki mal təqdim edilmədən tərtib olunmuş sənədə əsasən xərc çıxmaq istəyir. Bu sənəd gəlirdən çıxılan xərci təsdiqləyən sənəd sayılırmı?",
+    "options": [
+      "Əmtəəsiz əməliyyat sənədi çıxılan xərci təsdiq edən sənəd sayılmır.",
+      "Əmtəəsiz əməliyyat sənədi hər zaman tam təsdiqedici sənəd sayılır.",
+      "Əmtəəsiz əməliyyat sənədi yalnız yarı məbləğ üçün təsdiqedici sayılır.",
+      "Əmtəəsiz əməliyyat sənədi yalnız elektron formada olduqda təsdiqedici sayılır."
+    ],
+    "answer": 0,
+    "explain": "Əmtəəsiz əməliyyat çərçivəsində əldə edilən sənədlər gəlirdən çıxılan xərci təsdiq etmir."
+  },
+  {
+    "id": 50,
+    "diff": "orta",
+    "q": "“Araz” MMC bank köçürməsi və formal sənəd göstərərək faktiki mal və ya xidmət olmayan əməliyyat üzrə xərc çıxmaq istəyir. Bank köçürməsinin olması bu sənədi çıxılan xərc üçün yetərli sübut edirmi?",
+    "options": [
+      "Bəli, bank köçürməsi olduqda faktiki əməliyyatın olub-olmaması əhəmiyyət daşımır.",
+      "Xeyr, əmtəəsiz əməliyyat çərçivəsindəki sənəd çıxılan xərci təsdiqləyən sənəd hesab edilmir.",
+      "Bəli, lakin yalnız köçürmə xarici valyutada olarsa.",
+      "Xeyr, çünki bank köçürmələri ümumiyyətlə sübut ola bilməz."
+    ],
+    "answer": 1,
+    "explain": "Faktiki əmtəə və ya əməliyyat olmayan sənəd, bank köçürməsi olsa belə, çıxılan xərci təsdiq edən sənəd sayılmır."
+  },
+  {
+    "id": 51,
+    "diff": "asan",
+    "q": "“Araz” MMC xaricdən borc alıb və faiz ödəyir. Faizin gəlirdən çıxılması üçün yuxarı hədd ümumən hansı göstərici ilə məhdudlaşır?",
+    "options": [
+      "Faiz məbləği heç bir hədd olmadan gəlirdən çıxılır.",
+      "Faiz eyni valyuta və oxşar müddət üzrə banklararası orta səviyyənin 125 faizindən artıq olmamaqla çıxılır.",
+      "Faiz yalnız əsas borcun iki faizi qədər çıxılır.",
+      "Faiz yalnız Mərkəzi Bankın uçot dərəcəsi qədər çıxılır."
+    ],
+    "answer": 1,
+    "explain": "Xarici borclar üzrə faizlər banklararası orta faiz səviyyəsinin 125 faizindən artıq olmamaq şərti ilə çıxılır."
+  },
+  {
+    "id": 52,
+    "diff": "orta",
+    "q": "“Araz” MMC qarşılıqlı asılı olduğu şirkətdən borc alıb və həmin şirkətə faiz ödəyir. Şirkət xarici borc olmadığı üçün faiz məhdudiyyətinin tətbiq edilmədiyini bildirir. Hansı cavab düzgündür?",
+    "options": [
+      "Düzgündür, asılı şəxslər arasındakı faizə heç bir hədd tətbiq edilmir.",
+      "Düzgün deyil, qarşılıqlı asılı şəxslərin bir-birinə ödədiyi faizlər də müvafiq həddə tabedir.",
+      "Düzgündür, lakin yalnız borc manatla olduqda.",
+      "Düzgün deyil, çünki asılı şəxslərdən borc almaq qadağandır."
+    ],
+    "answer": 1,
+    "explain": "Qarşılıqlı asılı şəxslərin bir-birinə ödədiyi faizlər də göstərilən faiz məhdudiyyətinə daxildir."
+  },
+  {
+    "id": 53,
+    "diff": "cetin",
+    "q": "“Araz” MMC hesablama metodundan istifadə edir və xaricdən aldığı borc üzrə dövrün sonunda faiz hələ faktiki ödənilməyib. Faiz limitinin hesablanmasında şirkət hansı məbləği nəzərə almalıdır?",
+    "options": [
+      "Şirkət yalnız faktiki kassadan çıxmış faiz məbləğini nəzərə almalıdır.",
+      "Şirkət həmin dövr üzrə ödənilməli faiz məbləğini nəzərə almalıdır.",
+      "Şirkət yalnız əsas borcun məbləğini nəzərə almalıdır.",
+      "Şirkət faiz ödənmədiyi üçün heç bir məbləği nəzərə almamalıdır."
+    ],
+    "answer": 1,
+    "explain": "Hesablama metodu tətbiq ediləndə faktiki ödənən deyil, ödənilməli faiz məbləği nəzərə alınır."
+  },
+  {
+    "id": 54,
+    "diff": "orta",
+    "q": "“Araz” MMC avro ilə və iki illik müddətə borc alıb. Faizin çıxıla bilən həddini müqayisə edərkən şirkət hansı banklararası göstəricini seçməlidir?",
+    "options": [
+      "İstənilən valyuta və müddət üzrə ən aşağı bank faizini seçməlidir.",
+      "Eyni valyuta və oxşar müddət üzrə banklararası orta faiz göstəricisini seçməlidir.",
+      "Yalnız manatla bir gecəlik kredit faizini seçməlidir.",
+      "Şirkətin əvvəlki il ödədiyi faktiki faizi seçməlidir."
+    ],
+    "answer": 1,
+    "explain": "Müqayisə eyni valyuta və oxşar müddət üzrə banklararası faizlərin orta səviyyəsi ilə aparılır."
+  },
+  {
+    "id": 55,
+    "diff": "cetin",
+    "q": "“Araz” MMC-nin borc faizi üçün uyğun banklararası kredit hərracı keçirilməyib. Şirkət istənilən kommersiya bankının elan etdiyi faizdən istifadə etmək istəyir. Hansı yanaşma düzgündür?",
+    "options": [
+      "Şirkət istənilən bankın reklam faizini seçə bilər.",
+      "Şirkət Mərkəzi Bankın dərc etdiyi banklararası kreditlər üzrə orta faiz səviyyəsini əsas götürməlidir.",
+      "Şirkət faiz limitini sıfır qəbul etməlidir.",
+      "Şirkət heç bir müqayisə aparmadan faktiki faizi tam çıxmalıdır."
+    ],
+    "answer": 1,
+    "explain": "Banklararası kredit hərracı keçirilmədikdə Mərkəzi Bankın dərc etdiyi banklararası orta faiz səviyyəsi əsas götürülür."
+  },
+  {
+    "id": 56,
+    "diff": "cetin",
+    "q": "“Araz” MMC-nin uyğun banklararası orta faiz göstəricisi 8 faizdir. Şirkət xarici borc üzrə 11 faiz ödəyib. Başqa məhdudiyyət olmadığını nəzərə alsaq, faiz üzrə ən çox hansı dərəcə həddində xərc çıxıla bilər?",
+    "options": [
+      "Şirkət 8 faizdən çox olmayan faizi gəlirdən çıxa bilər.",
+      "Şirkət 10 faizdən çox olmayan faizi gəlirdən çıxa bilər.",
+      "Şirkət faktiki 11 faizin hamısını gəlirdən çıxa bilər.",
+      "Şirkət yalnız 2 faiz dərəcəsində faizi gəlirdən çıxa bilər."
+    ],
+    "answer": 1,
+    "explain": "Orta səviyyənin 125 faizi 10 faizə bərabərdir. Buna görə 11 faizin hamısı deyil, bu həddədək olan hissə çıxıla bilər."
+  },
+  {
+    "id": 57,
+    "diff": "orta",
+    "q": "“Araz” MMC qanunvericilikdə xüsusi qaydada tənzimlənən şəxsdən borc alıb. Şirkət bu əməliyyata yalnız adi faiz limiti ilə yanaşmaq istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Yalnız adi faiz limiti tətbiq edilir və xüsusi qaydalar nəzərə alınmır.",
+      "Həmin şəxslərdən alınan borclara onlar üçün nəzərdə tutulan xüsusi müddəalar da tətbiq edilir.",
+      "Belə borclara heç bir vergi qaydası tətbiq edilmir.",
+      "Belə borclar üzrə faiz həmişə sıfır qəbul edilir."
+    ],
+    "answer": 1,
+    "explain": "Xüsusi qaydada nəzərdə tutulan şəxslərdən alınan borclar üzrə həmin xüsusi müddəalar tətbiq edilir."
+  },
+  {
+    "id": 58,
+    "diff": "cetin",
+    "q": "“Araz” MMC xüsusi qaydada tənzimlənən şəxsdən borc alıb və faiz dərəcəsi ümumi həddə uyğundur. Şirkət bu səbəbdən əlavə xüsusi tələbləri yoxlamır. Bu yanaşma kifayətdirmi?",
+    "options": [
+      "Bəli, faiz ümumi həddə uyğundursa bütün xüsusi tələblər aradan qalxır.",
+      "Xeyr, ümumi faiz həddindən əlavə həmin şəxslər üçün nəzərdə tutulan xüsusi qaydalar da tətbiq edilir.",
+      "Bəli, lakin yalnız borc xarici valyutada olduqda.",
+      "Xeyr, çünki belə borclar üzrə faiz həmişə çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Bu tip borclara dair xüsusi müddəalar ayrıca tətbiq olunur; təkcə ümumi faiz həddini yoxlamaq kifayət etmir."
+  },
+  {
+    "id": 59,
+    "diff": "orta",
+    "q": "“Araz” MMC xaricdən aldığı, istisna kateqoriyasına daxil olmayan borcun məbləğini xalis aktivlərinin iki qatından çox artırıb. Artıq borc hissəsinə hesablanan faiz üçün hansı nəticə düzgündür?",
+    "options": [
+      "Artıq borc hissəsinə görə faiz tam məbləğdə gəlirdən çıxılır.",
+      "Xalis aktivlərin iki qatını aşan borc hissəsinə görə hesablanan faiz gəlirdən çıxılmır.",
+      "Artıq borc hissəsinə görə faiz yalnız yarı məbləğdə çıxılır.",
+      "Artıq borc hissəsinə görə faiz növbəti ilə keçirilir."
+    ],
+    "answer": 1,
+    "explain": "İstisna olmayan xarici borc xalis aktivlərin iki qatını aşdıqda, aşan hissəyə aid faiz gəlirdən çıxılmır."
+  },
+  {
+    "id": 60,
+    "diff": "cetin",
+    "q": "“Araz” MMC xarici bankdan borc alıb və borc məbləği xalis aktivlərinin üç qatıdır. Şirkət borcun xarici bank tərəfindən verilməsini nəzərə alaraq ikiqat xalis aktiv məhdudiyyətinə etiraz edir. Hansı cavab düzgündür?",
+    "options": [
+      "Şirkət haqlıdır, xarici bank və kredit təşkilatlarının verdiyi borclar bu məhdudiyyətdən istisnadır.",
+      "Şirkət haqsızdır, bütün xarici borclar istisnasız ikiqat həddə tabedir.",
+      "Şirkət haqlıdır, lakin yalnız borc bir ildən qısa müddətlidirsə.",
+      "Şirkət haqsızdır, çünki xarici bankdan borc almaq qadağandır."
+    ],
+    "answer": 0,
+    "explain": "Xarici bank və kredit təşkilatlarının verdiyi borclar ikiqat xalis aktiv məhdudiyyətinin istisnaları sırasındadır."
+  },
+  {
+    "id": 61,
+    "diff": "cetin",
+    "q": "“Araz” MMC xarici birjada ticarət olunan istiqraz buraxılışı üzrə borcludur və borc məbləği xalis aktivlərinin iki qatını aşır. Şirkət həmin borcu adi xarici borc kimi məhdudlaşdırmaq istəyir. Hansı yanaşma düzgündür?",
+    "options": [
+      "İstiqraz üzrə borc istisnasız ikiqat xalis aktiv həddinə tabedir.",
+      "Xarici birjada ticarət olunan istiqrazlar üzrə borclar bu məhdudiyyətdən istisna olunur.",
+      "İstiqraz üzrə borcun yalnız yarısı istisna olunur.",
+      "İstiqraz üzrə borc heç bir halda faiz yarada bilməz."
+    ],
+    "answer": 1,
+    "explain": "Xarici birjalarda ticarət olunan istiqrazlar üzrə borclar ikiqat xalis aktiv məhdudiyyətinin istisnalarıdır."
+  },
+  {
+    "id": 62,
+    "diff": "orta",
+    "q": "Rezident kredit təşkilatı xaricdən borc alıb və borcunun məbləği xalis aktivlərinin iki qatını aşır. Bu kredit təşkilatına ikiqat xalis aktiv məhdudiyyəti tətbiq edilirmi?",
+    "options": [
+      "Bəli, məhdudiyyət bütün rezident kredit təşkilatlarına tətbiq edilir.",
+      "Xeyr, bu məhdudiyyət rezident banklara və kredit təşkilatlarına aid edilmir.",
+      "Bəli, lakin yalnız dövlət iştiraklı kredit təşkilatlarına tətbiq edilir.",
+      "Xeyr, çünki kredit təşkilatları faiz ödəyə bilməz."
+    ],
+    "answer": 1,
+    "explain": "İkiqat xalis aktivlə bağlı bu məhdudiyyət rezident banklara və kredit təşkilatlarına şamil edilmir."
+  },
+  {
+    "id": 63,
+    "diff": "cetin",
+    "q": "“Araz” MMC-nin xalis aktivləri 1 milyon manat, istisna olmayan xarici borcu 3 milyon manatdır. Borc üzrə hesablanan faiz 300 000 manatdır və faiz borc məbləği ilə mütənasibdir. Hansı faiz hissəsi ikiqat xalis aktiv qaydasına görə gəlirdən çıxılmır?",
+    "options": [
+      "Faizin hamısı, yəni 300 000 manat gəlirdən çıxılmır.",
+      "Xalis aktivlərin iki qatını aşan 1 milyon manatlıq borc hissəsinə düşən 100 000 manat faiz gəlirdən çıxılmır.",
+      "Faizin yalnız yarısı, yəni 150 000 manat gəlirdən çıxılmır.",
+      "Heç bir faiz çıxılmır, çünki borc xaricdən alınıb."
+    ],
+    "answer": 1,
+    "explain": "İkiqat xalis aktiv həddi 2 milyon manatdır. Artıq 1 milyon manat borc ümumi borcun üçdə biri olduğundan ona düşən 100 000 manat faiz çıxılmır."
+  },
+  {
+    "id": 64,
+    "diff": "cetin",
+    "q": "“Araz” MMC xarici borc üzrə faiz dərəcəsinin banklararası orta səviyyənin 125 faizi həddinə uyğun olduğunu müəyyən edib. Borcun məbləği isə istisna olmayan halda xalis aktivlərin iki qatını aşır. Şirkət faiz dərəcəsi uyğun olduğuna görə artıq borc hissəsinə faizi də tam çıxmaq istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Faiz dərəcəsi uyğun olduğu üçün bütün faiz tam məbləğdə çıxılır.",
+      "İkiqat xalis aktiv məhdudiyyəti digər faiz qaydalarından asılı olmayaraq artıq borc hissəsinə aid faizin çıxılmasına mane olur.",
+      "İkiqat xalis aktiv məhdudiyyəti yalnız faiz dərəcəsi həddi pozulduqda tətbiq edilir.",
+      "Artıq borc hissəsinə faiz yalnız iki faiz həddində çıxılır."
+    ],
+    "answer": 1,
+    "explain": "İkiqat xalis aktiv məhdudiyyəti digər faiz qaydalarından asılı olmayaraq tətbiq edilir."
+  },
+  {
+    "id": 65,
+    "diff": "orta",
+    "q": "“Araz” MMC xarici borc üzrə ikiqat məhdudiyyətin tətbiqini hesablayır. Müqayisə üçün əsas götürülən göstərici hansıdır?",
+    "options": [
+      "Şirkətin illik dövriyyəsi əsas götürülür.",
+      "Şirkətin xalis aktivləri, yəni kapitalı əsas götürülür.",
+      "Şirkətin əməkdaşlarının sayı əsas götürülür.",
+      "Şirkətin əvvəlki ilin vergi məbləği əsas götürülür."
+    ],
+    "answer": 1,
+    "explain": "Bu məhdudiyyətdə borc şirkətin xalis aktivləri, yəni kapitalı ilə müqayisə edilir."
+  },
+  {
+    "id": 66,
+    "diff": "orta",
+    "q": "“Araz” MMC-nin xarici borcu xalis aktivlərinin tam iki qatına bərabərdir və borc istisna kateqoriyasına aid deyil. Yalnız bu hədd baxımından faiz üçün hansı nəticə düzgündür?",
+    "options": [
+      "Borc ikiqat həddi aşmadığı üçün artıq hissəyə aid çıxılmayan faiz yaranmır.",
+      "Borc ikiqata bərabər olduğu üçün bütün faiz avtomatik çıxılmır.",
+      "Borc ikiqata bərabər olduqda faizin yalnız yarısı çıxılır.",
+      "Borc xaricdən alındığı üçün bütün faiz çıxılmır."
+    ],
+    "answer": 0,
+    "explain": "Məhdudiyyət xalis aktivlərin iki qatından çox olan borc hissəsinə tətbiq edilir. Tam ikiqat məbləğ artıq hissə yaratmır."
+  },
+  {
+    "id": 67,
+    "diff": "asan",
+    "q": "“Araz” MMC alıcıya satdığı malın gəlirini əvvəlki dövrdə ümumi gəlirinə daxil edib. Sonradan həmin alıcıdan olan borc ümidsiz borca çevrilir. Şirkətin bu borcla bağlı hansı hüququ yarana bilər?",
+    "options": [
+      "Əvvəl gəlirə daxil edilmiş məbləğlə bağlı ümidsiz borc gəlirdən çıxıla bilər.",
+      "Ümidsiz borc heç vaxt gəlirdən çıxıla bilməz.",
+      "Ümidsiz borc yalnız satış gəliri əvvəllər uçota alınmayıbsa çıxılır.",
+      "Ümidsiz borc yalnız borclu fiziki şəxs olduqda çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Mal, iş və ya xidmət üzrə gəlir əvvəllər ümumi gəlirə daxil edilibsə, onunla bağlı ümidsiz borc gəlirdən çıxıla bilər."
+  },
+  {
+    "id": 68,
+    "diff": "orta",
+    "q": "“Araz” MMC xidmət göstərib, lakin bu xidmət üzrə gəliri heç vaxt ümumi gəlirinə daxil etməyib. Sonradan müştərinin borcu ümidsiz hesab olunur. Şirkət həmin borcu bu qayda ilə gəlirdən çıxa bilərmi?",
+    "options": [
+      "Bəli, hər bir ümidsiz borc əvvəlki uçotdan asılı olmayaraq çıxılır.",
+      "Xeyr, ümidsiz borcun çıxılması üçün əlaqəli gəlir əvvəllər ümumi gəlirə daxil edilmiş olmalıdır.",
+      "Bəli, lakin yalnız borcun yarısı çıxılır.",
+      "Xeyr, çünki xidmət üzrə borclar heç vaxt ümidsiz borc sayılmır."
+    ],
+    "answer": 1,
+    "explain": "Ümidsiz borcun çıxılması üçün mal, iş və ya xidmətlə bağlı gəlir əvvəlcə ümumi gəlirə daxil edilmiş olmalıdır."
+  },
+  {
+    "id": 69,
+    "diff": "cetin",
+    "q": "“Araz” MMC satış gəlirini əvvəlki dövrdə ümumi gəlirinə daxil edib və müştərinin borcunun ümidsiz olduğunu müəyyənləşdirib. Lakin şirkət borcu mühasibat kitablarında dəyəri olmayan borc kimi silməyib. Şirkət həmin dövrdə xərc çıxmaq istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Gəlir əvvəllər uçota alındığı üçün borc dərhal çıxılır.",
+      "Borc mühasibat kitablarında dəyəri olmayan borc kimi silindiyi vaxt gəlirdən çıxıla bilər.",
+      "Borc yalnız beş il keçdikdən sonra çıxıla bilər.",
+      "Borcun ümidsiz olması onun heç vaxt çıxılmaması deməkdir."
+    ],
+    "answer": 1,
+    "explain": "Ümidsiz borc üçün əlaqəli gəlirin əvvəlki uçotu ilə yanaşı, borcun mühasibat kitablarında dəyəri olmayan borc kimi silinməsi tələb olunur."
+  },
+  {
+    "id": 70,
+    "diff": "orta",
+    "q": "“Araz” MMC müştərinin borcunu mühasibat kitablarında dəyəri olmayan borc kimi silib. Əlaqəli satış gəliri də əvvəllər ümumi gəlirə daxil edilmişdi. Xərcin çıxılması üçün düzgün vaxt hansıdır?",
+    "options": [
+      "Borcun yaranmasından dərhal sonrakı gün.",
+      "Borcun mühasibat kitablarında dəyəri olmayan borc kimi silindiyi vaxt.",
+      "Müştərinin ilk ödəniş gecikməsi vaxtı.",
+      "Şirkətin növbəti il istədiyi istənilən vaxt."
+    ],
+    "answer": 1,
+    "explain": "Ümidsiz borc məbləğinin gəlirdən çıxılmasına onun mühasibat kitablarında dəyəri olmayan borc kimi silindiyi vaxt yol verilir."
+  },
+  {
+    "id": 71,
+    "diff": "asan",
+    "q": "Bank aktivlərin təsnifatından asılı olaraq xüsusi ehtiyat yaradır. Bu ehtiyatın vergi məqsədləri üçün gəlirdən çıxılması hansı ümumi şərtlə mümkündür?",
+    "options": [
+      "Bankın yaratdığı hər ehtiyat avtomatik çıxılır.",
+      "Ehtiyat müvafiq qaydalar çərçivəsində yaradıldıqda gəlirdən çıxıla bilər.",
+      "Bank ehtiyatları heç vaxt gəlirdən çıxılmır.",
+      "Ehtiyat yalnız xarici bank üçün çıxılır."
+    ],
+    "answer": 1,
+    "explain": "Banklar və müəyyən kredit təşkilatları aktivlərin təsnifatına əsaslanan xüsusi ehtiyatları müvafiq qaydalara uyğun olduqda gəlirdən çıxa bilərlər."
+  },
+  {
+    "id": 72,
+    "diff": "cetin",
+    "q": "Bank olmayan kredit təşkilatı problemli aktivlər üçün xüsusi ehtiyat yaradıb, lakin ehtiyat səlahiyyətli qaydalarla deyil, yalnız rəhbərliyin daxili qərarı ilə hesablanıb. Şirkət bu məbləği bank ehtiyatı kimi çıxmaq istəyir. Hansı cavab düzgündür?",
+    "options": [
+      "Daxili qərar kifayət etdiyindən ehtiyat tam məbləğdə çıxılır.",
+      "Xüsusi ehtiyatın çıxılması aktiv təsnifatı və müəyyən olunmuş qaydalara uyğunluq tələb etdiyindən daxili qərar təkbaşına kifayət etmir.",
+      "Kredit təşkilatları heç bir ehtiyat yarada bilməz.",
+      "Ehtiyat yalnız xalis aktivlərin iki faizi qədər çıxılır."
+    ],
+    "answer": 1,
+    "explain": "Xüsusi ehtiyatların çıxılması üçün aktivlərin təsnifatı və müəyyən edilmiş qaydalara uyğun yaradılması vacibdir."
+  },
+  {
+    "id": 73,
+    "diff": "orta",
+    "q": "Müflis elan olunmuş bank xüsusi ehtiyat yaradıb. Bu ehtiyatın vergi məqsədləri üçün gəlirdən çıxılması barədə hansı yanaşma düzgündür?",
+    "options": [
+      "Müflis banklar heç vaxt xüsusi ehtiyat üzrə xərc çıxmır.",
+      "Müflis bank müəyyən olunmuş qaydalara əsasən yaratdığı xüsusi ehtiyatı gəlirdən çıxa bilər.",
+      "Müflis bankın bütün borcları avtomatik gəlirdən çıxılır.",
+      "Müflis bank yalnız xarici borclar üzrə ehtiyat yarada bilər."
+    ],
+    "answer": 1,
+    "explain": "Müflis elan edilmiş banklar müəyyən olunmuş qaydada xüsusi ehtiyat yaratmaqla həmin məbləği gəlirdən çıxa bilərlər."
+  },
+  {
+    "id": 74,
+    "diff": "asan",
+    "q": "Sığorta fəaliyyəti ilə məşğul olan hüquqi şəxs qanunvericiliklə müəyyən edilmiş normalara uyğun ehtiyat sığorta fondu yaradır. Bu ayırma vergi uçotunda necə nəzərə alına bilər?",
+    "options": [
+      "Normaya uyğun ehtiyat sığorta fondu ayırması gəlirdən çıxıla bilər.",
+      "Sığorta ehtiyatı heç bir halda gəlirdən çıxılmır.",
+      "Sığorta ehtiyatı yalnız bank tərəfindən yaradıldıqda çıxılır.",
+      "Sığorta ehtiyatı yalnız iki faiz həddində çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Sığorta fəaliyyəti ilə məşğul olan hüquqi şəxsin normaya uyğun ehtiyat sığorta fonduna ayırması gəlirdən çıxıla bilər."
+  },
+  {
+    "id": 75,
+    "diff": "orta",
+    "q": "“Etibarlı Sığorta” MMC ehtiyat sığorta fonduna ayırma edib, lakin ayırmanın məbləği və qaydası qanunvericiliklə müəyyən edilmiş normalara uyğun deyil. Şirkət məbləğin “sığorta ehtiyatı” adlanmasına əsasən tam çıxılmasını istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Ehtiyatın adı sığorta fondu olduğu üçün tam məbləğdə çıxılır.",
+      "Yalnız qanunvericiliklə müəyyən edilmiş normalara uyğun ayırmalar gəlirdən çıxıla bilər.",
+      "Sığorta fonduna ayırmalar həmişə iki faiz həddində çıxılır.",
+      "Sığorta fonduna ayırmalar heç vaxt gəlirdən çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Sığorta ehtiyatı üzrə çıxılma ayırmanın qanunvericiliklə müəyyən edilmiş normalara uyğun olmasından asılıdır."
+  },
+  {
+    "id": 76,
+    "diff": "orta",
+    "q": "“Araz” MMC sığorta fəaliyyəti ilə məşğul deyil, lakin gələcək risklər üçün “sığorta ehtiyatı” adlı fond yaradıb. Şirkət sığorta şirkətləri üçün olan qayda ilə bu ayırmanı çıxmaq istəyir. Bu düzgündürmü?",
+    "options": [
+      "Bəli, hər hüquqi şəxs sığorta ehtiyatını eyni qaydada çıxır.",
+      "Xeyr, bu qayda sığorta fəaliyyəti ilə məşğul olan hüquqi şəxslərə aiddir.",
+      "Bəli, lakin yalnız fondun yarısı çıxılır.",
+      "Xeyr, çünki heç bir hüquqi şəxs ehtiyat fondu yarada bilməz."
+    ],
+    "answer": 1,
+    "explain": "Ehtiyat sığorta fonduna dair çıxılma hüququ sığorta fəaliyyəti ilə məşğul olan hüquqi şəxslərə verilir."
+  },
+  {
+    "id": 77,
+    "diff": "asan",
+    "q": "“Araz” MMC gəlir əldə etmək məqsədilə yeni məhsul üzrə elmi tədqiqat aparır və müvafiq tədqiqat xərci çəkir. Bu xərcin vergi uçotunda ümumi nəticəsi necədir?",
+    "options": [
+      "Gəlir məqsədli elmi tədqiqat xərci, kapital xarakterli istisnalar nəzərə alınmaqla, gəlirdən çıxılır.",
+      "Elmi tədqiqat xərci heç bir halda gəlirdən çıxılmır.",
+      "Elmi tədqiqat xərci yalnız banklar üçün gəlirdən çıxılır.",
+      "Elmi tədqiqat xərci yalnız iki faiz həddində gəlirdən çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Gəlir götürmək məqsədilə aparılan elmi tədqiqat, müəyyən edilmiş kapital xarakterli istisnalar xaricində, gəlirdən çıxılır."
+  },
+  {
+    "id": 78,
+    "diff": "orta",
+    "q": "“Araz” MMC gəlir məqsədli yeni məhsul üzrə layihə-axtarış və təcrübə-konstruktor işləri aparıb. Bu işlərə çəkilən, əsas vəsaitlə bağlı olmayan xərclər üçün hansı yanaşma düzgündür?",
+    "options": [
+      "Layihə-axtarış və təcrübə-konstruktor xərcləri gəlir məqsədli olduqda gəlirdən çıxıla bilər.",
+      "Bu xərclər yalnız məhsul satışa çıxarıldıqdan sonra çıxıla bilər.",
+      "Bu xərclər heç vaxt gəlirdən çıxılmır.",
+      "Bu xərclər yalnız sığorta şirkətləri üçün çıxılır."
+    ],
+    "answer": 0,
+    "explain": "Gəlir götürmək məqsədli layihə-axtarış və təcrübə-konstruktor işlərinə çəkilən, kapital xarakterli olmayan xərclər çıxılır."
+  },
+  {
+    "id": 79,
+    "diff": "asan",
+    "q": "“Araz” MMC gəlir məqsədli araşdırma layihəsi üçün laboratoriya avadanlığı alıb və quraşdırıb. Şirkət bu alış və quraşdırma məbləğini elmi tədqiqat xərci adı ilə birbaşa gəlirdən çıxmaq istəyir. Bu mümkündürmü?",
+    "options": [
+      "Bəli, elmi tədqiqatla bağlı hər bir xərc birbaşa gəlirdən çıxılır.",
+      "Xeyr, əsas vəsaitin alınması və quraşdırılması ilə bağlı xərclər istisna olunur.",
+      "Bəli, lakin yalnız avadanlıq yeni olduqda çıxılır.",
+      "Xeyr, çünki elmi tədqiqat xərcləri ümumiyyətlə çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Elmi tədqiqat məqsədli olsa da, əsas vəsaitlərin alınması və quraşdırılması ilə bağlı xərclər birbaşa çıxılmır."
+  },
+  {
+    "id": 80,
+    "diff": "cetin",
+    "q": "“Araz” MMC gəlir gətirəcək yeni məhsul üçün layihə-axtarış işinə 30 000 manat, həmin layihə üçün yeni avadanlığın alınması və quraşdırılmasına 70 000 manat xərcləyib. Şirkət bütün 100 000 manatı tədqiqat xərci kimi birbaşa gəlirdən çıxmaq istəyir. Hansı nəticə düzgündür?",
+    "options": [
+      "Gəlir məqsədi olduğu üçün 100 000 manatın hamısı birbaşa gəlirdən çıxılır.",
+      "Layihə-axtarış işinə aid 30 000 manat çıxıla bilər, avadanlığın alınması və quraşdırılmasına aid 70 000 manat isə kapital xarakterli istisnadır.",
+      "Yalnız avadanlığın alınmasına aid 70 000 manat gəlirdən çıxılır.",
+      "Heç bir məbləğ gəlirdən çıxıla bilməz, çünki layihə-axtarış işləri çıxılmır."
+    ],
+    "answer": 1,
+    "explain": "Gəlir məqsədli layihə-axtarış xərcləri çıxılır. Əsas vəsaitin alınması və quraşdırılması ilə bağlı kapital xərcləri isə bu çıxılmadan istisnadır."
+  }
+];
+
+
+(function () {
+  "use strict";
+
+  var DIFF_LABEL = {
+    asan: "Asan",
+    orta: "Orta",
+    cetin: "Çətin",
+    "daha-cetin": "Daha çətin"
+  };
+  var LETTERS = ["A", "B", "C", "D"];
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  var els = {
+    start: $("screen-start"),
+    quiz: $("screen-quiz"),
+    result: $("screen-result"),
+    diff: $("diff-filter"),
+    count: $("count-filter"),
+    bankInfo: $("bank-info"),
+    btnStart: $("btn-start"),
+    btnExit: $("btn-exit"),
+    btnNext: $("btn-next"),
+    btnRestart: $("btn-restart"),
+    btnHome: $("btn-home"),
+    qProgress: $("q-progress"),
+    qDiff: $("q-diff"),
+    progressFill: $("progress-fill"),
+    liveScore: $("live-score"),
+    qRef: $("q-ref"),
+    qText: $("q-text"),
+    options: $("options"),
+    feedback: $("feedback"),
+    resultPercent: $("result-percent"),
+    resultSummary: $("result-summary"),
+    statCorrect: $("stat-correct"),
+    statWrong: $("stat-wrong"),
+    statTotal: $("stat-total")
+  };
+
+  var deck = [];
+  var index = 0;
+  var score = 0;
+  var answered = false;
+  var starting = false;
+
+  function showError(msg) {
+    var box = $("js-error");
+    if (box) {
+      box.textContent = msg;
+      box.style.display = "block";
+    } else {
+      alert(msg);
+    }
+  }
+
+  function showScreen(name) {
+    if (els.start) els.start.classList.remove("active");
+    if (els.quiz) els.quiz.classList.remove("active");
+    if (els.result) els.result.classList.remove("active");
+    if (els[name]) els[name].classList.add("active");
+    try {
+      window.scrollTo(0, 0);
+    } catch (e) {}
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    var i, j, t;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function filteredPool() {
+    if (typeof QUESTIONS === "undefined" || !QUESTIONS || !QUESTIONS.length) {
+      return [];
+    }
+    var d = els.diff ? els.diff.value : "all";
+    if (d === "all") return QUESTIONS.slice();
+    return QUESTIONS.filter(function (q) {
+      return q.diff === d;
+    });
+  }
+
+  function updateBankInfo() {
+    if (!els.bankInfo) return;
+    if (typeof QUESTIONS === "undefined") {
+      els.bankInfo.textContent = "Suallar yüklənmədi. Faylı Chrome ilə açın.";
+      return;
+    }
+    var pool = filteredPool();
+    var by = { asan: 0, orta: 0, cetin: 0, "daha-cetin": 0 };
+    QUESTIONS.forEach(function (q) {
+      if (by[q.diff] !== undefined) by[q.diff]++;
+    });
+    els.bankInfo.textContent =
+      "Seçilmiş: " +
+      pool.length +
+      " sual · Bank: " +
+      QUESTIONS.length +
+      " (Asan " +
+      by.asan +
+      ", Orta " +
+      by.orta +
+      ", Çətin " +
+      by.cetin +
+      ", Daha çətin " +
+      by["daha-cetin"] +
+      ")";
+  }
+
+  function startQuiz(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    if (starting) return;
+    starting = true;
+    try {
+      if (typeof QUESTIONS === "undefined" || !QUESTIONS.length) {
+        showError("Suallar yüklənməyib. Faylı Chrome və ya Safari ilə açın.");
+        starting = false;
+        return;
+      }
+      var pool = shuffle(filteredPool());
+      if (!pool.length) {
+        if (els.bankInfo) els.bankInfo.textContent = "Bu filtrə uyğun sual yoxdur.";
+        starting = false;
+        return;
+      }
+      var raw = els.count ? els.count.value : "20";
+      var n = raw === "all" ? pool.length : Math.min(Number(raw) || 20, pool.length);
+      deck = pool.slice(0, n);
+      index = 0;
+      score = 0;
+      answered = false;
+      if (els.liveScore) els.liveScore.textContent = "0";
+      showScreen("quiz");
+      renderQuestion();
+    } catch (err) {
+      showError("Xəta: " + (err && err.message ? err.message : String(err)));
+    }
+    starting = false;
+  }
+
+  function renderQuestion() {
+    answered = false;
+    if (els.btnNext) {
+      els.btnNext.disabled = true;
+      els.btnNext.textContent = index === deck.length - 1 ? "Nəticə" : "Növbəti";
+    }
+    if (els.feedback) {
+      els.feedback.className = "feedback hidden";
+      els.feedback.innerHTML = "";
+    }
+
+    var item = deck[index];
+    if (!item) return;
+
+    if (els.qProgress) els.qProgress.textContent = index + 1 + " / " + deck.length;
+    if (els.qDiff) {
+      els.qDiff.textContent = DIFF_LABEL[item.diff] || item.diff;
+      els.qDiff.className = "badge " + item.diff;
+    }
+    if (els.progressFill) {
+      els.progressFill.style.width = (index / deck.length) * 100 + "%";
+    }
+    if (els.qRef) {
+      els.qRef.textContent = "";
+      els.qRef.className = "q-ref hidden";
+    }
+    if (els.qText) els.qText.textContent = item.q;
+
+    if (!els.options) return;
+    els.options.innerHTML = "";
+    (item.options || []).forEach(function (text, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option";
+      btn.setAttribute("data-i", String(i));
+
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = LETTERS[i] || String(i + 1);
+
+      var label = document.createElement("span");
+      label.className = "label";
+      label.textContent = text;
+
+      btn.appendChild(letter);
+      btn.appendChild(label);
+      bindTap(btn, function () {
+        selectAnswer(i);
+      });
+      els.options.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(choice) {
+    if (answered) return;
+    answered = true;
+
+    var item = deck[index];
+    var buttons = els.options ? els.options.querySelectorAll(".option") : [];
+    var correct = item.answer;
+    var i;
+
+    for (i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (i === correct) buttons[i].classList.add("correct");
+      if (i === choice && choice !== correct) buttons[i].classList.add("wrong");
+      if (i === correct && choice !== correct) buttons[i].classList.add("missed");
+    }
+
+    var ok = choice === correct;
+    if (ok) score += 1;
+    if (els.liveScore) els.liveScore.textContent = String(score);
+
+    if (els.feedback) {
+      els.feedback.className = "feedback " + (ok ? "ok" : "bad");
+      if (ok) {
+        els.feedback.innerHTML = "<strong>Düzgün!</strong>" + (item.explain || "");
+      } else {
+        els.feedback.innerHTML =
+          "<strong>Səhv.</strong> Düzgün cavab: <b>" +
+          (LETTERS[correct] || "") +
+          ") " +
+          (item.options[correct] || "") +
+          "</b><br/><br/>" +
+          (item.explain || "");
+      }
+    }
+
+    if (els.btnNext) els.btnNext.disabled = false;
+    if (els.progressFill) {
+      els.progressFill.style.width = ((index + 1) / deck.length) * 100 + "%";
+    }
+  }
+
+  function next(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    if (!answered) return;
+    if (index >= deck.length - 1) {
+      finish();
+      return;
+    }
+    index += 1;
+    renderQuestion();
+  }
+
+  function finish() {
+    var total = deck.length;
+    var wrong = total - score;
+    var pct = total ? Math.round((score / total) * 100) : 0;
+    if (els.resultPercent) els.resultPercent.textContent = pct + "%";
+    if (els.resultSummary) {
+      els.resultSummary.textContent =
+        pct >= 80
+          ? "Əla nəticə!"
+          : pct >= 60
+            ? "Yaxşıdır, bir az daha məşq et."
+            : "Təkrar oxu və yenidən sınan.";
+    }
+    if (els.statCorrect) els.statCorrect.textContent = String(score);
+    if (els.statWrong) els.statWrong.textContent = String(wrong);
+    if (els.statTotal) els.statTotal.textContent = String(total);
+    showScreen("result");
+  }
+
+  function goHome(ev) {
+    if (ev) {
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+    }
+    window.location.href = "index.html";
+  }
+
+  function bindTap(el, fn) {
+    if (!el) return;
+    var locked = false;
+    function run(e) {
+      if (locked) return;
+      locked = true;
+      try {
+        fn(e);
+      } finally {
+        setTimeout(function () {
+          locked = false;
+        }, 350);
+      }
+    }
+    el.addEventListener("click", run, false);
+    el.addEventListener(
+      "touchend",
+      function (e) {
+        e.preventDefault();
+        run(e);
+      },
+      false
+    );
+  }
+
+  function init() {
+    try {
+      if (typeof QUESTIONS === "undefined") {
+        showError("Suallar yüklənməyib. Faylı Chrome ilə açın (WhatsApp içindən açmayın).");
+      }
+      updateBankInfo();
+      bindTap(els.btnStart, startQuiz);
+      bindTap(els.btnNext, next);
+      bindTap(els.btnExit, goHome);
+      bindTap(els.btnRestart, startQuiz);
+      bindTap(els.btnHome, goHome);
+      if (els.diff) els.diff.addEventListener("change", updateBankInfo, false);
+      if (els.count) els.count.addEventListener("change", updateBankInfo, false);
+
+      // Global fallback for inline onclick
+      window.__startQuiz = startQuiz;
+      window.__nextQ = next;
+      window.__goHome = goHome;
+    } catch (err) {
+      showError("Başlanğıc xətası: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, false);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+</body>
+</html>
