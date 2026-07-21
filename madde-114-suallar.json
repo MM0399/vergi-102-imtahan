@@ -14,16 +14,16 @@
   },
   {
     "id": 2,
-    "diff": "asan",
-    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri amortizasiya metodunu necə seçir?",
+    "diff": "cetin",
+    "q": "Şirkətin balansında 3 bina var: Bina A (qalıq dəyəri 80,000₼), Bina B (qalıq dəyəri 120,000₼), Bina C (qalıq dəyəri 50,000₼). İl sonuna cəmi amortizasiya ayırması neçə manat ola bilər?",
     "options": [
-      "Yalnız azalan qalıq metodu istifadə edə bilərlər",
-      "Düz xətt və ya azalan qalıq metodundan birini seçə bilərlər",
-      "Yalnız düz xətt metodu istifadə edə bilərlər",
-      "Hər il metodu dəyişməlidirlər"
+      "17,500 manat (cəmi × 7%)",
+      "Hər bina ayrılıqda: A-5,600₼, B-8,400₼, C-3,500₼ = 17,500₼",
+      "250,000 × 7% = 17,500₼ qrup halında",
+      "Yalnız ən böyük bina üzrə 8,400₼"
     ],
     "answer": 1,
-    "explain": "Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri düz xətt və ya azalan qalıq dəyəri metodundan birini seçmək hüququna malikdir."
+    "explain": "Binalar, tikililər və qurğular üzrə amortizasiya hər tikili üzrə AYRILIQDA hesablanır, qrup halında deyil. Hər bina 7%-ə qədər ayrıca amortizasiya olunur."
   },
   {
     "id": 3,
@@ -508,55 +508,55 @@
   },
   {
     "id": 40,
-    "diff": "orta",
-    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyicisi seçdiyi amortizasiya metodunu nə qədər müddət ərzində dəyişdirə bilmir?",
+    "diff": "cetin",
+    "q": "Şirkət 60,000 manata avadanlıq alıb. 3-cü ilin sonuna qalıq dəyəri nə qədər olar? (20% norma, azalan qalıq metodu)",
     "options": [
-      "1 il",
-      "2 il",
-      "3 il",
-      "5 il"
+      "60,000 - (60,000 × 20% × 3) = 24,000₼",
+      "60,000 × 0.8 × 0.8 × 0.8 = 30,720₼",
+      "60,000 × (1 - 0.6) = 24,000₼",
+      "60,000 / 3 = 20,000₼"
     ],
-    "answer": 2,
-    "explain": "Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri tərəfindən seçilmiş amortizasiya metodu 3 il ərzində dəyişdirilmir."
+    "answer": 1,
+    "explain": "Azalan qalıq metodunda hər il qalıq dəyərə norma tətbiq olunur: 1-ci il: 60,000×0.8=48,000; 2-ci il: 48,000×0.8=38,400; 3-cü il: 38,400×0.8=30,720₼. Düz xətt metodundan fərqli olaraq, amortizasiya hər il azalır."
   },
   {
     "id": 41,
-    "diff": "orta",
-    "q": "Üfüqi monitorinqə qəbul edilən vergi ödəyicisi seçdiyi metod barədə vergi orqanına nə vaxt məlumat verməlidir?",
+    "diff": "cetin",
+    "q": "Neft şirkəti geoloji-kəşfiyyat işlərinə 200,000 manat xərcləyib. İllik maksimum amortizasiya ayırması nə qədər ola bilər?",
     "options": [
-      "Yanvar ayının 15-dək",
-      "Mart ayının 31-dək",
-      "Aprel ayının 15-dək",
-      "May ayının 1-dək"
+      "200,000 × 20% = 40,000₼",
+      "200,000 × 25% = 50,000₼",
+      "200,000 × 7% = 14,000₼",
+      "200,000 / 11 = 18,182₼"
     ],
-    "answer": 2,
-    "explain": "Üfüqi monitorinqə qəbul edilən vergi ödəyiciləri amortizasiya metodunu seçir və aprel ayının 15-dək bu barədə vergi orqanına məlumat verir."
+    "answer": 1,
+    "explain": "Geoloji-kəşfiyyat işlərinə və təbii ehtiyatların hasilatına hazırlıq işlərinə çəkilən xərclər üzrə maksimum amortizasiya norması 25 faizdir (114.3.5). Düz xətt metodunda isə 11 il müddət nəzərdə tutulur."
   },
   {
     "id": 42,
     "diff": "cetin",
-    "q": "Üfüqi monitorinqə qəbul edilən şirkət aprel ayının 10-da ləğv edilib. Həmin il hansı amortizasiya metodu tətbiq edilir?",
+    "q": "Şirkətin kompüterləri var (qalıq dəyəri 25,000₼) və adi avadanlıqları var (qalıq dəyəri 40,000₼). Maksimum cəmi amortizasiya nə qədərdir?",
     "options": [
-      "Şirkət özü seçir",
-      "Yalnız azalan qalıq metodu",
-      "Yalnız düz xətt metodu",
-      "Əvvəlki ildəki amortizasiya metodu"
+      "(25,000 + 40,000) × 20% = 13,000₼",
+      "(25,000 + 40,000) × 25% = 16,250₼",
+      "25,000 × 25% + 40,000 × 20% = 14,250₼",
+      "25,000 × 20% + 40,000 × 25% = 15,000₼"
     ],
-    "answer": 3,
-    "explain": "İl ərzində aprel ayının 15-dək ləğv edilən vergi ödəyiciləri tərəfindən əvvəlki ildəki amortizasiya metodu tətbiq edilir."
+    "answer": 2,
+    "explain": "Yüksək texnologiyalar məhsulu olan hesablama texnikası 25%-ə qədər (114.3.2-1), maşın və avadanlıqlar isə 20%-ə qədər (114.3.2) amortizasiya olunur. Hər kateqoriya öz norması ilə hesablanır: 25,000×25% + 40,000×20% = 6,250 + 8,000 = 14,250₼."
   },
   {
     "id": 43,
     "diff": "cetin",
-    "q": "Üfüqi monitorinqə qəbul edilən şirkət azalan qalıq metodundan düz xətt metoduna keçir. İllik amortizasiya necə hesablanır?",
+    "q": "Avadanlığın ilkin dəyəri 15,000₼, ilin sonuna qalıq dəyəri 720₼-dir. Bu məbləğ gəlirdən çıxıla bilərmi?",
     "options": [
-      "İlkin dəyər / istifadə müddəti",
-      "Keçid tarixinə qalıq dəyəri / qalan istifadə müddəti",
-      "Qalıq dəyəri × amortizasiya norması",
-      "İlkin dəyər × amortizasiya norması"
+      "Xeyr, çünki 500₼-dan çoxdur",
+      "Xeyr, çünki ilkin dəyərin 5%-dən (750₼) azdır",
+      "Bəli, çünki ilkin dəyərin 5%-dən (750₼) azdır",
+      "Bəli, çünki 1000₼-dan azdır"
     ],
-    "answer": 1,
-    "explain": "Azalan qalıq metodundan düz xətt metoduna keçid zamanı illik amortizasiya əsas vəsaitlərin keçid tarixinə olan qalıq dəyərinin həmin tarixə qalan istifadə müddətinə bölünməsi ilə hesablanır."
+    "answer": 2,
+    "explain": "Qalıq dəyəri 500 manatdan VƏ YA ilkin dəyərin 5%-dən az olduqda gəlirdən çıxılır. 15,000×5%=750₼. Qalıq 720₼ < 750₼ olduğundan, ikinci şərtə uyğundur və tam məbləğdə gəlirdən çıxılır."
   },
   {
     "id": 44,
@@ -587,15 +587,15 @@
   {
     "id": 46,
     "diff": "cetin",
-    "q": "Vergi ödəyicisi üfüqi monitorinqdən çıxarıldıqda həmin hesabat ilində amortizasiya necə hesablanır?",
+    "q": "5 illik patent alınıb (dəyəri 50,000₼). 3-cü ilin sonunda qalıq dəyəri nə qədərdir?",
     "options": [
-      "Düz xətt metodu ilə",
-      "Azalan qalıq dəyəri metodu ilə",
-      "Əvvəlki metodla davam edilir",
-      "Heç bir amortizasiya hesablanmır"
+      "50,000 × (1-0.10)³ = 36,450₼",
+      "50,000 - (50,000 × 10% × 3) = 35,000₼",
+      "50,000 - (50,000 / 5 × 3) = 20,000₼",
+      "50,000 × 0.9 × 0.9 × 0.9 = 36,450₼"
     ],
-    "answer": 1,
-    "explain": "Vergi ödəyicisində üfüqi monitorinqin keçirilməsi dayandırıldıqda və ya üfüqi monitorinqdən çıxarıldıqda həmin hesabat ilində amortizasiya ayırmaları azalan qalıq dəyəri metoduna uyğun hesablanır."
+    "answer": 2,
+    "explain": "İstifadə müddəti məlum olan qeyri-maddi aktivlər düz xətt metodu ilə illər üzrə mütənasib amortizasiya olunur. 5 illik patent hər il 20% (100%/5) amortizasiya olunur. 3 ildə: 50,000 - (10,000×3) = 20,000₼ qalır."
   },
   {
     "id": 47,
